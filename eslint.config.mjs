@@ -18,7 +18,10 @@ const eslintConfig = [
       "prefer-arrow-callback": ["error"],
       "no-console": ["warn"]
     }
-  })
+  }),
+  {
+    ignores: ["commitlint.config.js"]
+  }
 ];
 
 export default eslintConfig;
