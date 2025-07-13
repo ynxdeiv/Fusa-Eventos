@@ -86,8 +86,8 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
       </div>
 
       <button
-        onClick={handleOpenPasswordResetDialog}
         className="font-inter self-end text-xs text-white underline"
+        onClick={handleOpenPasswordResetDialog}
       >
         Esqueci a senha
       </button>

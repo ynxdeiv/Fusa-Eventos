@@ -16,7 +16,8 @@ const eslintConfig = [
       semi: ["error"],
       quotes: ["error", "double"],
       "prefer-arrow-callback": ["error"],
-      "no-console": ["warn"]
+      "no-console": ["warn"],
+      "no-unused-vars": "off"
     }
   }),
   {
