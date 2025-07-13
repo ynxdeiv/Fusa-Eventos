@@ -1,16 +1,16 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
-import { Arrow } from "./icons/index";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
-import { Button } from "./ui/button";
+import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
+import { Arrow } from "../icons/index";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import { Button } from "../ui/button";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 const resetSchema = z.object({
-  email: z.string().email("Por favor, insira um e-mail válido")
+  email: z.email("Por favor, insira um e-mail válido")
 });
 
 type ResetFormType = z.infer<typeof resetSchema>;
@@ -19,7 +19,7 @@ interface ForgotPasswordDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function ForgotPasswordDialog({
+export function ForgotPasswordDialogContent({
   onOpenChange
 }: ForgotPasswordDialogProps) {
   const {

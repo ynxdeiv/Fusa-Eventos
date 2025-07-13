@@ -2,7 +2,7 @@ import { ReactNode, useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "../ui/dialog";
 
 import { LoginDialogContent } from "./login-dialog-content";
-import { ForgotPasswordDialog } from "../password-reset-dialog";
+import { ForgotPasswordDialogContent } from "./password-reset-dialog-content";
 
 interface LoginDialogProps {
   children: ReactNode;
@@ -38,7 +38,7 @@ export function LoginDialog({ children }: LoginDialogProps) {
     switch (currentlyOpen) {
       case 1:
         // Retorna o dialog de resetar senha
-        return <ForgotPasswordDialog onOpenChange={() => {}} />;
+        return <ForgotPasswordDialogContent onOpenChange={() => {}} />;
 
       // Por padrão, retorna o conteudo de login
       default:
