@@ -46,11 +46,11 @@ export function ForgotPasswordDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <div className="flex">
+          <div className="flex flex-row items-center justify-between">
             <Arrow />
             <DialogTitle>Siga as etapas</DialogTitle>
           </div>
-          <DialogDescription>
+          <DialogDescription className="flex items-center justify-center text-justify">
             Insira seu e-mail para que possamos enviar um link para alterar a
             sua senha
           </DialogDescription>
