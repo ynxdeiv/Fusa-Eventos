@@ -12,6 +12,7 @@
   --color-secondary: #0000ff;
   --color-blue: #0080ff;
   --color-light-blue: #229cff;
+  --color-destructive: #ff3535;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -29,7 +30,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
