@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Input } from "./ui/input";
-import { Eye, EyeClosed } from "./icons";
-import { Button } from "./ui/button";
+
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Label } from "./ui/label";
+import { Label } from "../ui/label";
+import { Input } from "../ui/input";
+import { Eye, EyeClosed } from "../icons";
+import { Button } from "../ui/button";
 
 const loginSchema = z.object({
   email: z.email("Email inválido"),
@@ -16,7 +17,11 @@ const loginSchema = z.object({
 
 type LoginFormType = z.infer<typeof loginSchema>;
 
-export function LoginForm() {
+interface LoginFormProps {
+  handleOpenPasswordResetDialog?: () => void;
+}
+
+export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const {
@@ -80,7 +85,10 @@ export function LoginForm() {
         )}
       </div>
 
-      <button className="font-inter self-end text-xs text-white underline">
+      <button
+        onClick={handleOpenPasswordResetDialog}
+        className="font-inter self-end text-xs text-white underline"
+      >
         Esqueci a senha
       </button>
 

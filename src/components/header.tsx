@@ -1,6 +1,6 @@
 "use client";
 
-import { LoginDialog } from "./login-dialog";
+import { LoginDialog } from "./login/login-dialog";
 
 export function Header() {
   return (
