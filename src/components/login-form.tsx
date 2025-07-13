@@ -8,6 +8,7 @@ import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "./ui/label";
+import { ForgotPasswordDialog } from "./password-reset-dialog";
 
 const loginSchema = z.object({
   email: z.email("Email inválido"),
@@ -18,6 +19,7 @@ type LoginFormType = z.infer<typeof loginSchema>;
 
 export function LoginForm() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
 
   const {
     register,
@@ -53,7 +55,10 @@ export function LoginForm() {
           </span>
         )}
       </div>
-
+      <ForgotPasswordDialog
+        open={isForgotPasswordOpen}
+        onOpenChange={setIsForgotPasswordOpen}
+      />
       <div className="flex flex-col gap-1">
         <Label htmlFor="password">Sua Senha</Label>
         <div className="relative">
@@ -80,7 +85,10 @@ export function LoginForm() {
         )}
       </div>
 
-      <button className="font-inter self-end text-xs text-white underline">
+      <button
+        className="font-inter self-end text-xs text-white underline"
+        onClick={() => setIsForgotPasswordOpen(true)}
+      >
         Esqueci a senha
       </button>
 

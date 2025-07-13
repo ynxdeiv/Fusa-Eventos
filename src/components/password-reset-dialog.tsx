@@ -1,26 +1,49 @@
 "use client";
 
-import { ReactNode } from "react";
+import { useForm } from "react-hook-form";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-  DialogTrigger
+  DialogTitle
 } from "./ui/dialog";
 import { Arrow } from "./icons/index";
 import { Input } from "./ui/input";
+import { Label } from "./ui/label";
 import { Button } from "./ui/button";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const resetSchema = z.object({
+  email: z.string().email("Por favor, insira um e-mail válido")
+});
+
+type ResetFormType = z.infer<typeof resetSchema>;
 
 interface ForgotPasswordDialogProps {
-  children: ReactNode;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
-export function ForgotPasswordDialog({ children }: ForgotPasswordDialogProps) {
+export function ForgotPasswordDialog({
+  open,
+  onOpenChange
+}: ForgotPasswordDialogProps) {
+  const {
+    register,
+    formState: { errors },
+    handleSubmit
+  } = useForm<ResetFormType>({
+    resolver: zodResolver(resetSchema)
+  });
+
+  const onSubmit = () => {
+    onOpenChange(false);
+  };
+
   return (
-    <Dialog>
-      <DialogTrigger asChild>{children}</DialogTrigger>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
           <div className="flex">
@@ -32,14 +55,23 @@ export function ForgotPasswordDialog({ children }: ForgotPasswordDialogProps) {
             sua senha
           </DialogDescription>
         </DialogHeader>
-        <form className="flex flex-col gap-3">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-white" htmlFor="email">
-              Seu Email
-            </label>
-            <Input placeholder="Insira seu email aqui" />
+            <Label htmlFor="email">Seu Email</Label>
+            <Input
+              {...register("email")}
+              type="email"
+              placeholder="Insira seu email aqui"
+              aria-invalid={!!errors.email}
+              id="email"
+            />
+            {errors.email && (
+              <span className="text-destructive text-xs">
+                {errors.email.message}
+              </span>
+            )}
           </div>
-          <Button>Continuar</Button>
+          <Button type="button">Cadastrar-se</Button>
         </form>
       </DialogContent>
     </Dialog>
