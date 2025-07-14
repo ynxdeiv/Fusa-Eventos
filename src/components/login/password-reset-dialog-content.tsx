@@ -36,16 +36,15 @@ export function ForgotPasswordDialogContent({
 
   return (
     <>
+      <Arrow />
       <DialogHeader>
-        <div className="flex flex-row items-center justify-between">
-          <Arrow />
-          <DialogTitle>Siga as etapas</DialogTitle>
-        </div>
-        <DialogDescription className="flex items-center justify-center text-justify">
+        <DialogTitle>Siga as etapas</DialogTitle>
+        <DialogDescription>
           Insira seu e-mail para que possamos enviar um link para alterar a sua
           senha
         </DialogDescription>
       </DialogHeader>
+
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col space-y-4"
@@ -65,7 +64,7 @@ export function ForgotPasswordDialogContent({
             </span>
           )}
         </div>
-        <Button type="submit">Cadastrar-se</Button>
+        <Button>Continuar</Button>
       </form>
     </>
   );
