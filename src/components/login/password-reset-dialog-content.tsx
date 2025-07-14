@@ -46,7 +46,10 @@ export function ForgotPasswordDialogContent({
           senha
         </DialogDescription>
       </DialogHeader>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col space-y-4"
+      >
         <div className="flex flex-col gap-1">
           <Label htmlFor="email">Seu Email</Label>
           <Input
@@ -62,7 +65,7 @@ export function ForgotPasswordDialogContent({
             </span>
           )}
         </div>
-        <Button type="button">Cadastrar-se</Button>
+        <Button type="submit">Cadastrar-se</Button>
       </form>
     </>
   );
