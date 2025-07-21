@@ -1,4 +1,5 @@
 import { Button } from "../ui/button";
+import { RegisterUserDialog } from "./create-user/create-dialog";
 
 export function AdminBody() {
   return (
@@ -18,9 +19,11 @@ export function AdminBody() {
           <p>João - 18/07</p>
         </div>
       </div>
-      <Button type="submit" className="w-fit p-4" variant={"outline"}>
-        Cadastrar Novo Anunciante +
-      </Button>
+      <RegisterUserDialog>
+        <Button type="submit" className="w-fit p-4" variant={"outline"}>
+          Cadastrar Novo Anunciante +
+        </Button>
+      </RegisterUserDialog>
     </div>
   );
 }
