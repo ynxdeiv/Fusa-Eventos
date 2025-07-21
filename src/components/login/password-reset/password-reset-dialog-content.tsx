@@ -45,13 +45,16 @@ export function ForgotPasswordDialogContent({
 
   return (
     <>
-      <DialogHeader>
-        <div className="flex items-center gap-4">
-          <button type="button" onClick={handleReturnToLoginDialog}>
-            <Arrow />
-          </button>
-          <DialogTitle className="text-4xl">Siga as etapas</DialogTitle>
-        </div>
+      <DialogHeader className="flex">
+        <button
+          className="absolute top-4 left-4"
+          type="button"
+          onClick={handleReturnToLoginDialog}
+        >
+          <Arrow />
+        </button>
+
+        <DialogTitle className="text-4xl">Siga as etapas</DialogTitle>
         <DialogDescription>
           Insira seu e-mail para que possamos enviar um link para alterar a sua
           senha
