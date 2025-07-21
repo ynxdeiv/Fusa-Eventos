@@ -2,7 +2,8 @@ import { ReactNode, useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "../ui/dialog";
 
 import { LoginDialogContent } from "./login-dialog-content";
-import { ForgotPasswordDialogContent } from "./password-reset-dialog-content";
+import { ForgotPasswordDialogContent } from "./password-reset/password-reset-dialog-content";
+import { SentResetPasswordDialogContent } from "./password-reset/sent-password-reset-dialog-content";
 
 interface LoginDialogProps {
   children: ReactNode;
@@ -31,6 +32,16 @@ export function LoginDialog({ children }: LoginDialogProps) {
     setCurrentlyOpen(1);
   }
 
+  function handleReturnToLoginDialog() {
+    // Muda o conteudo do dialog para o de login
+    setCurrentlyOpen(0);
+  }
+
+  function handleSentPasswordResetDialog() {
+    // Muda o conteudo do dialog para o de redefinir senha enviado
+    setCurrentlyOpen(2);
+  }
+
   // Função que retorna o conteudo atual do dialog, baseado no estado currentlyOpen
   // Isso permite que o dialog tenha diferentes conteudos, como login, registro, etc.
   // Você pode adicionar mais casos no switch para outros conteudos.
@@ -38,7 +49,15 @@ export function LoginDialog({ children }: LoginDialogProps) {
     switch (currentlyOpen) {
       case 1:
         // Retorna o dialog de resetar senha
-        return <ForgotPasswordDialogContent onOpenChange={() => {}} />;
+        return (
+          <ForgotPasswordDialogContent
+            handleReturnToLoginDialog={handleReturnToLoginDialog}
+            handleSentPasswordResetDialog={handleSentPasswordResetDialog}
+          />
+        );
+      case 2:
+        // Retorna o dialog de redefinir senha enviado
+        return <SentResetPasswordDialogContent />;
 
       // Por padrão, retorna o conteudo de login
       default:

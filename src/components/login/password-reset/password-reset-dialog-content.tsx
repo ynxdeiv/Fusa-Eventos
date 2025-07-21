@@ -1,13 +1,18 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
-import { Arrow } from "../icons/index";
-import { Input } from "../ui/input";
-import { Label } from "../ui/label";
-import { Button } from "../ui/button";
+
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  DialogDescription,
+  DialogHeader,
+  DialogTitle
+} from "@/components/ui/dialog";
+import { Arrow } from "@/components/icons";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const resetSchema = z.object({
   email: z.email("Por favor, insira um e-mail válido")
@@ -16,11 +21,13 @@ const resetSchema = z.object({
 type ResetFormType = z.infer<typeof resetSchema>;
 
 interface ForgotPasswordDialogProps {
-  onOpenChange: (open: boolean) => void;
+  handleReturnToLoginDialog: () => void;
+  handleSentPasswordResetDialog: () => void;
 }
 
 export function ForgotPasswordDialogContent({
-  onOpenChange
+  handleReturnToLoginDialog,
+  handleSentPasswordResetDialog
 }: ForgotPasswordDialogProps) {
   const {
     register,
@@ -31,14 +38,20 @@ export function ForgotPasswordDialogContent({
   });
 
   const onSubmit = () => {
-    onOpenChange(false);
+    // Aqui você pode adicionar a lógica para enviar o e-mail de redefinição de senha
+    // Após o envio, chama a função para mudar o conteúdo do diálogo
+    handleSentPasswordResetDialog();
   };
 
   return (
     <>
-      <Arrow />
       <DialogHeader>
-        <DialogTitle>Siga as etapas</DialogTitle>
+        <div className="flex items-center gap-4">
+          <button type="button" onClick={handleReturnToLoginDialog}>
+            <Arrow />
+          </button>
+          <DialogTitle className="text-4xl">Siga as etapas</DialogTitle>
+        </div>
         <DialogDescription>
           Insira seu e-mail para que possamos enviar um link para alterar a sua
           senha
@@ -47,7 +60,7 @@ export function ForgotPasswordDialogContent({
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col space-y-4"
+        className="flex flex-col gap-11 pb-12"
       >
         <div className="flex flex-col gap-1">
           <Label htmlFor="email">Seu Email</Label>

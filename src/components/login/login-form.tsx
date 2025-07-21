@@ -42,7 +42,10 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-3 pb-12"
+    >
       <div className="flex flex-col gap-1">
         <Label htmlFor="email">Seu Email</Label>
         <Input
@@ -93,9 +96,6 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
       </button>
 
       <Button type="submit">Entrar</Button>
-      <Button type="button" variant="outline">
-        Cadastrar-se
-      </Button>
     </form>
   );
 }
