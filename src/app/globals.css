@@ -8,12 +8,13 @@
   --font-sora: var(--font-sora);
   --font-zendots: var(--font-zendots);
   --color-admin: #1c1c7f;
-
   --color-primary: #00003b;
   --color-secondary: #0000ff;
   --color-blue: #0080ff;
   --color-light-blue: #229cff;
   --color-destructive: #ff3535;
+
+  --breakpoint-xs: 425px;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

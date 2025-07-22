@@ -11,7 +11,7 @@ import {
 export function SentResetPasswordDialogContent() {
   return (
     <>
-      <DialogHeader>
+      <DialogHeader className="xs:mb-0 mb-5">
         <DialogTitle className="text-4xl">Muito Bem!</DialogTitle>
 
         <DialogDescription>

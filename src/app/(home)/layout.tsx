@@ -1,5 +1,11 @@
 import { Header } from "@/components/header";
-import { LayoutContainer } from "@/components/layout-container";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fusa | Home",
+  description:
+    "Fusa é uma plataforma de eventos que conecta pessoas e eventos de forma inovadora."
+};
 
 export default function HomeLayout({
   children
@@ -7,9 +13,9 @@ export default function HomeLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <LayoutContainer>
+    <>
       <Header />
       {children}
-    </LayoutContainer>
+    </>
   );
 }
