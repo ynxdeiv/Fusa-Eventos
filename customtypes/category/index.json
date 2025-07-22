@@ -1,0 +1,35 @@
+{
+  "format": "custom",
+  "id": "category",
+  "label": "category",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "category": {
+        "type": "Group",
+        "config": {
+          "label": "category",
+          "repeat": true,
+          "fields": {
+            "categoryimage": {
+              "type": "Image",
+              "config": {
+                "label": "categoryImage",
+                "constraint": {},
+                "thumbnails": []
+              }
+            },
+            "categorytext": {
+              "type": "Text",
+              "config": {
+                "label": "categoryText",
+                "placeholder": ""
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

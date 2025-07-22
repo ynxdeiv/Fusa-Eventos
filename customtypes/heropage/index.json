@@ -1,0 +1,37 @@
+{
+  "format": "custom",
+  "id": "heropage",
+  "label": "hero",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Hero": {
+      "heroimage": {
+        "type": "Image",
+        "config": {
+          "label": "heroImage",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "herotitle": {
+        "type": "StructuredText",
+        "config": {
+          "label": "heroTitle",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "single": "heading1,strong,em"
+        }
+      },
+      "herosubtitle": {
+        "type": "StructuredText",
+        "config": {
+          "label": "heroSubtitle",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "strong,em,paragraph,hyperlink"
+        }
+      }
+    }
+  }
+}

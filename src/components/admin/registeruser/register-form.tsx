@@ -150,7 +150,7 @@ export function RegisterUserForm() {
           </button>
         </div>
       </div>
-      <Button type="submit" variant="outline">
+      <Button type="button" variant="outline">
         Cadastrar Novo Anunciante +
       </Button>
     </form>
