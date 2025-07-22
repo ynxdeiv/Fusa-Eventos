@@ -12,10 +12,8 @@ import { Button } from "@/components/ui/button";
 
 const registerSchema = z.object({
   name: z.string().min(1, "O nome é obrigatório"),
-  companyName: z.string().min(1, "O nome da empresa é obrigatório"),
   email: z.email("Email inválido"),
   password: z.string().min(6, "A senha deve ter pelo menos 6 caracteres"),
-  cnpj: z.string().min(14, "CNPJ deve ter 14 dígitos").max(18, "CNPJ inválido"),
   phone: z
     .string()
     .min(10, "Telefone deve ter pelo menos 10 dígitos")
@@ -63,16 +61,6 @@ export function RegisterUserForm() {
           </span>
         )}
       </div>
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="cnpj">CNPJ</Label>
-        <Input
-          {...register("cnpj")}
-          type="text"
-          id="cnpj"
-          placeholder="Insira seu CNPJ"
-          aria-invalid={!!errors.cnpj}
-        />
-      </div>
 
       <div className="flex flex-col gap-1">
         <Label htmlFor="phone">Telefone</Label>
@@ -82,17 +70,6 @@ export function RegisterUserForm() {
           id="phone"
           placeholder="Insira seu Telefone"
           aria-invalid={!!errors.phone}
-        />
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="companyName">Nome da Empresa</Label>
-        <Input
-          {...register("companyName")}
-          type="text"
-          id="companyName"
-          placeholder="Insira o nome da sua empresa"
-          aria-invalid={!!errors.companyName}
         />
       </div>
 

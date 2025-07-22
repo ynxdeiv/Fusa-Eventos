@@ -1,7 +1,13 @@
+"use client";
 import { Button } from "../ui/button";
-import { RegisterUserDialog } from "./create-user/create-dialog";
+import { useRouter } from "next/navigation";
 
 export function AdminBody() {
+  const router = useRouter();
+
+  const handleClick = () => {
+    router.push("/admin/registeruser");
+  };
   return (
     <div className="bg-admin flex h-screen flex-col items-center justify-center gap-10">
       <h1 className="w-fit text-3xl text-white sm:text-4xl">
@@ -22,11 +28,15 @@ export function AdminBody() {
           <p>João - 18/07</p>
         </div>
       </div>
-      <RegisterUserDialog>
-        <Button type="submit" className="w-fit p-4" variant={"outline"}>
-          Cadastrar Novo Anunciante +
-        </Button>
-      </RegisterUserDialog>
+
+      <Button
+        onClick={handleClick}
+        type="submit"
+        className="w-fit p-4"
+        variant={"outline"}
+      >
+        Cadastrar Novo Anunciante +
+      </Button>
     </div>
   );
 }
