@@ -1,3 +1,10 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fusa | Redefinir Senha",
+  description: "Fusa - Redefinir Senha"
+};
+
 export default function NewPasswordLayout({
   children
 }: Readonly<{
