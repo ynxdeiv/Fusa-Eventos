@@ -141,7 +141,7 @@ export function RegisterUserForm() {
         </div>
       </div>
 
-      <Button type="button" variant="outline">
+      <Button type="submit" variant="outline">
         Cadastrar Novo Anunciante +
       </Button>
     </form>
