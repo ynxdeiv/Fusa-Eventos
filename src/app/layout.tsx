@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Zen_Dots, Sora, Inter } from "next/font/google";
 import "../app/globals.css";
-import { cn } from "@/lib/utils";
 
 const zendots = Zen_Dots({
   variable: "--font-zendots",
@@ -25,19 +24,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children,
-  className
+  children
 }: Readonly<{
   children: React.ReactNode;
-  className?: string;
 }>) {
   return (
     <html lang="pt-Br">
       <body
-        className={cn(
-          `${sora.variable} ${zendots.variable} ${inter.variable} antialiased`,
-          className
-        )}
+        className={`${sora.variable} ${zendots.variable} ${inter.variable} antialiased`}
       >
         {children}
       </body>
