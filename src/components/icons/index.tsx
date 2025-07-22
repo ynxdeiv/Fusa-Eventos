@@ -102,3 +102,21 @@ export function UserIcon() {
     </svg>
   );
 }
+
+export function BurguerButton() {
+  return (
+    <>
+      <svg
+        width="19"
+        height="16"
+        viewBox="0 0 19 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect width="19" height="4" rx="2" fill="white" />
+        <rect y="6" width="19" height="4" rx="2" fill="white" />
+        <rect y="12" width="19" height="4" rx="2" fill="white" />
+      </svg>
+    </>
+  );
+}

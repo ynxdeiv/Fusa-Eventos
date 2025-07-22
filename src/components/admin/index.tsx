@@ -4,8 +4,11 @@ import { RegisterUserDialog } from "./create-user/create-dialog";
 export function AdminBody() {
   return (
     <div className="bg-admin flex h-screen flex-col items-center justify-center gap-10">
-      <h1 className="w-fit text-4xl text-white"> DASHBOARD ADMIN</h1>
-      <div className="flex gap-3">
+      <h1 className="w-fit text-3xl text-white sm:text-4xl">
+        {" "}
+        DASHBOARD ADMIN
+      </h1>
+      <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-3">
         <div className="flex w-fit flex-col rounded-lg border-2 px-9 py-6 text-center text-2xl text-white">
           <h1>Total Anunciantes</h1>
           <p>57</p>
