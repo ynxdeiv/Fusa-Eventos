@@ -3,13 +3,13 @@ import { Input } from "./ui/input";
 
 export function SearchInput() {
   return (
-    <div className="relative w-full max-w-[376px]">
+    <div className="relative w-full max-w-[127px] self-end md:max-w-[376px]">
       <Input
         placeholder="Buscar eventos"
-        className="h-9 w-full flex-1 rounded-4xl bg-white py-3 pr-12 text-black placeholder:text-black/50"
+        className="xs:text-base h-9 w-full rounded-4xl bg-white py-2 pr-4 text-[10px] text-black placeholder:text-black/50 md:flex-1 md:py-3 md:pr-12"
       />
       <div className="absolute top-1/2 right-3 -translate-y-1/2 text-black/50">
-        <Loupe />
+        <Loupe className="xs:size-4 size-3" />
       </div>
     </div>
   );

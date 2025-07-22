@@ -1,14 +1,12 @@
 "use client";
 
-import { useState } from "react";
-
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import { Eye, EyeClosed } from "../icons";
 import { Button } from "../ui/button";
+import { PasswordInput } from "../password-input";
 
 const loginSchema = z.object({
   email: z.email("Email inválido"),
@@ -22,8 +20,6 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-
   const {
     register,
     formState: { errors },
@@ -31,10 +27,6 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
   } = useForm<LoginFormType>({
     resolver: zodResolver(loginSchema)
   });
-
-  function handlePasswordVisible() {
-    setIsPasswordVisible((prev) => !prev);
-  }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function onSubmit(data: LoginFormType) {
@@ -64,23 +56,11 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
 
       <div className="flex flex-col gap-1">
         <Label htmlFor="password">Sua Senha</Label>
-        <div className="relative">
-          <Input
-            type={isPasswordVisible ? "text" : "password"}
-            placeholder="********"
-            className="pr-9"
-            id="password"
-            {...register("password")}
-            aria-invalid={!!errors.password}
-          />
-          <button
-            type="button"
-            className="absolute top-1/2 right-5 -translate-y-1/2 text-white"
-            onClick={handlePasswordVisible}
-          >
-            {isPasswordVisible ? <EyeClosed /> : <Eye />}
-          </button>
-        </div>
+        <PasswordInput
+          error={!!errors.password}
+          {...register("password")}
+          id="password"
+        />
         {errors.password && (
           <span className="text-destructive text-xs">
             {errors.password.message}
