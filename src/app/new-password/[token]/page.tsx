@@ -10,9 +10,8 @@ export default function NewPasswordPage() {
 
   return (
     <div className="flex h-screen items-center justify-center">
-      <div></div>
       <Dialog open={true}>
-        <DialogContent showCloseButton={false} className="border-0">
+        <DialogContent showCloseButton={false} className="border-transparent">
           <NewPasswordDialogContent />
         </DialogContent>
       </Dialog>
