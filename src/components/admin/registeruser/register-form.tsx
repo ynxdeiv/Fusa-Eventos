@@ -8,10 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PictureButton } from "@/components/icons/index";
-import { api } from "@/lib/axios";
-import { useState } from "react";
-import { toast } from "react-toastify";
-
+import { useCreateUser } from "@/hooks/use-create";
 const registerSchema = z
   .object({
     name: z.string().min(1, "O nome é obrigatório"),
@@ -41,7 +38,7 @@ const registerSchema = z
 type RegisterUserFormType = z.infer<typeof registerSchema>;
 
 export function RegisterUserForm() {
-  const [loading, setLoading] = useState(false);
+  const { createUser, loading } = useCreateUser();
 
   const {
     register,
@@ -55,10 +52,8 @@ export function RegisterUserForm() {
   });
 
   const formatCPF = (value: string) => {
-    // Remove tudo que não é dígito
     const cleanValue = value.replace(/\D/g, "");
 
-    // Aplica a formatação XXX.XXX.XXX-XX
     return cleanValue
       .replace(/(\d{3})(\d)/, "$1.$2")
       .replace(/(\d{3})(\d)/, "$1.$2")
@@ -72,40 +67,17 @@ export function RegisterUserForm() {
   };
 
   const onSubmit = async (data: RegisterUserFormType) => {
-    setLoading(true);
+    const userData = {
+      name: data.name,
+      email: data.email,
+      age: parseInt(data.age),
+      password: data.password
+    };
 
-    try {
-      const userData = {
-        name: data.name,
-        email: data.email,
-        cpf: data.cpf,
-        phone: data.phone,
-        age: parseInt(data.age),
-        password: data.password
-      };
+    const success = await createUser(userData);
 
-      await api.post("/users", userData);
-
-      toast.success("Usuário cadastrado com sucesso!");
+    if (success) {
       reset();
-    } catch (error: unknown) {
-      let errorMessage = "Erro ao cadastrar usuário";
-
-      if (error && typeof error === "object" && "response" in error) {
-        const apiError = error as {
-          response: { data: { message?: string; error?: string } };
-        };
-
-        if (apiError.response.data?.message) {
-          errorMessage = apiError.response.data.message;
-        } else if (apiError.response.data?.error) {
-          errorMessage = apiError.response.data.error;
-        }
-      }
-
-      toast.error(errorMessage);
-    } finally {
-      setLoading(false);
     }
   };
 
