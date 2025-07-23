@@ -31,14 +31,14 @@ export function Header() {
             <div className="flex items-center gap-2">
               <AdminHeader />
               <button className="text-white" onClick={logout}>
-                <LogOut size={12} />
+                <LogOut size={32} />
               </button>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               <EventOwnerHeader />
               <button className="text-white" onClick={logout}>
-                <LogOut size={12} />
+                <LogOut size={32} />
               </button>
             </div>
           )
