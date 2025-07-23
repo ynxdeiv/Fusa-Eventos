@@ -25,15 +25,22 @@ export function Header() {
     <div className="bg-primary flex w-full flex-col items-center justify-center">
       <header className="flex w-full max-w-[1072px] items-center justify-between px-6 py-5 md:p-4">
         <h1 className="font-zendots xs:text-2xl text-sm text-white">Fusa</h1>
-        <button className="text-white" onClick={logout}>
-          <LogOut size={12} />
-        </button>
 
         {isAuthenticated ? (
           user.role === "ADMIN" ? (
-            <AdminHeader />
+            <div className="flex items-center gap-2">
+              <AdminHeader />
+              <button className="text-white" onClick={logout}>
+                <LogOut size={32} />
+              </button>
+            </div>
           ) : (
-            <EventOwnerHeader />
+            <div className="flex items-center gap-2">
+              <EventOwnerHeader />
+              <button className="text-white" onClick={logout}>
+                <LogOut size={32} />
+              </button>
+            </div>
           )
         ) : (
           <NotLoggedIn />
