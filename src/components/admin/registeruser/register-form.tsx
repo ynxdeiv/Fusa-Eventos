@@ -1,5 +1,5 @@
 "use client";
-
+import { cpf } from "cpf-cnpj-validator";
 import { PasswordInput } from "@/components/password-input";
 import z from "zod";
 import { useForm } from "react-hook-form";
@@ -21,7 +21,13 @@ const registerSchema = z
     confirmPassword: z
       .string()
       .min(6, "A confirmação da senha precisa ter pelo menos 6 caracteres"),
-    cpf: z.string().min(11, "CPF deve ter 11 dígitos").max(14, "CPF inválido"),
+    cpf: z
+      .string()
+      .min(11, "CPF deve ter 11 dígitos")
+      .max(14, "CPF inválido")
+      .refine((value) => cpf.isValid(value), {
+        message: "CPF inválido"
+      }),
     phone: z
       .string()
       .min(10, "Telefone deve ter pelo menos 10 dígitos")
@@ -41,11 +47,29 @@ export function RegisterUserForm() {
     register,
     handleSubmit,
     formState: { errors },
-    reset
+    reset,
+    setValue
   } = useForm<RegisterUserFormType>({
     resolver: zodResolver(registerSchema),
     mode: "all"
   });
+
+  const formatCPF = (value: string) => {
+    // Remove tudo que não é dígito
+    const cleanValue = value.replace(/\D/g, "");
+
+    // Aplica a formatação XXX.XXX.XXX-XX
+    return cleanValue
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d{1,2})/, "$1-$2")
+      .replace(/(-\d{2})\d+?$/, "$1");
+  };
+
+  const handleCPFChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatCPF(e.target.value);
+    setValue("cpf", formatted);
+  };
 
   const onSubmit = async (data: RegisterUserFormType) => {
     setLoading(true);
@@ -111,7 +135,9 @@ export function RegisterUserForm() {
           {...register("cpf")}
           type="text"
           id="cpf"
-          placeholder="Insira seu CPF"
+          placeholder="000.000.000-00"
+          maxLength={14}
+          onChange={handleCPFChange}
         />
         {errors.cpf && (
           <span className="text-destructive text-xs">{errors.cpf.message}</span>
