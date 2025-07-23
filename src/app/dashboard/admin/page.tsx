@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push("/admin/registeruser");
+    router.push("/dashboard/admin/registeruser");
   };
 
   return (
