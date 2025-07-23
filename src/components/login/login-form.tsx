@@ -7,10 +7,16 @@ import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { PasswordInput } from "../password-input";
+import { useLogin } from "@/hooks/use-login";
+import { Spinner } from "../ui/spinner";
+import { useEffect } from "react";
+import { AxiosError } from "axios";
+import { toast } from "react-toastify";
+import { redirect } from "next/navigation";
 
 const loginSchema = z.object({
   email: z.email("Email inválido"),
-  password: z.string().min(1, "A senha é obrigatória")
+  password: z.string().min(8, "A senha deve ter pelo menos 8 caracteres")
 });
 
 type LoginFormType = z.infer<typeof loginSchema>;
@@ -28,10 +34,37 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
     resolver: zodResolver(loginSchema)
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { mutate, isError, isPending, isSuccess, error } = useLogin();
+
   function onSubmit(data: LoginFormType) {
-    // console.log(data);
+    mutate(data);
   }
+
+  useEffect(() => {
+    const errorType: Record<number, string> = {
+      401: "Credenciais inválidas",
+      500: "Erro interno do servidor",
+      404: "Usuario não encontrado com o e-mail informado"
+    };
+
+    if (isError) {
+      toast(errorType[(error as AxiosError).status as number], {
+        type: "error",
+        theme: "dark"
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isError]);
+
+  useEffect(() => {
+    if (isSuccess) {
+      toast("Login realizado com sucesso", {
+        type: "success",
+        theme: "dark"
+      });
+      redirect("/");
+    }
+  }, [isSuccess]);
 
   return (
     <form
@@ -71,11 +104,21 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
       <button
         className="font-inter self-end text-xs text-white underline"
         onClick={handleOpenPasswordResetDialog}
+        disabled={isPending}
+        type="button"
       >
         Esqueci a senha
       </button>
 
-      <Button type="submit">Entrar</Button>
+      <Button type="submit" disabled={isPending}>
+        {isPending ? (
+          <>
+            <Spinner className="text-white" />
+          </>
+        ) : (
+          "Entrar"
+        )}
+      </Button>
     </form>
   );
 }
