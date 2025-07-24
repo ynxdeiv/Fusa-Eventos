@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Zen_Dots, Sora, Inter } from "next/font/google";
 import "../app/globals.css";
+import { ReactQueryProvider } from "@/providers/react-query-provider";
+import { ToastContainer } from "react-toastify";
+import { AuthProvider } from "@/contexts/auth-context";
 
 const zendots = Zen_Dots({
   variable: "--font-zendots",
@@ -33,7 +36,12 @@ export default function RootLayout({
       <body
         className={`${sora.variable} ${zendots.variable} ${inter.variable} antialiased`}
       >
-        {children}
+        <ReactQueryProvider>
+          <AuthProvider>
+            {children}
+            <ToastContainer />
+          </AuthProvider>
+        </ReactQueryProvider>
       </body>
     </html>
   );

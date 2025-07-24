@@ -1,19 +1,19 @@
 "use client";
-import { Button } from "../../components/ui/button";
+
+import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 
-export function AdminBody() {
+export default function AdminDashboardPage() {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push("/admin/registeruser");
+    router.push("/dashboard/admin/registeruser");
   };
+
   return (
     <div className="bg-admin flex h-screen flex-col items-center justify-center gap-10">
-      <h1 className="w-fit text-3xl text-white sm:text-4xl">
-        {" "}
-        DASHBOARD ADMIN
-      </h1>
+      <h1 className="w-fit text-3xl text-white sm:text-4xl">DASHBOARD ADMIN</h1>
+
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-3">
         <div className="flex w-fit flex-col rounded-lg border-2 px-9 py-6 text-center text-2xl text-white">
           <h1>Total Anunciantes</h1>
@@ -31,9 +31,9 @@ export function AdminBody() {
 
       <Button
         onClick={handleClick}
-        type="submit"
+        type="button"
         className="w-fit p-4"
-        variant={"outline"}
+        variant="outline"
       >
         Cadastrar Novo Anunciante +
       </Button>

@@ -1,4 +1,4 @@
-import { AdminHeader } from "@/components/admin-header";
+import { Header } from "@/components/header";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function AdminLayout({
 }>) {
   return (
     <>
-      <AdminHeader />
+      <Header />
       {children}
     </>
   );
