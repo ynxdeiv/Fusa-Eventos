@@ -7,6 +7,7 @@ interface CreateUserData {
   email: string;
   age: number;
   password: string;
+  image: string;
 }
 
 interface UseCreateUserReturn {
