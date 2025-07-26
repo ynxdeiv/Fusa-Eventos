@@ -13,7 +13,7 @@
   --color-blue: #0080ff;
   --color-light-blue: #229cff;
   --color-destructive: #ff3535;
-
+  --color-bar: #0008ff;
   --breakpoint-xs: 425px;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -126,6 +126,12 @@
   }
   body {
     @apply bg-background text-foreground font-sora;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
   }
 }
 
