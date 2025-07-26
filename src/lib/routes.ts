@@ -1,5 +1,6 @@
-import { AxiosResponse } from "axios";
+import axios, { AxiosResponse } from "axios";
 import { api } from "./axios";
+import { CreateEventBody } from "@/types";
 
 type LoginResponse = {
   access_token: string;
@@ -17,4 +18,27 @@ export const loginFn = async (
     email,
     password
   });
+};
+
+export const sendPasswordResetEmailFn = async (email: string) => {
+  return await api.post("/auth/request-reset", {
+    email
+  });
+};
+
+export const resetPasswordFn = async (newPassword: string, token: string) => {
+  return await api.post("/auth/reset-password", {
+    token,
+    newPassword
+  });
+};
+
+export const createEventFn = async (body: CreateEventBody) => {
+  return await api.post("/events", body);
+};
+
+export const getCepData = async (cep: string) => {
+  if (cep.length === 8) {
+    return await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
+  }
 };
