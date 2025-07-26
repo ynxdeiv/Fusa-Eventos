@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-
+import { Header } from "@/components/header";
 export const metadata: Metadata = {
   title: "Fusa | Meus Eventos",
   description: "Fusa - Visualize e gerencie seus eventos"
@@ -10,5 +10,10 @@ export default function MyEventsPage({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <main className="bg-primary h-dvh w-full">{children}</main>;
+  return (
+    <>
+      <Header />
+      {children}
+    </>
+  );
 }
