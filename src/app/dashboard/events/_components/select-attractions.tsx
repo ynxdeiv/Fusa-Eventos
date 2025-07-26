@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { AttractionTag } from "./attraction-tag";
 import { AttractionsType } from "@/types";
+import { PlusCircle } from "@/components/icons";
 
 interface SelectAttractionsProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -20,14 +21,19 @@ export default function SelectAttractions({
     useState<AttractionsType[]>(defaultSelectValue);
   const [inputValue, setInputValue] = useState("");
 
-  const handleAddTag = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleOnPressKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
     const isEnterKey = event.key === "Enter";
-    const trimmedValue = inputValue.trim();
 
     if (!isEnterKey) return;
 
     event.preventDefault();
     event.stopPropagation();
+
+    handleAddTag();
+  };
+
+  const handleAddTag = () => {
+    const trimmedValue = inputValue.trim();
 
     if (!trimmedValue || selectedTags.includes({ name: trimmedValue })) return;
 
@@ -51,14 +57,24 @@ export default function SelectAttractions({
 
   return (
     <div className="flex flex-col gap-2">
-      <Input
-        id="select-tags"
-        {...rest}
-        onKeyDown={handleAddTag}
-        value={inputValue}
-        onChange={onInputChange}
-        placeholder="Atrações"
-      />
+      <div className="relative">
+        <Input
+          id="select-tags"
+          {...rest}
+          onKeyDown={handleOnPressKey}
+          value={inputValue}
+          onChange={onInputChange}
+          placeholder="Atrações"
+          className="pr-10"
+        />
+        <button
+          type="button"
+          className="absolute top-1/2 right-2.5 -translate-y-1/2"
+          onClick={handleAddTag}
+        >
+          <PlusCircle />
+        </button>
+      </div>
       <div className="flex flex-wrap gap-y-2">
         {selectedTags.map((tag) => {
           return (
