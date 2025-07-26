@@ -7,11 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { PictureButton } from "@/components/icons/index";
-import { api } from "@/lib/axios";
-import { useState } from "react";
-import { toast } from "react-toastify";
-
+import { useCreateUser } from "@/hooks/use-create";
 const registerSchema = z
   .object({
     name: z.string().min(1, "O nome é obrigatório"),
@@ -31,7 +27,8 @@ const registerSchema = z
     phone: z
       .string()
       .min(10, "Telefone deve ter pelo menos 10 dígitos")
-      .max(15, "Telefone muito longo")
+      .max(15, "Telefone muito longo"),
+    url: z.url("Adicione uma url valida")
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "As senhas não conferem",
@@ -41,7 +38,7 @@ const registerSchema = z
 type RegisterUserFormType = z.infer<typeof registerSchema>;
 
 export function RegisterUserForm() {
-  const [loading, setLoading] = useState(false);
+  const { createUser, loading } = useCreateUser();
 
   const {
     register,
@@ -55,10 +52,8 @@ export function RegisterUserForm() {
   });
 
   const formatCPF = (value: string) => {
-    // Remove tudo que não é dígito
     const cleanValue = value.replace(/\D/g, "");
 
-    // Aplica a formatação XXX.XXX.XXX-XX
     return cleanValue
       .replace(/(\d{3})(\d)/, "$1.$2")
       .replace(/(\d{3})(\d)/, "$1.$2")
@@ -72,40 +67,18 @@ export function RegisterUserForm() {
   };
 
   const onSubmit = async (data: RegisterUserFormType) => {
-    setLoading(true);
+    const userData = {
+      name: data.name,
+      email: data.email,
+      age: parseInt(data.age),
+      password: data.password,
+      image: data.url
+    };
 
-    try {
-      const userData = {
-        name: data.name,
-        email: data.email,
-        cpf: data.cpf,
-        phone: data.phone,
-        age: parseInt(data.age),
-        password: data.password
-      };
+    const success = await createUser(userData);
 
-      await api.post("/users", userData);
-
-      toast.success("Usuário cadastrado com sucesso!");
+    if (success) {
       reset();
-    } catch (error: unknown) {
-      let errorMessage = "Erro ao cadastrar usuário";
-
-      if (error && typeof error === "object" && "response" in error) {
-        const apiError = error as {
-          response: { data: { message?: string; error?: string } };
-        };
-
-        if (apiError.response.data?.message) {
-          errorMessage = apiError.response.data.message;
-        } else if (apiError.response.data?.error) {
-          errorMessage = apiError.response.data.error;
-        }
-      }
-
-      toast.error(errorMessage);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -188,7 +161,7 @@ export function RegisterUserForm() {
       </div>
 
       <div className="flex flex-col gap-1">
-        <Label htmlFor="password">Nova Senha</Label>
+        <Label htmlFor="password">Sua senha</Label>
         <PasswordInput
           {...register("password")}
           error={!!errors.password}
@@ -215,16 +188,16 @@ export function RegisterUserForm() {
         )}
       </div>
 
-      <div>
-        <Label htmlFor="sendPicture">Foto</Label>
-        <div className="relative flex w-full flex-col items-center rounded-md border-2 border-dashed">
-          <button type="button" className="flex flex-col items-center">
-            <PictureButton />
-            <p className="text-xs text-white">
-              Clique para adicionar uma Imagem
-            </p>
-          </button>
-        </div>
+      <div className="flex flex-col gap-1">
+        <Label htmlFor="url">Foto do perfil</Label>
+        <Input
+          {...register("url")}
+          placeholder="Insira a URL da imagem"
+          id="url"
+        />
+        {errors.url && (
+          <span className="text-destructive text-xs">{errors.url.message}</span>
+        )}
       </div>
 
       <Button type="submit" variant="outline" disabled={loading}>

@@ -13,7 +13,9 @@ export function Header() {
   return (
     <div className="bg-primary flex w-full flex-col items-center justify-center">
       <header className="flex w-full max-w-[1072px] items-center justify-between px-6 py-5 md:p-4">
-        <h1 className="font-zendots xs:text-2xl text-sm text-white">Fusa</h1>
+        <Link href="/">
+          <h1 className="font-zendots xs:text-2xl text-sm text-white">Fusa</h1>
+        </Link>
 
         {isAuthenticated ? (
           <div className="flex items-center gap-5">
