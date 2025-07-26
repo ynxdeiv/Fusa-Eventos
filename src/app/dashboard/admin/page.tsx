@@ -2,6 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { DashboardStatsCards } from "./_components/dashboard-stats-card";
+import { DashboardChart } from "./_components/dashboard-chart";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -11,22 +13,20 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="bg-admin flex h-screen flex-col items-center justify-center gap-10">
-      <h1 className="w-fit text-3xl text-white sm:text-4xl">DASHBOARD ADMIN</h1>
+    <div className="flex h-dvh w-full max-w-[1072px] flex-col items-center gap-10 pt-28">
+      <div className="grid grid-cols-1 place-content-center gap-9 lg:grid-cols-2">
+        <div className="grid grid-cols-2 gap-x-9 gap-y-7">
+          <DashboardStatsCards label="Ingressos Vendidos" value={1427} />
+          <DashboardStatsCards label="Anunciantes Cadastrados" value={42} />
+          <DashboardStatsCards label="Eventos Criados" value={51} />
+          <DashboardStatsCards
+            label="Ganhos Recebidos"
+            value={50203}
+            moneyValue
+          />
+        </div>
 
-      <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-3">
-        <div className="flex w-fit flex-col rounded-lg border-2 px-9 py-6 text-center text-2xl text-white">
-          <h1>Total Anunciantes</h1>
-          <p>57</p>
-        </div>
-        <div className="flex w-fit flex-col rounded-lg border-2 px-9 py-6 text-center text-2xl text-white">
-          <h1>Eventos Criados Hoje</h1>
-          <p>10</p>
-        </div>
-        <div className="flex w-fit flex-col rounded-lg border-2 px-9 py-6 text-center text-2xl text-white">
-          <h1>Último Cadastrado</h1>
-          <p>João - 18/07</p>
-        </div>
+        <DashboardChart />
       </div>
 
       <Button
