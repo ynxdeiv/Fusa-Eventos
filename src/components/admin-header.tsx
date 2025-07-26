@@ -1,24 +1,22 @@
-import { BurguerButton } from "./icons";
+import { handleLogout } from "@/lib/utils";
+import { BurguerButton, LogoutIcon } from "./icons";
 import { UserIcon } from "./icons";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export function AdminHeader() {
-  const router = useRouter();
-
-  const handleClick = () => {
-    router.push("/dashboard/admin");
-  };
   return (
     <div className="flex items-center gap-3">
       <div className="flex items-center gap-4">
         <button className="flex items-center justify-center md:hidden">
           <BurguerButton />
         </button>
-        <button
-          onClick={handleClick}
-          className="flex items-center justify-center"
-        >
-          <UserIcon />
+        <Link href="/dashboard/admin">
+          <button className="flex items-center justify-center">
+            <UserIcon />
+          </button>
+        </Link>
+        <button className="text-white" onClick={handleLogout}>
+          <LogoutIcon className="h-10 w-5" />
         </button>
       </div>
     </div>
