@@ -7,19 +7,8 @@ import { SearchInput } from "./search-input";
 import { useAuth } from "@/hooks/use-auth";
 import { AdminHeader } from "./admin-header";
 import { EventOwnerHeader } from "./event-owner-header";
-import Cookies from "js-cookie";
-import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-
 export function Header() {
   const { isAuthenticated, user } = useAuth();
-  const { push } = useRouter();
-
-  const logout = () => {
-    Cookies.remove("access_token");
-    push("/");
-    window.location.reload();
-  };
 
   return (
     <div className="bg-primary flex w-full flex-col items-center justify-center">
@@ -27,21 +16,9 @@ export function Header() {
         <h1 className="font-zendots xs:text-2xl text-sm text-white">Fusa</h1>
 
         {isAuthenticated ? (
-          user.role === "ADMIN" ? (
-            <div className="flex items-center gap-2">
-              <AdminHeader />
-              <button className="text-white" onClick={logout}>
-                <LogOut size={32} />
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <EventOwnerHeader />
-              <button className="text-white" onClick={logout}>
-                <LogOut size={32} />
-              </button>
-            </div>
-          )
+          <div className="flex items-center gap-5">
+            {user.role === "ADMIN" ? <AdminHeader /> : <EventOwnerHeader />}
+          </div>
         ) : (
           <NotLoggedIn />
         )}
