@@ -1,39 +1,22 @@
-import { useState, useEffect } from "react";
-import api from "@/lib/axios";
-import { Event } from "@/types";
+import { EventResponse } from "@/types";
+import { useQuery } from "@tanstack/react-query";
+import axios, { AxiosPromise } from "axios";
 
-export function useEvento(eventoId: string) {
-  const [evento, setEvento] = useState<Event | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [erro, setErro] = useState<boolean>(false);
+const API_URL = "https://backend-xvd8.onrender.com";
 
-  useEffect(() => {
-    if (!eventoId) return;
+const fetchData = async (): AxiosPromise<EventResponse> => {
+  const response = await axios.get<EventResponse>(API_URL + "/events");
+  return response;
+};
 
-    const fetchEvento = async () => {
-      setLoading(true);
-      setErro(false);
+export function useEventData() {
+  const query = useQuery({
+    queryKey: ["events-data"],
+    queryFn: fetchData
+  });
 
-      try {
-        const response = await api.get<Event[]>("/events", {
-          params: { id: eventoId }
-        });
-
-        if (response.data.length === 0) {
-          throw new Error("Evento não encontrado");
-        }
-
-        setEvento(response.data[0]);
-      } catch (error) {
-        alert(`Erro ao buscar evento: ${error}`);
-        setErro(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchEvento();
-  }, [eventoId]);
-
-  return { evento, loading, erro };
+  return {
+    ...query,
+    data: query.data?.data
+  };
 }
