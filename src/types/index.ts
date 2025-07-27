@@ -51,6 +51,3 @@ export interface Event {
   ticketPrice: number;
   userId: string;
 }
-export interface EventResponse {
-  data: Event[];
-}

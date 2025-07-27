@@ -13,11 +13,11 @@ import Image from "next/image";
 import { useEventData } from "@/hooks/use-get-event-info";
 
 export default function CreatedEvent() {
-  const { data } = useEventData();
+  const { data, isSuccess } = useEventData();
 
   const isMobile = useMediaQuery({ maxWidth: 768 });
 
-  if (!data || !data.data || data.data.length === 0) {
+  if (isSuccess && data?.length === 0) {
     return (
       <div className="flex justify-center">
         <div className="bg-primary mt-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
@@ -34,7 +34,7 @@ export default function CreatedEvent() {
           <Filter />
         </div>
         <div className="flex flex-col gap-8">
-          {data.data.map((event) => (
+          {data?.map((event) => (
             <div
               key={event.id}
               className={`bg-admin flex flex-col items-center justify-center gap-4 rounded border-none p-4 ${isMobile ? "h-[295px] w-[306px]" : "h-[165px] flex-row items-center justify-center"}`}
