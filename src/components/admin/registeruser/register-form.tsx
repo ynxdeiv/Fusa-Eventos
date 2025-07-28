@@ -9,7 +9,6 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-// Schema Zod para validação
 const registerSchema = z.object({
   name: z.string().min(1, "O nome é obrigatório"),
   email: z.string().email("Email inválido"),
@@ -23,7 +22,7 @@ const registerSchema = z.object({
     .string()
     .min(10, "Telefone deve ter pelo menos 10 dígitos")
     .max(15, "Telefone muito longo"),
-  url: z.string().url("Adicione uma url válida")
+  url: z.url("Adicione uma url válida")
 });
 
 type RegisterUserFormType = z.infer<typeof registerSchema>;
@@ -42,7 +41,6 @@ export function RegisterUserForm() {
     mode: "all"
   });
 
-  // Formata o CPF conforme o usuário digita
   const formatCPF = (value: string) => {
     const cleanValue = value.replace(/\D/g, "");
     return cleanValue
@@ -74,76 +72,85 @@ export function RegisterUserForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full max-w-md flex-col gap-3"
+      className="mx-auto flex w-full max-w-full flex-col gap-4 px-4 sm:max-w-lg md:max-w-xl lg:max-w-3xl"
     >
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="name">Nome completo</Label>
-        <Input
-          {...register("name")}
-          id="name"
-          placeholder="Insira seu nome completo"
-        />
-        {errors.name && (
-          <span className="text-destructive text-xs">
-            {errors.name.message}
-          </span>
-        )}
+      {/* Campos organizados em grid para telas médias para cima */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="name">Nome completo</Label>
+          <Input
+            {...register("name")}
+            id="name"
+            placeholder="Insira seu nome completo"
+          />
+          {errors.name && (
+            <span className="text-destructive text-xs">
+              {errors.name.message}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="cpf">CPF</Label>
+          <Input
+            {...register("cpf")}
+            id="cpf"
+            placeholder="000.000.000-00"
+            maxLength={14}
+            onChange={handleCPFChange}
+          />
+          {errors.cpf && (
+            <span className="text-destructive text-xs">
+              {errors.cpf.message}
+            </span>
+          )}
+        </div>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="cpf">CPF</Label>
-        <Input
-          {...register("cpf")}
-          id="cpf"
-          placeholder="000.000.000-00"
-          maxLength={14}
-          onChange={handleCPFChange}
-        />
-        {errors.cpf && (
-          <span className="text-destructive text-xs">{errors.cpf.message}</span>
-        )}
-      </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="age">Idade</Label>
+          <Input
+            {...register("age")}
+            id="age"
+            type="number"
+            placeholder="Insira sua idade"
+          />
+          {errors.age && (
+            <span className="text-destructive text-xs">
+              {errors.age.message}
+            </span>
+          )}
+        </div>
 
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="age">Idade</Label>
-        <Input
-          {...register("age")}
-          id="age"
-          type="number"
-          placeholder="Insira sua idade"
-        />
-        {errors.age && (
-          <span className="text-destructive text-xs">{errors.age.message}</span>
-        )}
-      </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="email">Seu Email</Label>
+          <Input
+            {...register("email")}
+            id="email"
+            type="email"
+            placeholder="Insira seu email aqui"
+          />
+          {errors.email && (
+            <span className="text-destructive text-xs">
+              {errors.email.message}
+            </span>
+          )}
+        </div>
 
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="email">Seu Email</Label>
-        <Input
-          {...register("email")}
-          id="email"
-          type="email"
-          placeholder="Insira seu email aqui"
-        />
-        {errors.email && (
-          <span className="text-destructive text-xs">
-            {errors.email.message}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="phone">Telefone</Label>
-        <Input
-          {...register("phone")}
-          id="phone"
-          placeholder="Insira seu Telefone"
-        />
-        {errors.phone && (
-          <span className="text-destructive text-xs">
-            {errors.phone.message}
-          </span>
-        )}
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="phone">Telefone</Label>
+          <Input
+            {...register("phone")}
+            id="phone"
+            placeholder="Insira seu Telefone"
+          />
+          {errors.phone && (
+            <span className="text-destructive text-xs">
+              {errors.phone.message}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-col gap-1">
