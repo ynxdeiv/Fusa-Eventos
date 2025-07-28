@@ -13,6 +13,10 @@ import { Arrow } from "@/components/icons";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useSendPasswordReset } from "@/hooks/use-send-password-reset";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
+import { Spinner } from "@/components/ui/spinner";
 
 const resetSchema = z.object({
   email: z.email("Por favor, insira um e-mail válido")
@@ -29,6 +33,8 @@ export function ForgotPasswordDialogContent({
   handleReturnToLoginDialog,
   handleSentPasswordResetDialog
 }: ForgotPasswordDialogProps) {
+  const { mutate, isSuccess, isPending, isError } = useSendPasswordReset();
+
   const {
     register,
     formState: { errors },
@@ -37,11 +43,26 @@ export function ForgotPasswordDialogContent({
     resolver: zodResolver(resetSchema)
   });
 
-  const onSubmit = () => {
-    // Aqui você pode adicionar a lógica para enviar o e-mail de redefinição de senha
-    // Após o envio, chama a função para mudar o conteúdo do diálogo
-    handleSentPasswordResetDialog();
+  const onSubmit = (data: ResetFormType) => {
+    mutate(data.email);
   };
+
+  useEffect(() => {
+    if (isSuccess) {
+      handleSentPasswordResetDialog();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSuccess]);
+
+  useEffect(() => {
+    if (isError) {
+      toast("Ocorreu um envio ao enviar o email de redefinição de senha", {
+        autoClose: 1500,
+        theme: "dark",
+        type: "error"
+      });
+    }
+  }, [isError]);
 
   return (
     <>
@@ -80,7 +101,9 @@ export function ForgotPasswordDialogContent({
             </span>
           )}
         </div>
-        <Button>Continuar</Button>
+        <Button className="flex items-center gap-1" disabled={isPending}>
+          {isPending ? <Spinner className="text-white" /> : "Continuar"}
+        </Button>
       </form>
     </>
   );

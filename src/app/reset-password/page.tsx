@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 
-export default function NewPasswordPage() {
+export default function ResetPasswordPage() {
   const { push } = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
@@ -30,7 +30,7 @@ export default function NewPasswordPage() {
     <div className="flex h-screen items-center justify-center">
       <Dialog open={true}>
         <DialogContent showCloseButton={false} className="border-transparent">
-          <NewPasswordDialogContent />
+          <NewPasswordDialogContent token={token} />
         </DialogContent>
       </Dialog>
     </div>

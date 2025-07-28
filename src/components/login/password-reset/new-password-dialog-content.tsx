@@ -12,13 +12,18 @@ import {
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/password-input";
+import { useResetPassword } from "@/hooks/use-reset-password";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import { Spinner } from "@/components/ui/spinner";
 
 const resetSchema = z
   .object({
-    password: z.string().min(6, "A senha precisa ter pelo menos 6 caracteres"),
+    password: z.string().min(8, "A senha precisa ter pelo menos 8 caracteres"),
     confirmPassword: z
       .string()
-      .min(6, "A confirmação da senha precisa ter pelo menos 6 caracteres")
+      .min(8, "A confirmação da senha precisa ter pelo menos 8 caracteres")
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "As senhas não conferem",
@@ -27,7 +32,15 @@ const resetSchema = z
 
 type ResetFormType = z.infer<typeof resetSchema>;
 
-export function NewPasswordDialogContent() {
+interface NewPasswordDialogContentProps {
+  token: string;
+}
+
+export function NewPasswordDialogContent({
+  token
+}: NewPasswordDialogContentProps) {
+  const { push } = useRouter();
+
   const {
     register,
     formState: { errors },
@@ -36,7 +49,42 @@ export function NewPasswordDialogContent() {
     resolver: zodResolver(resetSchema)
   });
 
-  const onSubmit = () => {};
+  const {
+    mutate: resetPassword,
+    isPending,
+    isSuccess,
+    isError
+  } = useResetPassword();
+
+  const onSubmit = (data: ResetFormType) => {
+    resetPassword({
+      newPassword: data.password,
+      token
+    });
+  };
+
+  useEffect(() => {
+    if (isSuccess) {
+      toast("Senha alterada com sucesso!", {
+        autoClose: 1500,
+        theme: "dark",
+        type: "success"
+      });
+
+      push("/");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSuccess]);
+
+  useEffect(() => {
+    if (isError) {
+      toast("Não foi possível redefinir a senha.", {
+        autoClose: 1500,
+        theme: "dark",
+        type: "error"
+      });
+    }
+  }, [isError]);
 
   return (
     <>
@@ -77,7 +125,9 @@ export function NewPasswordDialogContent() {
             </span>
           )}
         </div>
-        <Button className="mt-4">Confirmar</Button>
+        <Button className="mt-4 flex items-center gap-1" disabled={isPending}>
+          {isPending ? <Spinner className="text-white" /> : "Confirmar"}
+        </Button>
       </form>
     </>
   );
