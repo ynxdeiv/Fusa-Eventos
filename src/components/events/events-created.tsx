@@ -29,7 +29,7 @@ export default function CreatedEvent() {
 
   return (
     <div className="flex justify-center">
-      <div className="bg-primary mt-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
+      <div className="bg-primary mt-[20px] flex flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
         <div>
           <Filter />
         </div>
@@ -67,7 +67,7 @@ export default function CreatedEvent() {
                 </>
               ) : (
                 <>
-                  <div className="flex max-w-[250px] flex-col justify-evenly bg-transparent text-justify">
+                  <div className="flex w-[250px] flex-col justify-evenly bg-transparent text-justify">
                     <p className="text-admin h-[20px] w-fit rounded-2xl border-0 bg-white p-0.5 text-center text-[12px] uppercase">
                       {event.category}
                     </p>

@@ -12,8 +12,10 @@ export default function MyEventsPage({
 }>) {
   return (
     <>
-      <Header />
-      {children}
+      <main className="bg-primary flex h-dvh w-full flex-col items-center">
+        <Header />
+        {children}
+      </main>
     </>
   );
 }

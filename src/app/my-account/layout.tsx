@@ -12,7 +12,7 @@ export default function MyAccountPage({
 }>) {
   return (
     <>
-      <main className="bg-admin flex h-dvh w-full flex-col items-center">
+      <main className="bg-primary flex h-dvh w-full flex-col items-center">
         <Header />
         {children}
       </main>
