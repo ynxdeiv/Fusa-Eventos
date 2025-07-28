@@ -47,3 +47,9 @@ export const getEventsFn = async (
 ): Promise<AxiosResponse<Event[]>> => {
   return await api.get(`/events?userId=${userId}`);
 };
+
+export const deleteEventFn = async (id: string) => {
+  return await api.delete("/events", {
+    params: { id }
+  });
+};
