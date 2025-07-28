@@ -51,3 +51,10 @@ export interface Event {
   ticketPrice: number;
   userId: string;
 }
+
+export interface CreateUserData {
+  name: string;
+  email: string;
+  age: number;
+  image: string;
+}

@@ -1,7 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { api } from "./axios";
 import { CreateEventBody, Event } from "@/types";
-
 type LoginResponse = {
   access_token: string;
 };
@@ -43,6 +42,8 @@ export const getCepData = async (cep: string) => {
   }
 };
 
-export const getEventsFn = async (): Promise<AxiosResponse<Event[]>> => {
-  return await api.get("/events");
+export const getEventsFn = async (
+  userId: string
+): Promise<AxiosResponse<Event[]>> => {
+  return await api.get(`/events?userId=${userId}`);
 };

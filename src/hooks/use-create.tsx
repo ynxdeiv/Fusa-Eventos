@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { api } from "@/lib/axios";
 import { toast } from "react-toastify";
-
-interface CreateUserData {
-  name: string;
-  email: string;
-  age: number;
-  password: string;
-  image: string;
-}
+import { CreateUserData } from "@/types";
 
 interface UseCreateUserReturn {
   createUser: (data: CreateUserData) => Promise<boolean>;
