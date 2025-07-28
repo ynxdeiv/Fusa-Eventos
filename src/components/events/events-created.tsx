@@ -1,6 +1,6 @@
 "use client";
 import { useMediaQuery } from "react-responsive";
-import { LocationPin, Calendar, Trash, Filter, Pencil } from "../icons";
+import { LocationPin, Calendar, Trash, Pencil } from "../icons";
 import { Progress } from "@/components/ui/progress";
 import Image from "next/image";
 import { useEventData } from "@/hooks/use-get-event-info";
@@ -8,11 +8,11 @@ import EventsEmpty from "@/components/events/events-not-found";
 import { useDeleteEvent } from "@/hooks/use-delet-event";
 
 export default function CreatedEvent() {
-  const { data, isSuccess } = useEventData();
+  const { data } = useEventData();
   const isMobile = useMediaQuery({ maxWidth: 768 });
-  const deleteEvent = useDeleteEvent(); // <- HOOK DE DELETE
+  const deleteEvent = useDeleteEvent();
 
-  if (isSuccess && (!data || data.length === 0)) {
+  if (!data || data.length === 0) {
     return (
       <div className="flex justify-center">
         <EventsEmpty />
@@ -23,9 +23,6 @@ export default function CreatedEvent() {
   return (
     <div className="flex justify-center">
       <div className="bg-primary mt-[20px] flex flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
-        <div>
-          <Filter />
-        </div>
         <div className="flex flex-col gap-8">
           {data?.map((event) => {
             const handleDelete = () => {

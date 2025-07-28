@@ -165,8 +165,13 @@ export function RegisterUserForm() {
         )}
       </div>
 
-      <Button type="submit" variant="outline" disabled={loading}>
-        {loading ? "Cadastrando..." : "Cadastrar Novo Anunciante +"}
+      <Button
+        type="submit"
+        variant="outline"
+        disabled={loading}
+        className="transition-colors hover:bg-gray-100 hover:text-gray-900"
+      >
+        {loading ? "Cadastrando..." : "Cadastrar Novo Anunciante "}
       </Button>
     </form>
   );
