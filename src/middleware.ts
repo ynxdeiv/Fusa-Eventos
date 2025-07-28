@@ -40,10 +40,13 @@ export async function middleware(request: NextRequest) {
   ) {
     return NextResponse.redirect(url);
   }
+  if (payload.role !== "EVENT_OWNER" && pathname.startsWith("/my-account")) {
+    return NextResponse.redirect(url);
+  }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"]
+  matcher: ["/dashboard/:path*", "/my-account/:path*"]
 };

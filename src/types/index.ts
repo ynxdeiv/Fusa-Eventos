@@ -34,3 +34,20 @@ export interface AttractionsType {
 export interface CreateEventFormHandlerType {
   form: UseFormReturn<CreateSchemaType>;
 }
+
+export interface Event {
+  id: string;
+  name: string;
+  date: string;
+  image: string;
+  description: string;
+  cep: string;
+  addressNumber: number;
+  complement?: string;
+  category: string;
+  attractions: AttractionsType[];
+  ticketType: string;
+  ticketNumber: number;
+  ticketPrice: number;
+  userId: string;
+}

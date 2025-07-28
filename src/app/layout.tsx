@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Zen_Dots, Sora, Inter } from "next/font/google";
 import "../app/globals.css";
+import "react-day-picker/style.css";
 import { ReactQueryProvider } from "@/providers/react-query-provider";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "@/contexts/auth-context";
@@ -34,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="pt-Br">
       <body
-        className={`${sora.variable} ${zendots.variable} ${inter.variable} antialiased`}
+        className={`${sora.variable} ${zendots.variable} ${inter.variable} w-full antialiased`}
       >
         <ReactQueryProvider>
           <AuthProvider>
