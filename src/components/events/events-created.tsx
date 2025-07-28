@@ -1,128 +1,49 @@
 "use client";
-import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
-import { LocationPin, Calendar, Trash, Filter, Pencil } from "../icons";
+import {
+  LocationPin,
+  Calendar,
+  Trash,
+  Filter,
+  Pencil,
+  NotFoundLoupe
+} from "../icons";
 import { Progress } from "@/components/ui/progress";
 import Image from "next/image";
-
-interface Event {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-  address: string;
-  date: string;
-  time: string;
-  price: number;
-  totalTickets: number;
-  soldTickets: number;
-  category: string;
-}
+import { useEventData } from "@/hooks/use-get-event-info";
 
 export default function CreatedEvent() {
-  const [events, setEvents] = useState<Event[]>([]);
+  const { data, isSuccess } = useEventData();
 
-  useEffect(() => {
-    setTimeout(() => {
-      setEvents([
-        {
-          id: "1",
-          title: "NOME DO EVENTO",
-          description:
-            "non leo. dignissim, ipsum quis faucibus nec laoreet non, ipsum leo. faucibus Praesent In Sed vitae Praesent Ut nec elit in",
-          imageUrl:
-            "https://i.pinimg.com/originals/ae/b8/f6/aeb8f66cb6204442eea390d663694daf.jpg",
-          address: "Rua tal de tal de tal",
-          date: "20, Maio, 2025 ",
-          time: "11:00 da Manhã",
-          price: 60,
-          totalTickets: 150,
-          soldTickets: 90,
-          category: "Música"
-        },
-        {
-          id: "2",
-          title: "NOME DO EVENTO",
-          description:
-            "non leo. dignissim, ipsum quis faucibus nec laoreet non, ipsum leo. faucibus Praesent In Sed vitae Praesent Ut nec elit in",
-          imageUrl:
-            "https://i.pinimg.com/originals/ae/b8/f6/aeb8f66cb6204442eea390d663694daf.jpg",
-          address: "Rua tal de tal de tal",
-          date: "20, Maio, 2025 ",
-          time: "11:00 da Manhã",
-          price: 60,
-          totalTickets: 150,
-          soldTickets: 90,
-          category: "Música"
-        },
-        {
-          id: "3",
-          title: "NOME DO EVENTO",
-          description:
-            "non leo. dignissim, ipsum quis faucibus nec laoreet non, ipsum leo. faucibus Praesent In Sed vitae Praesent Ut nec elit in",
-          imageUrl:
-            "https://i.pinimg.com/originals/ae/b8/f6/aeb8f66cb6204442eea390d663694daf.jpg",
-          address: "Rua tal de tal de tal",
-          date: "20, Maio, 2025 ",
-          time: "11:00 da Manhã",
-          price: 60,
-          totalTickets: 150,
-          soldTickets: 90,
-          category: "Música"
-        },
-        {
-          id: "4",
-          title: "NOME DO EVENTO",
-          description:
-            "non leo. dignissim, ipsum quis faucibus nec laoreet non, ipsum leo. faucibus Praesent In Sed vitae Praesent Ut nec elit in",
-          imageUrl:
-            "https://i.pinimg.com/originals/ae/b8/f6/aeb8f66cb6204442eea390d663694daf.jpg",
-          address: "Rua tal de tal de tal",
-          date: "20, Maio, 2025 ",
-          time: "11:00 da Manhã",
-          price: 60,
-          totalTickets: 150,
-          soldTickets: 90,
-          category: "Música"
-        },
-        {
-          id: "5",
-          title: "NOME DO EVENTO",
-          description:
-            "non leo. dignissim, ipsum quis faucibus nec laoreet non, ipsum leo. faucibus Praesent In Sed vitae Praesent Ut nec elit in",
-          imageUrl:
-            "https://i.pinimg.com/originals/ae/b8/f6/aeb8f66cb6204442eea390d663694daf.jpg",
-          address: "Rua tal de tal de tal",
-          date: "20, Maio, 2025 ",
-          time: "11:00 da Manhã",
-          price: 60,
-          totalTickets: 150,
-          soldTickets: 90,
-          category: "Música"
-        }
-      ]);
-    });
-  }, []);
   const isMobile = useMediaQuery({ maxWidth: 768 });
+
+  if (isSuccess && data?.length === 0) {
+    return (
+      <div className="flex justify-center">
+        <div className="bg-primary mt-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
+          <NotFoundLoupe />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex justify-center">
-      <div className="bg-primary mt-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
+      <div className="bg-primary mt-[20px] flex flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
         <div>
           <Filter />
         </div>
         <div className="flex flex-col gap-8">
-          {events.map((event) => (
+          {data?.map((event) => (
             <div
               key={event.id}
-              className={`bg-admin flex flex-col items-center gap-4 rounded border-none p-4 ${isMobile ? "h-[295px] w-[306px]" : "h-[165px] flex-row"}`}
+              className={`bg-admin flex flex-col items-center justify-center gap-4 rounded border-none p-4 ${isMobile ? "h-[295px] w-[306px]" : "h-[165px] flex-row items-center justify-center"}`}
             >
-              {/* Imagem adaptável */}
               <div
                 className={`${isMobile ? "h-[130px] w-[306px]" : "border-primary h-[127px] w-[165px] flex-shrink-0 border-3 shadow-md"} relative overflow-hidden rounded-[8px]`}
               >
                 <Image
-                  src={event.imageUrl}
+                  src={event.image}
                   alt="Imagem do evento"
                   layout="fill"
                   objectFit="cover"
@@ -134,10 +55,10 @@ export default function CreatedEvent() {
                 <>
                   <div className="flex max-w-[250px] flex-col">
                     <p className="text-admin h-[20px] w-fit rounded-2xl bg-white p-0.5 text-center text-[12px] uppercase">
-                      tag do evento
+                      {event.category}
                     </p>
                     <h1 className="text-[20px] font-bold text-white uppercase">
-                      {event.title}
+                      {event.name}
                     </h1>
                     <p className="text-[12px] overflow-ellipsis text-white">
                       {event.description}
@@ -146,12 +67,12 @@ export default function CreatedEvent() {
                 </>
               ) : (
                 <>
-                  <div className="flex max-w-[250px] flex-col justify-evenly bg-transparent text-justify">
+                  <div className="flex w-[250px] flex-col justify-evenly bg-transparent text-justify">
                     <p className="text-admin h-[20px] w-fit rounded-2xl border-0 bg-white p-0.5 text-center text-[12px] uppercase">
-                      tag do evento
+                      {event.category}
                     </p>
                     <h1 className="text-[20px] font-bold text-white uppercase">
-                      {event.title}
+                      {event.name}
                     </h1>
                     <p className="text-[12px] overflow-ellipsis text-white">
                       {event.description}
@@ -162,7 +83,7 @@ export default function CreatedEvent() {
                     <div className="flex items-center gap-2">
                       <Calendar />
                       <p className="text-[14px] leading-tight text-white">
-                        {event.address}
+                        {event.addressNumber}
                       </p>
                     </div>
 
@@ -170,10 +91,13 @@ export default function CreatedEvent() {
                       <LocationPin />
                       <div className="flex flex-col">
                         <p className="text-[14px] leading-tight text-white">
-                          {event.date}
+                          {new Date(event.date).toLocaleDateString("pt-BR")}
                         </p>
                         <p className="text-[14px] leading-tight text-white">
-                          {event.time}
+                          {new Date(event.date).toLocaleTimeString("pt-BR", {
+                            hour: "2-digit",
+                            minute: "2-digit"
+                          })}
                         </p>
                       </div>
                     </div>
@@ -194,7 +118,7 @@ export default function CreatedEvent() {
                   <div className="flex h-full w-fit flex-col justify-center rounded bg-transparent px-2 py-1">
                     <div>
                       <span className="font-bold text-white">
-                        {event.totalTickets - event.soldTickets}
+                        {event.ticketNumber}
                       </span>
                     </div>
                     <div>
@@ -206,7 +130,7 @@ export default function CreatedEvent() {
 
                   <div className="flex h-full w-fit flex-col items-center justify-center rounded bg-transparent px-2 py-1">
                     <p className="text-[14px] font-bold text-white">
-                      ${event.price}
+                      R$ {event.ticketPrice}
                     </p>
                   </div>
 

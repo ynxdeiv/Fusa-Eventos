@@ -32,9 +32,11 @@ export function EventOwnerHeader() {
             Meus Eventos <CalendarCheck />
           </Button>
         </Link>
-        <button className="flex items-center justify-center">
-          <UserIcon />
-        </button>
+        <Link href="/my-account">
+          <button className="flex items-center justify-center">
+            <UserIcon />
+          </button>
+        </Link>
 
         <button className="text-white" onClick={handleLogout}>
           <LogoutIcon className="h-10 w-5" />

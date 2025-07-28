@@ -58,3 +58,39 @@ export function formatCep(cep: string) {
   }
   return numbers;
 }
+
+export function generatePagination(currentPage: number, totalPages: number) {
+  const pagination = [];
+  const maxVisible = 5;
+
+  pagination.push(1);
+
+  let start = Math.max(2, currentPage - 2);
+  let end = Math.min(totalPages - 1, currentPage + 2);
+
+  if (currentPage < 4) {
+    end = Math.min(totalPages - 1, maxVisible);
+  }
+
+  if (currentPage > totalPages - 3) {
+    start = Math.max(2, totalPages - maxVisible + 1);
+  }
+
+  if (start > 2) {
+    pagination.push("...");
+  }
+
+  for (let i = start; i <= end; i++) {
+    pagination.push(i);
+  }
+
+  if (end < totalPages - 1) {
+    pagination.push("...");
+  }
+
+  if (totalPages > 1) {
+    pagination.push(totalPages);
+  }
+
+  return pagination;
+}
