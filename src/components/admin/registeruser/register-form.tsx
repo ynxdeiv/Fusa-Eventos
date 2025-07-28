@@ -1,39 +1,30 @@
 "use client";
+
+import { useCreateUser } from "@/hooks/use-create";
 import { cpf } from "cpf-cnpj-validator";
-import { PasswordInput } from "@/components/password-input";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useCreateUser } from "@/hooks/use-create";
-const registerSchema = z
-  .object({
-    name: z.string().min(1, "O nome é obrigatório"),
-    email: z.email("Email inválido"),
-    age: z.string().min(1, "A idade é obrigatória"),
-    password: z.string().min(6, "A senha precisa ter pelo menos 6 caracteres"),
-    confirmPassword: z
-      .string()
-      .min(6, "A confirmação da senha precisa ter pelo menos 6 caracteres"),
-    cpf: z
-      .string()
-      .min(11, "CPF deve ter 11 dígitos")
-      .max(14, "CPF inválido")
-      .refine((value) => cpf.isValid(value), {
-        message: "CPF inválido"
-      }),
-    phone: z
-      .string()
-      .min(10, "Telefone deve ter pelo menos 10 dígitos")
-      .max(15, "Telefone muito longo"),
-    url: z.url("Adicione uma url valida")
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não conferem",
-    path: ["confirmPassword"]
-  });
+
+// Schema Zod para validação
+const registerSchema = z.object({
+  name: z.string().min(1, "O nome é obrigatório"),
+  email: z.string().email("Email inválido"),
+  age: z.string().min(1, "A idade é obrigatória"),
+  cpf: z
+    .string()
+    .min(11, "CPF deve ter 11 dígitos")
+    .max(14, "CPF inválido")
+    .refine((value) => cpf.isValid(value), { message: "CPF inválido" }),
+  phone: z
+    .string()
+    .min(10, "Telefone deve ter pelo menos 10 dígitos")
+    .max(15, "Telefone muito longo"),
+  url: z.string().url("Adicione uma url válida")
+});
 
 type RegisterUserFormType = z.infer<typeof registerSchema>;
 
@@ -51,9 +42,9 @@ export function RegisterUserForm() {
     mode: "all"
   });
 
+  // Formata o CPF conforme o usuário digita
   const formatCPF = (value: string) => {
     const cleanValue = value.replace(/\D/g, "");
-
     return cleanValue
       .replace(/(\d{3})(\d)/, "$1.$2")
       .replace(/(\d{3})(\d)/, "$1.$2")
@@ -71,15 +62,13 @@ export function RegisterUserForm() {
       name: data.name,
       email: data.email,
       age: parseInt(data.age),
-      password: data.password,
       image: data.url
     };
 
-    const success = await createUser(userData);
-
-    if (success) {
+    try {
+      await createUser(userData);
       reset();
-    }
+    } catch {}
   };
 
   return (
@@ -91,7 +80,6 @@ export function RegisterUserForm() {
         <Label htmlFor="name">Nome completo</Label>
         <Input
           {...register("name")}
-          type="text"
           id="name"
           placeholder="Insira seu nome completo"
         />
@@ -106,7 +94,6 @@ export function RegisterUserForm() {
         <Label htmlFor="cpf">CPF</Label>
         <Input
           {...register("cpf")}
-          type="text"
           id="cpf"
           placeholder="000.000.000-00"
           maxLength={14}
@@ -121,8 +108,8 @@ export function RegisterUserForm() {
         <Label htmlFor="age">Idade</Label>
         <Input
           {...register("age")}
-          type="number"
           id="age"
+          type="number"
           placeholder="Insira sua idade"
         />
         {errors.age && (
@@ -134,9 +121,9 @@ export function RegisterUserForm() {
         <Label htmlFor="email">Seu Email</Label>
         <Input
           {...register("email")}
+          id="email"
           type="email"
           placeholder="Insira seu email aqui"
-          id="email"
         />
         {errors.email && (
           <span className="text-destructive text-xs">
@@ -149,7 +136,6 @@ export function RegisterUserForm() {
         <Label htmlFor="phone">Telefone</Label>
         <Input
           {...register("phone")}
-          type="text"
           id="phone"
           placeholder="Insira seu Telefone"
         />
@@ -161,39 +147,11 @@ export function RegisterUserForm() {
       </div>
 
       <div className="flex flex-col gap-1">
-        <Label htmlFor="password">Sua senha</Label>
-        <PasswordInput
-          {...register("password")}
-          error={!!errors.password}
-          id="password"
-        />
-        {errors.password && (
-          <span className="text-destructive text-xs">
-            {errors.password.message}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="confirmPassword">Digite Novamente</Label>
-        <PasswordInput
-          {...register("confirmPassword")}
-          error={!!errors.confirmPassword}
-          id="confirmPassword"
-        />
-        {errors.confirmPassword && (
-          <span className="text-destructive text-xs">
-            {errors.confirmPassword.message}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-1">
         <Label htmlFor="url">Foto do perfil</Label>
         <Input
           {...register("url")}
-          placeholder="Insira a URL da imagem"
           id="url"
+          placeholder="Insira a URL da imagem"
         />
         {errors.url && (
           <span className="text-destructive text-xs">{errors.url.message}</span>

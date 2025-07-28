@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { api } from "./axios";
-import { CreateEventBody, Event } from "@/types";
+import { CreateEventBody, Event, CreateUserData } from "@/types";
 type LoginResponse = {
   access_token: string;
 };
@@ -52,4 +52,8 @@ export const deleteEventFn = async (id: string) => {
   return await api.delete("/events", {
     params: { id }
   });
+};
+
+export const createUserFn = (data: CreateUserData) => {
+  return api.post("/users", data);
 };
