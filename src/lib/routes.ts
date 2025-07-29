@@ -53,12 +53,6 @@ export const getEventsFn = async (
 ): Promise<AxiosResponse<Event[]>> => {
   const url = new URLSearchParams();
 
-  if (params?.date) {
-    params.date = new Date(params.date)
-      ? new Date(params.date).toISOString()
-      : "";
-  }
-
   if (params) {
     Object.entries(params).map((item) => {
       if (String(item[1]).trim() !== "") {
