@@ -81,6 +81,10 @@ export function EventFilterPopup({
     handleSetCategoriesSelected(categories);
   }, [categories]);
 
+  useEffect(() => {
+    if (selectedDate) setDate(selectedDate);
+  }, [selectedDate]);
+
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>

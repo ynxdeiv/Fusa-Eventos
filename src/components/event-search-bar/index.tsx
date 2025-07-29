@@ -1,12 +1,19 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { MagnifyingGlass, SlidersHorizontal, XCircle } from "../icons";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { EventFilterPopup } from "./event-filter-popup";
+import { formatDate } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
+import { isValid, parseISO } from "date-fns";
+import { useCategories } from "@/hooks/use-categories";
 
 export function EventSearchBar() {
+  const searchParams = useSearchParams();
+  const { categories, isSuccess: isCategoriesSuccess } = useCategories();
+
   const [categoriesSelected, setCategoriesSelected] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
   const [inputValue, setInputValue] = useState("");
@@ -27,9 +34,9 @@ export function EventSearchBar() {
     const url = new URLSearchParams();
 
     const params = {
-      date: selectedDate ? selectedDate?.toISOString() : "",
+      date: selectedDate ? formatDate(selectedDate) : "",
       name: inputValue,
-      category: categoriesSelected.join(" ")
+      category: categoriesSelected.join(",")
     };
 
     Object.entries(params).map((item) => {
@@ -40,6 +47,32 @@ export function EventSearchBar() {
 
     window.location.href = `/events?${url.toString()}`;
   }
+
+  useEffect(() => {
+    const date = searchParams.get("date");
+    const name = searchParams.get("name");
+
+    if (name) setInputValue(name);
+
+    if (date && isValid(new Date(date))) {
+      setSelectedDate(new Date(parseISO(date)));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const category = searchParams.get("category");
+
+    if (category && isCategoriesSuccess) {
+      const filterCategoriesRaw = category.split(",");
+      filterCategoriesRaw.map((item) => {
+        if (categories?.find((category) => category.categorytext === item)) {
+          setCategoriesSelected((prev) => [...prev, item]);
+        }
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCategoriesSuccess]);
 
   return (
     <section className="mx-auto flex w-full max-w-[584px] flex-col items-center gap-[10px]">
