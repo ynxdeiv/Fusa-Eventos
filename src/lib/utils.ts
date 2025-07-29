@@ -1,7 +1,8 @@
 import { clsx, type ClassValue } from "clsx";
-import { isAfter, parse } from "date-fns";
+import { format, isAfter, parse } from "date-fns";
 import { twMerge } from "tailwind-merge";
 import Cookies from "js-cookie";
+import { ptBR } from "date-fns/locale";
 
 export enum TicketTypeEnum {
   CASADINHA = "CASADINHA",
@@ -93,4 +94,14 @@ export function generatePagination(currentPage: number, totalPages: number) {
   }
 
   return pagination;
+}
+
+export function formatEventDate(date: string) {
+  const dayWeek = format(date, "EEEE", { locale: ptBR });
+  const dayFormatted = dayWeek.replace("-feira", "");
+  const dayCapitalize =
+    dayFormatted.charAt(0).toUpperCase() + dayFormatted.slice(1);
+
+  const rest = format(date, "dd 'de' MMM 'às' HH:mm", { locale: ptBR });
+  return `${dayCapitalize}, ${rest}`;
 }
