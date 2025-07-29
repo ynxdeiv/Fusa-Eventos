@@ -7,7 +7,10 @@ export function useEventData() {
 
   const query = useQuery({
     queryKey: ["events-data", user?.id],
-    queryFn: () => getEventsFn(user!.id),
+    queryFn: () =>
+      getEventsFn({
+        userId: user.id
+      }),
     enabled: isAuthenticated && !!user?.id
   });
 
