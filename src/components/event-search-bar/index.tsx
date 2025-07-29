@@ -8,6 +8,8 @@ import { EventFilterPopup } from "./event-filter-popup";
 
 export function EventSearchBar() {
   const [categoriesSelected, setCategoriesSelected] = useState<string[]>([]);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [inputValue, setInputValue] = useState("");
 
   function handleSetCategories(categories: string[]) {
     setCategoriesSelected(categories);
@@ -19,13 +21,24 @@ export function EventSearchBar() {
     );
   }
 
-  function handleOnSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function handleOnSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
 
-    const form = event.currentTarget;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const eventName = (form.elements.namedItem("eventName") as HTMLInputElement)
-      ?.value;
+    const url = new URLSearchParams();
+
+    const params = {
+      date: selectedDate ? selectedDate?.toISOString() : "",
+      name: inputValue,
+      category: categoriesSelected.join(" ")
+    };
+
+    Object.entries(params).map((item) => {
+      if (String(item[1]).trim() !== "") {
+        url.append(item[0], String(item[1]));
+      }
+    });
+
+    window.location.href = `/events?${url.toString()}`;
   }
 
   return (
@@ -36,6 +49,8 @@ export function EventSearchBar() {
           name="eventName"
           placeholder="Buscar eventos"
           className="w-full rounded-tl-[16px] rounded-tr-[20px] rounded-br-[20px] rounded-bl-[16px] bg-white px-5 pl-5 text-black placeholder:text-black/50"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
         />
         <Button
           type="submit"
@@ -49,6 +64,8 @@ export function EventSearchBar() {
           <EventFilterPopup
             categories={categoriesSelected}
             handleSetCategories={handleSetCategories}
+            selectedDate={selectedDate}
+            handleSelectedDate={setSelectedDate}
           >
             <Button
               className="bg-gradient-light-blue flex h-auto items-center gap-1 rounded-[20px] border-0 p-[10px] text-xs"
