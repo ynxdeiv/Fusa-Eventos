@@ -17,7 +17,7 @@ import { Separator } from "@/components/ui/separator";
 import { useGetEventById } from "@/hooks/use-get-event-by-id";
 import { useGetEvents } from "@/hooks/use-get-events";
 import { getCepData } from "@/lib/routes";
-import { formatCep, formatEventDate } from "@/lib/utils";
+import { cn, formatCep, formatEventDate } from "@/lib/utils";
 import { AddressFromCep } from "@/types";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -55,6 +55,7 @@ export default function EventDetailsPage() {
   if (!eventData) return;
 
   const event = eventData[0];
+  const moreEvents = events?.slice(0, 6).filter((item) => item.id !== event.id);
 
   return (
     <main className="min-h-dvh w-full pt-8">
@@ -75,7 +76,7 @@ export default function EventDetailsPage() {
         </button>
       </div>
 
-      <div className="relative z-10 -mt-24 flex h-[272px] w-full items-center justify-center">
+      <div className="relative z-10 -mt-24 flex w-full items-stretch justify-center">
         <div className="rounded-custom bg-light-gray shadow-ticket flex h-full w-[520px] flex-col gap-5 p-[30px]">
           <h3 className="text-2xl font-bold text-black uppercase">
             {event.name}
@@ -117,17 +118,25 @@ export default function EventDetailsPage() {
           </div>
         </div>
 
-        <div className="relative h-full">
+        <div className="relative">
           <div className="absolute top-1/2 size-[50px] -translate-1/2 rounded-full bg-black" />
           <div className="absolute top-1/2 h-[90%] -translate-1/2 border-[2px] border-dashed border-black" />
         </div>
 
-        <div className="rounded-custom bg-light-gray shadow-ticket flex h-full w-[272px] flex-col items-center justify-center gap-4 p-[30px]">
+        <div className="rounded-custom bg-light-gray shadow-ticket flex w-[272px] flex-col items-center justify-center gap-4 p-[30px]">
           <span className="flex items-center gap-1">
-            <Ticket /> Ingressos Disponíveis
+            <Ticket /> Ingressos{" "}
+            {event.active ? "Disponíveis" : "Indisponíveis"}
           </span>
 
-          <Button>Comprar Ingressos</Button>
+          <Button
+            disabled={!event.active}
+            className={cn("", {
+              ["bg-[#555555] hover:bg-[#494949]"]: !event.active
+            })}
+          >
+            Comprar Ingressos
+          </Button>
 
           <div className="flex w-full max-w-[180px] items-center gap-1">
             <div className="flex-1 border border-black" />
@@ -168,30 +177,26 @@ export default function EventDetailsPage() {
           <span className="pb-10 text-[2rem] text-white">Organizador</span>
           <div className="rounded-custom flex flex-col gap-6 bg-white/80 p-5">
             <div className="flex items-center gap-[10px]">
-              <div className="min-h-16 min-w-16 rounded-full bg-black" />
+              <div
+                className="min-h-16 min-w-16 rounded-full bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(${event.User.image})`
+                }}
+              />
               <span className="text-xl font-semibold text-black">
-                Parkwood Entertainment
+                {event.User.name}
               </span>
             </div>
 
-            <ul className="flex flex-col gap-3">
-              <li className="flex flex-col">
-                <span className="text-xs text-black">Número de telefone</span>
-                <span className="text-blue-2 text-base">(71) 94002-8922</span>
-              </li>
-
-              <li className="flex flex-col">
-                <span className="text-xs text-black">Email</span>
-                <span className="text-blue-2 text-base">
-                  parkwood@email.com
-                </span>
-              </li>
-
-              <li className="flex flex-col">
-                <span className="text-xs text-black">Website</span>
-                <span className="text-blue-2 text-base">parkwood.com</span>
-              </li>
-            </ul>
+            <div className="flex flex-col">
+              <span className="text-xs text-black">Email</span>
+              <Link
+                href={`mailto:${event.User.email}`}
+                className="text-blue-2 text-base"
+              >
+                {event.User.email}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -210,16 +215,21 @@ export default function EventDetailsPage() {
             </Link>
           </div>
 
-          <section className="grid grid-cols-3 gap-x-10 gap-y-[50px]">
-            {events?.slice(0, 6).map((event) => {
-              if (event.id === String(eventId)) return;
-              return (
-                <Link href={`/events/${event.id}`} key={event.id}>
-                  <EventCard event={event} />
-                </Link>
-              );
-            })}
-          </section>
+          {moreEvents && moreEvents?.length > 0 ? (
+            <section className="grid grid-cols-3 gap-x-10 gap-y-[50px]">
+              {moreEvents.map((event) => {
+                return (
+                  <Link href={`/events/${event.id}`} key={event.id}>
+                    <EventCard event={event} />
+                  </Link>
+                );
+              })}
+            </section>
+          ) : (
+            <div className="mx-auto text-lg text-white">
+              Não há outros eventos relacionados
+            </div>
+          )}
         </div>
       </div>
 

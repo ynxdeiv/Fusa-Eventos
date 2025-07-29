@@ -60,11 +60,17 @@ export function formatCep(cep: string) {
   return numbers;
 }
 
-export function generatePagination(currentPage: number, totalPages: number) {
+export function generatePagination(
+  currentPage: number,
+  eventsCount: number,
+  maxPerPage: number
+) {
   const pagination = [];
   const maxVisible = 5;
 
   pagination.push(1);
+
+  const totalPages = Math.ceil(eventsCount / maxPerPage);
 
   let start = Math.max(2, currentPage - 2);
   let end = Math.min(totalPages - 1, currentPage + 2);
