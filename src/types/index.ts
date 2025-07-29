@@ -1,3 +1,4 @@
+import { TicketTypeEnum } from "@/lib/utils";
 import { CreateSchemaType } from "@/schemas/create-event.schema";
 import { UseFormReturn } from "react-hook-form";
 
@@ -58,3 +59,34 @@ export interface CreateUserData {
   age: number;
   image: string;
 }
+
+export interface UserData extends CreateUserData {
+  id: string;
+  role: UserRole;
+}
+
+export type GetEventParams = Partial<{
+  id: string;
+  name: string;
+  date: string;
+  category: string;
+  ticketType: TicketTypeEnum;
+  userId: string;
+  active: boolean;
+}>;
+
+export type AddressFromCep = {
+  cep: string;
+  logradouro: string;
+  complemento: string;
+  unidade: string;
+  bairro: string;
+  localidade: string;
+  uf: string;
+  estado: string;
+  regiao: string;
+  ibge: string;
+  gia: string;
+  ddd: string;
+  siafi: string;
+};
