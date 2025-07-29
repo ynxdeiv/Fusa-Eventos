@@ -1,6 +1,12 @@
 import axios, { AxiosResponse } from "axios";
 import { api } from "./axios";
-import { CreateEventBody, Event, CreateUserData } from "@/types";
+import {
+  CreateEventBody,
+  Event,
+  CreateUserData,
+  GetEventParams
+} from "@/types";
+
 type LoginResponse = {
   access_token: string;
 };
@@ -43,9 +49,25 @@ export const getCepData = async (cep: string) => {
 };
 
 export const getEventsFn = async (
-  userId: string
+  params?: GetEventParams
 ): Promise<AxiosResponse<Event[]>> => {
-  return await api.get(`/events?userId=${userId}`);
+  const url = new URLSearchParams();
+
+  if (params?.date) {
+    params.date = new Date(params.date)
+      ? new Date(params.date).toISOString()
+      : "";
+  }
+
+  if (params) {
+    Object.entries(params).map((item) => {
+      if (String(item[1]).trim() !== "") {
+        url.append(item[0], String(item[1]));
+      }
+    });
+  }
+
+  return await api.get(`/events?${url.toString()}`);
 };
 
 export const deleteEventFn = async (id: string) => {
@@ -54,6 +76,10 @@ export const deleteEventFn = async (id: string) => {
   });
 };
 
-export const createUserFn = (data: CreateUserData) => {
-  return api.post("/users", data);
+export const createUserFn = async (data: CreateUserData) => {
+  return await api.post("/users", data);
+};
+
+export const getUserByIdFn = async (id: string) => {
+  return await api.get(`/users?id=${id}`);
 };
