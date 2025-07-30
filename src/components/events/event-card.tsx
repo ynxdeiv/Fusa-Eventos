@@ -1,14 +1,15 @@
 import { getCepData } from "@/lib/routes";
-import { formatEventDate } from "@/lib/utils";
+import { cn, formatEventDate } from "@/lib/utils";
 import { Event } from "@/types";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
 interface EventCardProps {
   event: Event;
+  showTags?: boolean;
 }
 
-export function EventCard({ event }: EventCardProps) {
+export function EventCard({ event, showTags = false }: EventCardProps) {
   const [eventLocal, setEventLocal] = useState("");
 
   async function handleGetCepData(rawCep: string) {
@@ -31,7 +32,9 @@ export function EventCard({ event }: EventCardProps) {
         alt="alt temporario"
         width={376}
         height={204}
-        className="h-[204px] rounded-[20px] object-cover"
+        className={cn("h-[204px] rounded-[20px] object-cover", {
+          ["h-[169px]"]: !showTags
+        })}
       />
 
       <div className="flex flex-col gap-5">
@@ -50,11 +53,13 @@ export function EventCard({ event }: EventCardProps) {
           </time>
         </div>
 
-        <div className="bg-gradient-blue self-start rounded-[20px] p-[10px]">
-          <span className="text-xs font-semibold text-white">
-            {event.category}
-          </span>
-        </div>
+        {showTags && (
+          <div className="bg-gradient-blue self-start rounded-[20px] p-[10px]">
+            <span className="text-xs font-semibold text-white">
+              {event.category}
+            </span>
+          </div>
+        )}
       </div>
     </article>
   );
