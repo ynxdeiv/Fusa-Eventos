@@ -1,6 +1,12 @@
 import axios, { AxiosResponse } from "axios";
 import { api } from "./axios";
-import { CreateEventBody, Event } from "@/types";
+import {
+  CreateEventBody,
+  CreateUserData,
+  GetEventParams,
+  EventResponse,
+  User
+} from "@/types";
 
 type LoginResponse = {
   access_token: string;
@@ -43,6 +49,48 @@ export const getCepData = async (cep: string) => {
   }
 };
 
-export const getEventsFn = async (): Promise<AxiosResponse<Event[]>> => {
-  return await api.get("/events");
+export const getEventsFn = async (
+  params?: GetEventParams
+): Promise<AxiosResponse<EventResponse>> => {
+  const url = new URLSearchParams();
+
+  if (params) {
+    Object.entries(params).map((item) => {
+      if (String(item[1]).trim() !== "") {
+        url.append(item[0], String(item[1]));
+      }
+    });
+  }
+
+  return await api.get(`/events?${url.toString()}`);
 };
+
+export const deleteEventFn = async (id: string) => {
+  return await api.delete("/events", {
+    params: { id }
+  });
+};
+
+export const createUserFn = async (data: CreateUserData) => {
+  return await api.post("/users", data);
+};
+
+export const getUserByIdFn = async (id: string) => {
+  return await api.get(`/users?id=${id}`);
+};
+
+export async function getUser(id: string): Promise<User> {
+  const response = await api.get<User[]>("/users", {
+    params: { id }
+  });
+
+  if (
+    !response.data ||
+    !Array.isArray(response.data) ||
+    response.data.length === 0
+  ) {
+    throw new Error("Usuário não encontrado");
+  }
+
+  return response.data[0];
+}

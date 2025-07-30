@@ -11,12 +11,16 @@
   --color-primary: #00003b;
   --color-secondary: #0000ff;
   --color-blue: #0080ff;
+  --color-blue-2: #0707ff;
   --color-light-blue: #229cff;
   --color-destructive: #ff3535;
   --color-gray: #a3a3a3;
+  --color-light-gray: #dde3ed;
   --color-bar: #0008ff;
   --color-royal-blue: #6366f1;
+  --radius-custom: 20px;
   --breakpoint-xs: 425px;
+  --shadow-ticket: 1px 4px 4px 0px #00000080;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -167,7 +171,7 @@
   }
 
   .bg-gradient-dark-blue {
-    background-image: linear-gradient(to top, var(--color-primary), #0000a1);
+    background-image: linear-gradient(to bottom, var(--color-primary), #0000a1);
   }
 }
 

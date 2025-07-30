@@ -10,7 +10,7 @@ type LoginVariables = {
 };
 
 export function useLogin() {
-  const { mutate, isError, isPending, isSuccess, error } = useMutation({
+  const query = useMutation({
     mutationFn: ({ email, password }: LoginVariables) =>
       loginFn(email, password),
     onSuccess: (res) => {
@@ -36,5 +36,5 @@ export function useLogin() {
     }
   });
 
-  return { mutate, isError, isPending, isSuccess, error };
+  return { ...query };
 }

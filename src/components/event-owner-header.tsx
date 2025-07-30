@@ -74,12 +74,14 @@ function EventOwnerHeaderMobile() {
               <X className="text-white" />
             </button>
             <div className="mx-auto flex flex-col items-start gap-6 pt-16">
-              <Button
-                variant="outline"
-                className="h-auto gap-[10px] rounded-2xl border-1 border-white px-[10px] py-1"
-              >
-                Minha Conta <UserCircle />
-              </Button>
+              <Link href={"/my-account"}>
+                <Button
+                  variant="outline"
+                  className="h-auto gap-[10px] rounded-2xl border-1 border-white px-[10px] py-1"
+                >
+                  Minha Conta <UserCircle />
+                </Button>
+              </Link>
 
               <CreateEventDialog>
                 <Button className="h-auto gap-[10px] rounded-2xl py-1 pr-1 pl-[10px]">

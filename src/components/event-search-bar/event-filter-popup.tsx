@@ -19,19 +19,23 @@ import {
 
 interface EventFilterPopupProps {
   children: ReactNode;
+  selectedDate: Date | undefined;
+  handleSelectedDate: (date: Date | undefined) => void;
   categories: string[];
   handleSetCategories: (categories: string[]) => void;
 }
 
 export function EventFilterPopup({
   children,
+  selectedDate,
+  handleSelectedDate,
   categories = [],
   handleSetCategories
 }: EventFilterPopupProps) {
   const { categories: prismicCategories } = useCategories();
 
   const [categoriesSelected, setCategoriesSelected] = useState<string[]>([]);
-  const [date, setDate] = useState<Date | undefined>();
+  const [date, setDate] = useState<Date | undefined>(selectedDate);
 
   function handleAddCategory(categoryName: string) {
     if (categoriesSelected.find((item) => item === categoryName)) return;
@@ -70,11 +74,16 @@ export function EventFilterPopup({
 
   function handleSetFilters() {
     handleSetCategories(categoriesSelected);
+    handleSelectedDate(date);
   }
 
   useEffect(() => {
     handleSetCategoriesSelected(categories);
   }, [categories]);
+
+  useEffect(() => {
+    if (selectedDate) setDate(selectedDate);
+  }, [selectedDate]);
 
   return (
     <Dialog>

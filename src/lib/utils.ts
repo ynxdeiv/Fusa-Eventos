@@ -1,13 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
-import { isAfter, parse } from "date-fns";
+import { format, isAfter, parse } from "date-fns";
 import { twMerge } from "tailwind-merge";
 import Cookies from "js-cookie";
-
-export enum TicketTypeEnum {
-  CASADINHA = "CASADINHA",
-  INTEIRA = "INTEIRA",
-  MEIA = "MEIA"
-}
+import { ptBR } from "date-fns/locale";
+import { TicketTypeEnum } from "@/types";
 
 export const ticketTypes = Object.values(TicketTypeEnum).map((value) => ({
   value,
@@ -59,11 +55,17 @@ export function formatCep(cep: string) {
   return numbers;
 }
 
-export function generatePagination(currentPage: number, totalPages: number) {
+export function generatePagination(
+  currentPage: number,
+  eventsCount: number,
+  maxPerPage: number
+) {
   const pagination = [];
   const maxVisible = 5;
 
   pagination.push(1);
+
+  const totalPages = Math.ceil(eventsCount / maxPerPage);
 
   let start = Math.max(2, currentPage - 2);
   let end = Math.min(totalPages - 1, currentPage + 2);
@@ -93,4 +95,14 @@ export function generatePagination(currentPage: number, totalPages: number) {
   }
 
   return pagination;
+}
+
+export function formatEventDate(date: string) {
+  const dayWeek = format(date, "EEEE", { locale: ptBR });
+  const dayFormatted = dayWeek.replace("-feira", "");
+  const dayCapitalize =
+    dayFormatted.charAt(0).toUpperCase() + dayFormatted.slice(1);
+
+  const rest = format(date, "dd 'de' MMM 'às' HH:mm", { locale: ptBR });
+  return `${dayCapitalize}, ${rest}`;
 }
