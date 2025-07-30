@@ -1,8 +1,8 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "react-responsive";
+import { Refresh } from "../icons";
 
 export default function EventsEmpty() {
   const isMobile = useMediaQuery({ maxWidth: 767 });
@@ -11,19 +11,20 @@ export default function EventsEmpty() {
     <div
       className={`bg-primary mt-5 flex flex-col items-center justify-center gap-6 overflow-y-auto rounded-xl p-6 text-center text-white shadow-lg ${isMobile ? "h-[400px] w-full max-w-[95vw]" : "md:h-[890px] md:w-[1367px]"}`}
     >
-      <div className="bg-opacity-20 flex items-center justify-center rounded-full bg-white p-6">
-        <RefreshCw
-          className={`${isMobile ? "h-10 w-10" : "h-12 w-12"} text-primary`}
-        />
-      </div>
       <h2 className={`${isMobile ? "text-2xl" : "text-3xl"} font-semibold`}>
         Nenhum evento encontrado
       </h2>
+      <div className="bg-opacity-20 flex items-center justify-center rounded-full">
+        <Refresh
+          className={`${isMobile ? "h-10 w-10" : "h-40 w-40"} text-primary`}
+        />
+      </div>
+
       <p
         className={`max-w-xs ${isMobile ? "px-2 text-base" : "max-w-lg text-lg"} text-white/80`}
       >
-        Parece que não há eventos para mostrar no momento. Tente atualizar ou
-        volte mais tarde.
+        Parece que não há nenhum evento cadastrado no momento. Tente atualizar
+        ou retorne mais tarde.
       </p>
       <Button
         variant="default"
