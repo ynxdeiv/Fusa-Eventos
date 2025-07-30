@@ -8,15 +8,13 @@ export function useCategories() {
     return client.getSingle("category");
   }
 
-  const { data, isLoading, isError, isSuccess } = useQuery({
+  const { data, ...query } = useQuery({
     queryKey: ["getPrismicCategories"],
     queryFn: getCategories
   });
 
   return {
     categories: data?.data.category,
-    isLoading,
-    isError,
-    isSuccess
+    ...query
   };
 }

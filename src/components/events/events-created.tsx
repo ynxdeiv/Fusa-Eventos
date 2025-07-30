@@ -5,7 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import Image from "next/image";
 import { useEventData } from "@/hooks/use-get-event-info";
 import EventsEmpty from "@/components/events/events-not-found";
-import { useDeleteEvent } from "@/hooks/use-delet-event";
+import { useDeleteEvent } from "@/hooks/use-delete-event";
 
 export default function CreatedEvent() {
   const { data } = useEventData();
