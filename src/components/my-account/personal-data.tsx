@@ -11,7 +11,7 @@ export default function PersonalData() {
 
   return (
     <div className="flex flex-col items-center gap-[18px]">
-      <div className="relative flex h-[150px] w-[150px] items-center justify-center overflow-hidden rounded-full bg-red-500 md:h-[200px] md:w-[200px]">
+      <div className="relative flex h-[150px] w-[150px] items-center justify-center md:h-[200px] md:w-[200px]">
         {data?.image ? (
           <Image
             src={data.image}
