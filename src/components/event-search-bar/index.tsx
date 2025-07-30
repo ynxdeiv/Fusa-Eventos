@@ -75,7 +75,7 @@ export function EventSearchBar() {
   }, [isCategoriesSuccess]);
 
   return (
-    <section className="mx-auto flex w-full max-w-[584px] flex-col items-center gap-[10px]">
+    <section className="relative z-[5] mx-auto flex w-full max-w-[584px] flex-col items-center gap-[10px]">
       <form onSubmit={handleOnSubmit} className="relative flex w-full">
         <Input
           type="search"
