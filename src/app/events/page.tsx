@@ -7,43 +7,39 @@ import { Footer } from "@/components/footer";
 import { Spinner } from "@/components/ui/spinner";
 import { useGetEvents } from "@/hooks/use-get-events";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 const EVENTS_PER_PAGE = 6;
 
-type Pagination = {
-  start: number;
-  end: number;
-};
-
 export default function EventsPage() {
+  const { replace } = useRouter();
   const searchParams = useSearchParams();
-  const [pagination, setPagination] = useState<Pagination>({
-    start: 0,
-    end: EVENTS_PER_PAGE
-  });
+  const [activePage, setActivePage] = useState(
+    Number(searchParams.get("page")) || 1
+  );
 
   const { data, isLoading, isError, isSuccess } = useGetEvents({
     params: {
       name: searchParams.get("name") ?? "",
       date: searchParams.get("date") ?? "",
-      category: searchParams.get("category") ?? ""
+      category: searchParams.get("category") ?? "",
+      limit: EVENTS_PER_PAGE,
+      page: activePage
     }
   });
 
-  const eventsFiltered = data?.slice(pagination?.start, pagination?.end);
+  function handleSetURLParams(page: number) {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", page.toString());
+
+    replace(`/events?${params.toString()}`);
+  }
 
   function handleChangePage(activePage: number) {
-    if (data) {
-      const paginationStart = EVENTS_PER_PAGE * (activePage - 1);
-
-      setPagination({
-        start: paginationStart,
-        end: paginationStart + EVENTS_PER_PAGE
-      });
-    }
+    setActivePage(activePage);
+    handleSetURLParams(activePage);
   }
 
   useEffect(() => {
@@ -55,6 +51,13 @@ export default function EventsPage() {
       });
     }
   }, [isError]);
+
+  useEffect(() => {
+    if (!searchParams.get("page")) {
+      handleSetURLParams(1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main className="min-h-dvh w-full pt-8">
@@ -71,7 +74,7 @@ export default function EventsPage() {
           {isSuccess && (
             <>
               <section className="grid grid-cols-3 gap-x-10 gap-y-[50px]">
-                {eventsFiltered?.map((event) => {
+                {data?.data?.map((event) => {
                   return (
                     <Link href={`/events/${event.id}`} key={event.id}>
                       <EventCard event={event} />
@@ -80,11 +83,18 @@ export default function EventsPage() {
                 })}
               </section>
 
+              {data?.data.length === 0 && (
+                <div className="mx-auto h-full text-white">
+                  Não tem eventos nessa página.
+                </div>
+              )}
+
               {isSuccess && data && (
                 <EventPagination
-                  eventsCount={data.length}
+                  activePage={activePage}
+                  eventsCount={data.meta.totalEvents}
                   handleChangePage={handleChangePage}
-                  eventsPerPage={EVENTS_PER_PAGE}
+                  eventsPerPage={data.meta.eventsPerPage}
                 />
               )}
             </>

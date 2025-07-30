@@ -8,7 +8,7 @@ interface UseGetEventProps {
 
 export function useGetEvents({ params }: UseGetEventProps) {
   const query = useQuery({
-    queryKey: ["search-events"],
+    queryKey: ["search-events", params?.page],
     queryFn: () => getEventsFn(params),
     refetchOnWindowFocus: false,
     retry: 2

@@ -2,9 +2,9 @@ import axios, { AxiosResponse } from "axios";
 import { api } from "./axios";
 import {
   CreateEventBody,
-  Event,
   CreateUserData,
-  GetEventParams
+  GetEventParams,
+  EventResponse
 } from "@/types";
 
 type LoginResponse = {
@@ -50,7 +50,7 @@ export const getCepData = async (cep: string) => {
 
 export const getEventsFn = async (
   params?: GetEventParams
-): Promise<AxiosResponse<Event[]>> => {
+): Promise<AxiosResponse<EventResponse>> => {
   const url = new URLSearchParams();
 
   if (params) {

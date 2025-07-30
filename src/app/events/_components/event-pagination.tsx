@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { ArrowCircleLeft, ArrowCircleRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn, generatePagination } from "@/lib/utils";
@@ -8,19 +5,19 @@ import { cn, generatePagination } from "@/lib/utils";
 interface EventPaginationProps {
   eventsCount: number;
   eventsPerPage: number;
+  activePage: number;
   handleChangePage: (activePage: number) => void;
 }
 
 export function EventPagination({
   eventsCount,
   eventsPerPage,
+  activePage,
   handleChangePage
 }: EventPaginationProps) {
-  const [activePage, setActivePage] = useState(1);
   const totalPages = Math.ceil(eventsCount / eventsPerPage);
 
   const handleChangeActivePage = (page: number) => {
-    setActivePage(page);
     handleChangePage(page);
   };
 

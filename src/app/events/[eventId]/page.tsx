@@ -24,6 +24,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DescriptionDetailsPopup } from "./_components/description-details-popup";
 
+const MAX_EVENTS = 7;
+
 export default function EventDetailsPage() {
   const { eventId } = useParams();
   const { back } = useRouter();
@@ -33,7 +35,13 @@ export default function EventDetailsPage() {
   const { data: eventData, isSuccess: isEventDataSuccess } = useGetEventById({
     id: String(eventId)
   });
-  const { data: events } = useGetEvents({});
+
+  const { data: events } = useGetEvents({
+    params: {
+      limit: MAX_EVENTS,
+      page: 1
+    }
+  });
 
   async function handleGetCepData(rawCep: string) {
     const response = await getCepData(rawCep);
@@ -43,19 +51,19 @@ export default function EventDetailsPage() {
   }
 
   useEffect(() => {
-    if (eventData?.[0].cep) {
+    if (eventData?.data?.[0].cep) {
       handleGetCepData(event.cep);
     }
 
-    if (eventData?.[0].userId) {
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEventDataSuccess]);
 
   if (!eventData) return;
 
-  const event = eventData[0];
-  const moreEvents = events?.slice(0, 6).filter((item) => item.id !== event.id);
+  const event = eventData.data?.[0];
+  const moreEvents = events?.data
+    .slice(0, 7)
+    .filter((item) => item.id !== event.id);
 
   return (
     <main className="min-h-dvh w-full pt-8">
