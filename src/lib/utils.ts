@@ -3,12 +3,7 @@ import { format, isAfter, parse } from "date-fns";
 import { twMerge } from "tailwind-merge";
 import Cookies from "js-cookie";
 import { ptBR } from "date-fns/locale";
-
-export enum TicketTypeEnum {
-  CASADINHA = "CASADINHA",
-  INTEIRA = "INTEIRA",
-  MEIA = "MEIA"
-}
+import { TicketTypeEnum } from "@/types";
 
 export const ticketTypes = Object.values(TicketTypeEnum).map((value) => ({
   value,

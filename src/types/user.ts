@@ -1,0 +1,23 @@
+export enum UserRole {
+  ADMIN = "ADMIN",
+  EVENT_OWNER = "EVENT_OWNER"
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+}
+
+export interface CreateUserData {
+  name: string;
+  email: string;
+  age: number;
+  image: string;
+}
+
+export interface UserData extends CreateUserData {
+  id: string;
+  role: UserRole;
+}

@@ -1,0 +1,64 @@
+import { TicketTypeEnum } from "./enums";
+
+export interface AttractionsType {
+  name: string;
+}
+
+export interface CreateEventBody {
+  name: string;
+  date: string;
+  image: string;
+  description: string;
+  cep: string;
+  addressNumber: number;
+  category: string;
+  attractions: AttractionsType[];
+  ticketType: string;
+  ticketNumber: number;
+  ticketPrice: number;
+}
+
+export interface Event {
+  id: string;
+  name: string;
+  date: string;
+  image: string;
+  description: string;
+  cep: string;
+  addressNumber: number;
+  complement?: string;
+  category: string;
+  attractions: AttractionsType[];
+  ticketType: string;
+  ticketNumber: number;
+  ticketPrice: number;
+  userId: string;
+  User: {
+    name: string;
+    email: string;
+    image: string;
+  };
+  active: boolean;
+}
+
+export type GetEventParams = Partial<{
+  id: string;
+  name: string;
+  date: string;
+  category: string;
+  ticketType: TicketTypeEnum;
+  userId: string;
+  active: boolean;
+  page: number;
+  limit: number;
+}>;
+
+export interface EventResponse {
+  data: Event[];
+  meta: {
+    totalEvents: number;
+    eventsPerPage: number;
+    totalPages: number;
+    currentPage: number;
+  };
+}
