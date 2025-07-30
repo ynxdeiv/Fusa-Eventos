@@ -1,7 +1,6 @@
 "use client";
 
 import { EventSearchBar } from "@/components/event-search-bar";
-import { EventCard } from "@/components/events/event-card";
 import { Footer } from "@/components/footer";
 import {
   ArrowCircleLeft,
@@ -23,6 +22,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DescriptionDetailsPopup } from "./_components/description-details-popup";
+import { EventsSection } from "@/components/events/events-section";
 
 const MAX_EVENTS = 7;
 
@@ -36,7 +36,11 @@ export default function EventDetailsPage() {
     id: String(eventId)
   });
 
-  const { data: events } = useGetEvents({
+  const {
+    data: events,
+    isLoading: isMoreEventsLoading,
+    isError: isMoreEventsError
+  } = useGetEvents({
     params: {
       limit: MAX_EVENTS,
       page: 1
@@ -209,37 +213,16 @@ export default function EventDetailsPage() {
         </div>
       </div>
 
-      <div className="flex w-full flex-col justify-center gap-10 pt-16">
-        <div className="mx-auto flex w-full max-w-[1208px] flex-col gap-10 pb-9">
-          <div className="flex items-center justify-between">
-            <span className="text-4xl font-bold text-white">
-              Você também pode gostar
-            </span>
-
-            <Link href="/events">
-              <Button className="bg-blue rounded-custom h-8 border-0 p-[10px] hover:bg-[#006AD4]">
-                Ver mais
-              </Button>
-            </Link>
-          </div>
-
-          {moreEvents && moreEvents?.length > 0 ? (
-            <section className="grid grid-cols-3 gap-x-10 gap-y-[50px]">
-              {moreEvents.map((event) => {
-                return (
-                  <Link href={`/events/${event.id}`} key={event.id}>
-                    <EventCard event={event} />
-                  </Link>
-                );
-              })}
-            </section>
-          ) : (
-            <div className="mx-auto text-lg text-white">
-              Não há outros eventos relacionados
-            </div>
-          )}
-        </div>
-      </div>
+      <EventsSection
+        title="Você também pode gostar"
+        seeMoreHref="/events"
+        events={moreEvents}
+        emptyMessage=" Não há outros eventos relacionados"
+        showEventTag
+        containerClassname="grid-cols-3 gap-x-10 gap-y-[50px]"
+        isEventsLoading={isMoreEventsLoading}
+        errorMessage={isMoreEventsError}
+      />
 
       <div className="mx-auto w-full max-w-[1208px] pb-9">
         <Footer />
