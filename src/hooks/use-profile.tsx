@@ -2,7 +2,7 @@ import { getProfileFn } from "@/lib/routes";
 import { useQuery } from "@tanstack/react-query";
 
 export function useProfile() {
-  const { data, isError, isPending, isSuccess, error } = useQuery({
+  const query = useQuery({
     queryKey: ["profile"],
     queryFn: getProfileFn,
     retry: false,
@@ -11,5 +11,5 @@ export function useProfile() {
     refetchOnMount: true
   });
 
-  return { data, isError, isPending, isSuccess, error };
+  return { ...query };
 }

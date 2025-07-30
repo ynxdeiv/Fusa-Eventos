@@ -35,7 +35,7 @@ export default function AdminDashboardPage() {
         className="w-fit p-4"
         variant="outline"
       >
-        Cadastrar Novo Anunciante +
+        Cadastrar Novo Anunciante
       </Button>
     </div>
   );

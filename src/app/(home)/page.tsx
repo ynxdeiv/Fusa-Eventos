@@ -1,12 +1,39 @@
 "use client";
 
+import { EventSearchBar } from "@/components/event-search-bar";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
+import { Hero } from "./_components/hero";
+import { EventsSection } from "@/components/events/events-section";
+import { Footer } from "@/components/footer";
+import { useGetEvents } from "@/hooks/use-get-events";
+import { CategoriesSlider } from "./_components/categories-slider";
+import { EventsSlider } from "./_components/events-slider";
+import { Spinner } from "@/components/ui/spinner";
+
+const EVENTS_LIMIT = 8;
 
 export default function Home() {
   const searchParams = useSearchParams();
   const { replace } = useRouter();
+
+  const {
+    data: lastEvents,
+    isLoading: lastEventsLoading,
+    isError: lastEventsError
+  } = useGetEvents({
+    params: { active: false, limit: EVENTS_LIMIT }
+  });
+
+  const {
+    data: nextEvents,
+    isLoading: nextEventsLoading,
+    isError: nextEventsError,
+    isSuccess: nextEventsSuccess
+  } = useGetEvents({
+    params: { active: true, limit: EVENTS_LIMIT }
+  });
 
   useEffect(() => {
     if (searchParams.get("error") === "Unauthorized") {
@@ -21,5 +48,65 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <></>;
+  return (
+    <>
+      <div className="mx-auto w-full max-w-[1208px]">
+        <EventSearchBar />
+        <Hero />
+        <section className="flex w-full flex-col items-center py-[50px]">
+          <h4 className="text-4xl font-bold text-white">EM DESTAQUE</h4>
+
+          {nextEventsSuccess &&
+            nextEvents?.data &&
+            nextEvents.data.length > 0 && (
+              <EventsSlider data={nextEvents.data.slice(0, 5)} />
+            )}
+
+          {nextEventsLoading ? (
+            <div className="flex h-40 w-full items-center justify-center">
+              <Spinner />
+            </div>
+          ) : (
+            nextEventsError && (
+              <div className="flex h-40 w-full items-center justify-center text-white">
+                Ocorreu um erro ao buscar os eventos!
+              </div>
+            )
+          )}
+        </section>
+
+        <div className="flex w-full flex-col justify-center gap-10 pt-16">
+          <div className="mx-auto flex w-full max-w-[1208px] flex-col gap-10 pb-9">
+            <span className="text-4xl font-bold text-white">
+              Escolha por categoria
+            </span>
+
+            <CategoriesSlider />
+          </div>
+        </div>
+
+        <section className="space-y-[50px] pb-16">
+          <EventsSection
+            title="O que vem por aí"
+            seeMoreHref="/events?active=true&page=1"
+            emptyMessage="Não há eventos para acontecer."
+            events={nextEvents?.data}
+            errorMessage={nextEventsError}
+            isEventsLoading={nextEventsLoading}
+          />
+
+          <EventsSection
+            title="Últimos shows"
+            seeMoreHref="/events?active=false&page=1"
+            emptyMessage="Nenhum evento foi finalizado."
+            events={lastEvents?.data}
+            errorMessage={lastEventsError}
+            isEventsLoading={lastEventsLoading}
+          />
+        </section>
+
+        <Footer />
+      </div>
+    </>
+  );
 }

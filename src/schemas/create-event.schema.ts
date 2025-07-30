@@ -1,6 +1,7 @@
-import { isDateInPast, TicketTypeEnum } from "@/lib/utils";
+import { isDateInPast } from "@/lib/utils";
 import z from "zod";
 import { subDays } from "date-fns";
+import { TicketTypeEnum } from "@/types";
 
 const yesterday = subDays(new Date(), 1);
 

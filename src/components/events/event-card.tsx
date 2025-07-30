@@ -1,35 +1,65 @@
+import { getCepData } from "@/lib/routes";
+import { cn, formatEventDate } from "@/lib/utils";
+import { Event } from "@/types";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
-export function EventCard() {
+interface EventCardProps {
+  event: Event;
+  showTags?: boolean;
+}
+
+export function EventCard({ event, showTags = false }: EventCardProps) {
+  const [eventLocal, setEventLocal] = useState("");
+
+  async function handleGetCepData(rawCep: string) {
+    const response = await getCepData(rawCep);
+    const local = response?.data;
+
+    setEventLocal(`${local.logradouro}, ${local.localidade} - ${local.uf}`);
+  }
+
+  useEffect(() => {
+    if (event.cep) {
+      handleGetCepData(event.cep);
+    }
+  }, [event]);
+
   return (
     <article className="flex flex-col gap-5">
       <Image
-        src="https://images.unsplash.com/photo-1576724196706-3f23f51ea351?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        src={event.image}
         alt="alt temporario"
         width={376}
         height={204}
-        className="h-[204px] rounded-[20px] object-cover"
+        className={cn("h-[204px] rounded-[20px] object-cover", {
+          ["h-[169px]"]: !showTags
+        })}
       />
 
       <div className="flex flex-col gap-5">
         <div className="flex flex-col">
           <h2 className="truncate text-2xl font-bold text-white">
-            Grand National Tour
+            {event.name}
           </h2>
           <span className="truncate text-xl font-normal text-white">
-            Concha Acústica
+            {eventLocal}
           </span>
           <time
             className="text-base font-normal text-white"
-            dateTime="2025-07-25T20:00"
+            dateTime={event.date}
           >
-            Sexta, 25 de jul às 20:00
+            {formatEventDate(event.date)}
           </time>
         </div>
 
-        <div className="bg-gradient-blue self-start rounded-[20px] p-[10px]">
-          <span className="text-xs font-semibold text-white">Rap</span>
-        </div>
+        {showTags && (
+          <div className="bg-gradient-blue self-start rounded-[20px] p-[10px]">
+            <span className="text-xs font-semibold text-white">
+              {event.category}
+            </span>
+          </div>
+        )}
       </div>
     </article>
   );
