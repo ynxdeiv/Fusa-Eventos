@@ -9,14 +9,13 @@ import {
   DialogTitle
 } from "@/components/ui/dialog";
 import { Arrow } from "@/components/icons";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useSendPasswordReset } from "@/hooks/use-send-password-reset";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 import { Spinner } from "@/components/ui/spinner";
 import { ResetFormType, resetSchema } from "@/schemas/schemas";
+import { TextField } from "@/components/form/text-field";
 
 interface ForgotPasswordDialogProps {
   handleReturnToLoginDialog: () => void;
@@ -80,21 +79,16 @@ export function ForgotPasswordDialogContent({
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-11 pb-12"
       >
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="email">Seu Email</Label>
-          <Input
-            {...register("email")}
-            type="email"
-            placeholder="Insira seu email aqui"
-            aria-invalid={!!errors.email}
-            id="email"
-          />
-          {errors.email && (
-            <span className="text-destructive text-xs">
-              {errors.email.message}
-            </span>
-          )}
-        </div>
+        <TextField
+          label="Seu Email"
+          type="email"
+          placeholder="Insira seu email aqui"
+          error={!!errors.email}
+          errorMessage={errors.email?.message}
+          id="email"
+          {...register("email")}
+        />
+
         <Button className="flex items-center gap-1" disabled={isPending}>
           {isPending ? <Spinner className="text-white" /> : "Continuar"}
         </Button>

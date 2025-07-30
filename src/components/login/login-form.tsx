@@ -3,7 +3,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "../ui/label";
-import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { PasswordInput } from "../password-input";
 import { useLogin } from "@/hooks/use-login";
@@ -13,6 +12,7 @@ import { AxiosError } from "axios";
 import { toast } from "react-toastify";
 import { redirect } from "next/navigation";
 import { LoginFormType, loginSchema } from "@/schemas/schemas";
+import { TextField } from "../form/text-field";
 
 interface LoginFormProps {
   handleOpenPasswordResetDialog?: () => void;
@@ -64,21 +64,15 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-3 pb-12"
     >
-      <div className="flex flex-col gap-1">
-        <Label htmlFor="email">Seu Email</Label>
-        <Input
-          {...register("email")}
-          type="email"
-          placeholder="Insira seu email aqui"
-          aria-invalid={!!errors.email}
-          id="email"
-        />
-        {errors.email && (
-          <span className="text-destructive text-xs">
-            {errors.email.message}
-          </span>
-        )}
-      </div>
+      <TextField
+        error={!!errors.email}
+        errorMessage={errors?.email?.message}
+        id="email"
+        type="email"
+        {...register("email")}
+        placeholder="Insira seu email aqui"
+        label="Seu Email"
+      />
 
       <div className="flex flex-col gap-1">
         <Label htmlFor="password">Sua Senha</Label>

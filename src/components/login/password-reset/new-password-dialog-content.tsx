@@ -1,8 +1,6 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   DialogDescription,
@@ -17,20 +15,7 @@ import { useEffect } from "react";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
-
-const resetSchema = z
-  .object({
-    password: z.string().min(8, "A senha precisa ter pelo menos 8 caracteres"),
-    confirmPassword: z
-      .string()
-      .min(8, "A confirmação da senha precisa ter pelo menos 8 caracteres")
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não conferem",
-    path: ["confirmPassword"]
-  });
-
-type ResetFormType = z.infer<typeof resetSchema>;
+import { NewPasswordFormType, newPasswordSchema } from "@/schemas/schemas";
 
 interface NewPasswordDialogContentProps {
   token: string;
@@ -45,8 +30,8 @@ export function NewPasswordDialogContent({
     register,
     formState: { errors },
     handleSubmit
-  } = useForm<ResetFormType>({
-    resolver: zodResolver(resetSchema)
+  } = useForm<NewPasswordFormType>({
+    resolver: zodResolver(newPasswordSchema)
   });
 
   const {
@@ -56,7 +41,7 @@ export function NewPasswordDialogContent({
     isError
   } = useResetPassword();
 
-  const onSubmit = (data: ResetFormType) => {
+  const onSubmit = (data: NewPasswordFormType) => {
     resetPassword({
       newPassword: data.password,
       token

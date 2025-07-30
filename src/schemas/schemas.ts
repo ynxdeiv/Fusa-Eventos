@@ -26,6 +26,20 @@ export const resetSchema = z.object({
   email: z.email("Por favor, insira um e-mail válido")
 });
 
+export const newPasswordSchema = z
+  .object({
+    password: z.string().min(8, "A senha precisa ter pelo menos 8 caracteres"),
+    confirmPassword: z
+      .string()
+      .min(8, "A confirmação da senha precisa ter pelo menos 8 caracteres")
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "As senhas não conferem",
+    path: ["confirmPassword"]
+  });
+
+export type NewPasswordFormType = z.infer<typeof newPasswordSchema>;
+
 export type ResetFormType = z.infer<typeof resetSchema>;
 export type LoginFormType = z.infer<typeof loginSchema>;
 export type RegisterUserFormType = z.infer<typeof registerSchema>;
