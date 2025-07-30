@@ -33,7 +33,10 @@ export default function EventsPage() {
       date: searchParams.get("date") ?? "",
       category: searchParams.get("category") ?? "",
       limit: EVENTS_PER_PAGE,
-      page: activePage
+      page: activePage,
+      active: searchParams.get("active")
+        ? searchParams.get("active") === "true"
+        : true
     }
   });
 
@@ -84,7 +87,7 @@ export default function EventsPage() {
                 {data?.data?.map((event) => {
                   return (
                     <Link href={`/events/${event.id}`} key={event.id}>
-                      <EventCard event={event} />
+                      <EventCard event={event} showTags />
                     </Link>
                   );
                 })}
