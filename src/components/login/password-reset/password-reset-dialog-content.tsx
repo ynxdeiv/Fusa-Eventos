@@ -2,7 +2,6 @@
 
 import { useForm } from "react-hook-form";
 
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   DialogDescription,
@@ -17,12 +16,7 @@ import { useSendPasswordReset } from "@/hooks/use-send-password-reset";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 import { Spinner } from "@/components/ui/spinner";
-
-const resetSchema = z.object({
-  email: z.email("Por favor, insira um e-mail válido")
-});
-
-type ResetFormType = z.infer<typeof resetSchema>;
+import { ResetFormType, resetSchema } from "@/schemas/schemas";
 
 interface ForgotPasswordDialogProps {
   handleReturnToLoginDialog: () => void;

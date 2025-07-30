@@ -1,31 +1,12 @@
 "use client";
 
 import { useCreateUser } from "@/hooks/use-create";
-import { cpf } from "cpf-cnpj-validator";
-import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-
-const registerSchema = z.object({
-  name: z.string().min(1, "O nome é obrigatório"),
-  email: z.string().email("Email inválido"),
-  age: z.string().min(1, "A idade é obrigatória"),
-  cpf: z
-    .string()
-    .min(11, "CPF deve ter 11 dígitos")
-    .max(14, "CPF inválido")
-    .refine((value) => cpf.isValid(value), { message: "CPF inválido" }),
-  phone: z
-    .string()
-    .min(10, "Telefone deve ter pelo menos 10 dígitos")
-    .max(15, "Telefone muito longo"),
-  url: z.url("Adicione uma url válida")
-});
-
-type RegisterUserFormType = z.infer<typeof registerSchema>;
+import { registerSchema, RegisterUserFormType } from "@/schemas/schemas";
 
 export function RegisterUserForm() {
   const { createUser, loading } = useCreateUser();

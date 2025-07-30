@@ -1,6 +1,5 @@
 "use client";
 
-import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "../ui/label";
@@ -13,13 +12,7 @@ import { useEffect } from "react";
 import { AxiosError } from "axios";
 import { toast } from "react-toastify";
 import { redirect } from "next/navigation";
-
-const loginSchema = z.object({
-  email: z.email("Email inválido"),
-  password: z.string().min(8, "A senha deve ter pelo menos 8 caracteres")
-});
-
-type LoginFormType = z.infer<typeof loginSchema>;
+import { LoginFormType, loginSchema } from "@/schemas/schemas";
 
 interface LoginFormProps {
   handleOpenPasswordResetDialog?: () => void;
