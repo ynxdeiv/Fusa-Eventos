@@ -11,6 +11,7 @@ import { useGetEvents } from "@/hooks/use-get-events";
 import { CategoriesSlider } from "./_components/categories-slider";
 import { EventsSlider } from "./_components/events-slider";
 import { Spinner } from "@/components/ui/spinner";
+import { useGetDisabledEvents } from "@/hooks/use-get-disabled-events";
 
 const EVENTS_LIMIT = 8;
 
@@ -22,8 +23,8 @@ export default function Home() {
     data: lastEvents,
     isLoading: lastEventsLoading,
     isError: lastEventsError
-  } = useGetEvents({
-    params: { active: false, limit: EVENTS_LIMIT }
+  } = useGetDisabledEvents({
+    params: { limit: EVENTS_LIMIT }
   });
 
   const {

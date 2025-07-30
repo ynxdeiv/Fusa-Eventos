@@ -54,9 +54,7 @@ export function EventsSection({
           </section>
         ) : (
           <div className="mx-auto text-lg text-white">
-            {errorMessage
-              ? "Não foi possível buscar esses eventos."
-              : emptyMessage}
+            {!isEventsLoading && errorMessage && emptyMessage}
           </div>
         )}
       </div>
