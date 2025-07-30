@@ -59,6 +59,16 @@ export interface Event {
   active: boolean;
 }
 
+export interface EventResponse {
+  data: Event[];
+  meta: {
+    totalEvents: number;
+    eventsPerPage: number;
+    totalPages: number;
+    curretPage: number;
+  };
+}
+
 export interface CreateUserData {
   name: string;
   email: string;
@@ -79,6 +89,8 @@ export type GetEventParams = Partial<{
   ticketType: TicketTypeEnum;
   userId: string;
   active: boolean;
+  page: number;
+  limit: number;
 }>;
 
 export type AddressFromCep = {
