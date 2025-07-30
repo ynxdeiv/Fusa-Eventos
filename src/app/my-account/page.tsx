@@ -5,7 +5,7 @@ import EventData from "@/components/my-account/events-data";
 export default function MyAccount() {
   return (
     <>
-      <div className="bg-admin">
+      <div className="flex flex-col gap-[16px]">
         <PersonalData />
         <EventData />
       </div>
