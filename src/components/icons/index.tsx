@@ -229,7 +229,7 @@ export function Filter() {
   );
 }
 
-export function Pencil() {
+export function Pencil(props: SvgProps) {
   return (
     <svg
       width="50"
@@ -237,6 +237,7 @@ export function Pencil() {
       viewBox="0 0 50 50"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <rect
         x="1"
@@ -255,7 +256,7 @@ export function Pencil() {
   );
 }
 
-export function Trash() {
+export function Trash(props: SvgProps) {
   return (
     <svg
       width="50"
@@ -263,6 +264,7 @@ export function Trash() {
       viewBox="0 0 50 50"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <rect
         x="1"

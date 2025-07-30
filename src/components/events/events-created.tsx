@@ -22,7 +22,7 @@ export default function CreatedEvent() {
 
   return (
     <div className="flex justify-center">
-      <div className="bg-primary mt-[20px] flex flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
+      <div className="bg-primary mt-[20px] flex h-[685px] flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
         <div className="flex flex-col gap-8">
           {data?.map((event) => {
             const handleDelete = () => {
@@ -37,11 +37,11 @@ export default function CreatedEvent() {
                 className={`bg-admin flex flex-col items-center justify-center gap-4 rounded border-none p-4 ${isMobile ? "h-[295px] w-[306px]" : "h-[165px] flex-row items-center justify-center"}`}
               >
                 <div
-                  className={`${
+                  className={`relative overflow-hidden rounded-[8px] ${
                     isMobile
                       ? "h-[130px] w-[306px]"
                       : "border-primary h-[127px] w-[165px] flex-shrink-0 border-3 shadow-md"
-                  } relative overflow-hidden rounded-[8px]`}
+                  }`}
                 >
                   <Image
                     src={event.image}
@@ -49,14 +49,32 @@ export default function CreatedEvent() {
                     layout="fill"
                     objectFit="cover"
                     className="rounded-[8px]"
+                    objectPosition="top center"
                   />
                 </div>
 
                 {isMobile ? (
-                  <div className="flex max-w-[250px] flex-col">
-                    <p className="text-admin h-[20px] w-fit rounded-2xl bg-white p-0.5 text-center text-[12px] uppercase">
-                      {event.category}
-                    </p>
+                  <div className="flex w-full flex-col px-[19px]">
+                    <div className="flex w-full flex-row items-center justify-between">
+                      <p className="text-admin m-1 flex h-[20px] w-[93px] flex-shrink-0 items-center justify-center rounded-2xl bg-white text-[12px] uppercase">
+                        {event.category}
+                      </p>
+                      <div className="flex flex-row gap-[12px]">
+                        <Pencil
+                          width={28}
+                          height={28}
+                          className="cursor-pointer text-white hover:text-gray-200"
+                        />
+                        <button onClick={handleDelete}>
+                          <Trash
+                            width={28}
+                            height={28}
+                            className="cursor-pointer text-white hover:text-gray-200"
+                          />
+                        </button>
+                      </div>
+                    </div>
+
                     <h1 className="text-[20px] font-bold text-white uppercase">
                       {event.name}
                     </h1>
@@ -66,33 +84,37 @@ export default function CreatedEvent() {
                   </div>
                 ) : (
                   <>
-                    <div className="flex w-[250px] flex-col justify-evenly bg-transparent text-justify">
-                      <p className="text-admin h-[20px] w-fit rounded-2xl border-0 bg-white p-0.5 text-center text-[12px] uppercase">
+                    <div className="flex w-[200px] flex-col items-start gap-3 bg-transparent">
+                      <p className="text-admin h-[20px] w-[76px] rounded-2xl border-0 bg-white p-0.5 text-center text-[12px] uppercase">
                         {event.category}
                       </p>
                       <h1 className="text-[20px] font-bold text-white uppercase">
                         {event.name}
                       </h1>
-                      <p className="text-[12px] overflow-ellipsis text-white">
+                      <p className="text-justify text-[12px] text-white">
                         {event.description}
                       </p>
                     </div>
 
-                    <div className="flex w-[180px] flex-shrink-0 flex-col justify-center gap-4 bg-transparent p-2 text-left">
+                    <div className="flex h-[65px] w-[166px] flex-col items-start justify-between bg-transparent">
                       <div className="flex items-center gap-2">
                         <Calendar />
-                        <p className="text-[14px] leading-tight text-white">
-                          {event.addressNumber}
+                        <p className="truncate text-[14px] leading-tight text-white">
+                          {event.cep}
                         </p>
                       </div>
 
-                      <div className="flex items-start gap-2">
+                      <div className="flex items-center gap-2">
                         <LocationPin />
-                        <div className="flex flex-col">
-                          <p className="text-[14px] leading-tight text-white">
-                            {new Date(event.date).toLocaleDateString("pt-BR")}
+                        <div className="flex flex-col leading-tight">
+                          <p className="truncate text-[12px] text-white">
+                            {new Date(event.date).toLocaleDateString("pt-BR", {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric"
+                            })}
                           </p>
-                          <p className="text-[14px] leading-tight text-white">
+                          <p className="truncate text-[12px] text-white">
                             {new Date(event.date).toLocaleTimeString("pt-BR", {
                               hour: "2-digit",
                               minute: "2-digit"

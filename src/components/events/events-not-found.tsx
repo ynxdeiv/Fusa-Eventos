@@ -9,7 +9,7 @@ export default function EventsEmpty() {
 
   return (
     <div
-      className={`bg-primary mt-5 flex flex-col items-center justify-center gap-6 overflow-y-auto rounded-xl p-6 text-center text-white shadow-lg ${isMobile ? "h-[400px] w-full max-w-[95vw]" : "md:h-[890px] md:w-[1367px]"}`}
+      className={`bg-primary mt-5 flex flex-col items-center justify-center gap-6 overflow-y-auto rounded-xl p-6 text-center text-white shadow-lg ${isMobile ? "h-[683px] w-full max-w-[95vw]" : "md:h-[890px] md:w-[1367px]"}`}
     >
       <h2 className={`${isMobile ? "text-2xl" : "text-3xl"} font-semibold`}>
         Nenhum evento encontrado
