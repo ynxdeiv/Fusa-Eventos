@@ -80,11 +80,15 @@ export const getUserByIdFn = async (id: string) => {
 };
 
 export async function getUser(id: string): Promise<User> {
-  const response = await axios.get<User[]>("/users", {
+  const response = await api.get<User[]>("/users", {
     params: { id }
   });
 
-  if (!response.data.length) {
+  if (
+    !response.data ||
+    !Array.isArray(response.data) ||
+    response.data.length === 0
+  ) {
     throw new Error("Usuário não encontrado");
   }
 

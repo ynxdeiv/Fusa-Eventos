@@ -3,7 +3,7 @@ import { getUser } from "../lib/routes";
 import { User } from "../types/user";
 
 interface UseGetUser {
-  id: string;
+  id?: string;
 }
 
 export function useGetUser({ id }: UseGetUser) {
