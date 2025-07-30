@@ -4,7 +4,8 @@ import {
   CreateEventBody,
   CreateUserData,
   GetEventParams,
-  EventResponse
+  EventResponse,
+  User
 } from "@/types";
 
 type LoginResponse = {
@@ -77,3 +78,15 @@ export const createUserFn = async (data: CreateUserData) => {
 export const getUserByIdFn = async (id: string) => {
   return await api.get(`/users?id=${id}`);
 };
+
+export async function getUser(id: string): Promise<User> {
+  const response = await axios.get<User[]>("/users", {
+    params: { id }
+  });
+
+  if (!response.data.length) {
+    throw new Error("Usuário não encontrado");
+  }
+
+  return response.data[0];
+}
