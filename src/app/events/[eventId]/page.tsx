@@ -91,7 +91,7 @@ export default function EventDetailsPage() {
       </div>
 
       <div
-        className="relative h-[503px] w-full rounded-[20px] bg-cover bg-fixed bg-center bg-no-repeat"
+        className="relative h-[503px] w-full rounded-[20px] bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${event.image})` }}
       >
         <button
