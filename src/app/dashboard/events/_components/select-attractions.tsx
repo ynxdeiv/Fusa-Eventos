@@ -57,7 +57,7 @@ export default function SelectAttractions({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative">
+      <div className="xs:max-w-[200px] relative max-w-full">
         <Input
           id="select-tags"
           {...rest}

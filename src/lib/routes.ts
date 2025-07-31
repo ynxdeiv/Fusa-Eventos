@@ -45,7 +45,8 @@ export const createEventFn = async (body: CreateEventBody) => {
 
 export const getCepData = async (cep: string) => {
   if (cep.length === 8) {
-    return await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
+    const data = await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
+    return data.data;
   }
 };
 
@@ -93,4 +94,12 @@ export async function getUser(id: string): Promise<User> {
   }
 
   return response.data[0];
+}
+
+export async function getUsers() {
+  return await api.get<User[]>("/users");
+}
+
+export async function deleteUserByIdFn(userId: string) {
+  return await api.delete(`/users?id=${userId}`);
 }

@@ -88,7 +88,7 @@ export function EventFilterPopup({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="bg-primary xs:border-0 flex h-[459px] w-[456px] flex-col gap-5 text-white sm:p-10">
+      <DialogContent className="bg-primary xs:border-0 flex flex-col gap-5 text-white sm:p-10">
         <DialogHeader className="pt-0">
           <DialogTitle className="text-[2.5rem]">Filtrar eventos</DialogTitle>
           <Separator />
@@ -149,9 +149,9 @@ export function EventFilterPopup({
           </ul>
         </div>
 
-        <DialogFooter className="flex flex-wrap items-center gap-5 pt-10">
+        <DialogFooter className="flex flex-wrap items-start gap-5 pt-10 sm:items-center">
           <Button
-            className="border-secondary h-[49px] rounded-[20px] px-[14px]"
+            className="border-secondary h-[49px] w-full rounded-[20px] px-[14px] sm:w-auto"
             variant="outline"
             type="button"
             onClick={handleDeleteFilters}
@@ -163,7 +163,7 @@ export function EventFilterPopup({
             <Button
               type="button"
               onClick={handleSetFilters}
-              className="h-[49px] rounded-[20px]"
+              className="h-[49px] w-full rounded-[20px] sm:w-auto"
             >
               Aplicar
             </Button>

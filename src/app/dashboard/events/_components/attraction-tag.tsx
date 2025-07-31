@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { XCircleFill } from "@/components/icons";
 
 interface AttractionTagProps {
   name: string;
@@ -7,10 +7,12 @@ interface AttractionTagProps {
 
 export function AttractionTag({ name, handleRemoveTag }: AttractionTagProps) {
   return (
-    <div className="border-admin flex items-center gap-2 rounded-4xl border-2 px-2 py-1 text-sm text-white">
-      {name}
+    <div className="flex items-center gap-2 px-2 py-1 text-sm text-white">
+      <span className="bg-secondary flex h-5 items-center justify-center rounded-[14px] px-[10px] text-xs text-white">
+        {name}
+      </span>
       <button type="button" onClick={() => handleRemoveTag(name)}>
-        <X size={16} />
+        <XCircleFill className="size-4" />
       </button>
     </div>
   );

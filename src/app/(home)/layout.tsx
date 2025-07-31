@@ -13,7 +13,7 @@ export default function HomeLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="bg-gradient-dark-blue h-full w-full">
+    <main className="bg-gradient-dark-blue min-h-dvh w-full px-6">
       <Header />
       {children}
     </main>

@@ -13,8 +13,7 @@ export function EventCard({ event, showTags = false }: EventCardProps) {
   const [eventLocal, setEventLocal] = useState("");
 
   async function handleGetCepData(rawCep: string) {
-    const response = await getCepData(rawCep);
-    const local = response?.data;
+    const local = await getCepData(rawCep);
 
     setEventLocal(`${local.logradouro}, ${local.localidade} - ${local.uf}`);
   }
@@ -32,7 +31,7 @@ export function EventCard({ event, showTags = false }: EventCardProps) {
         alt="alt temporario"
         width={376}
         height={204}
-        className={cn("h-[204px] rounded-[20px] object-cover", {
+        className={cn("h-[204px] w-full rounded-[20px] object-cover", {
           ["h-[169px]"]: !showTags
         })}
       />

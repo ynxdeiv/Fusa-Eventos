@@ -66,8 +66,7 @@ export function EventsSlider({ data }: EventsSliderProps) {
   }
 
   async function handleGetCepData(rawCep: string) {
-    const response = await getCepData(rawCep);
-    const cep = response?.data;
+    const cep = await getCepData(rawCep);
 
     if (cep) {
       return cep;
@@ -117,8 +116,8 @@ export function EventsSlider({ data }: EventsSliderProps) {
 
   return (
     <div className="flex w-full flex-col">
-      <div className="relative flex h-[500px] w-full items-center justify-between">
-        <button>
+      <div className="xs:h-[340px] relative flex h-[200px] w-full items-center justify-between sm:h-[400px] md:h-[500px]">
+        <button className="hidden sm:block">
           <ArrowCircleLeft
             className="size-16 text-white"
             onClick={handleBack}
@@ -137,7 +136,7 @@ export function EventsSlider({ data }: EventsSliderProps) {
                 key={index}
                 src={event.image}
                 alt={event.name}
-                className="rounded-custom absolute max-h-[440px] w-[60%]"
+                className="rounded-custom absolute max-h-[440px] w-[80%] sm:w-[60%]"
                 initial="left"
                 animate={positions[positionIndexes[index]]}
                 variants={imageVariants}
@@ -148,9 +147,22 @@ export function EventsSlider({ data }: EventsSliderProps) {
           </motion.div>
         )}
 
-        <button>
+        <button className="hidden sm:block">
           <ArrowCircleRight
             className="size-16 text-white"
+            onClick={handleNext}
+          />
+        </button>
+      </div>
+
+      <div className="mx-auto flex items-center gap-3 pb-12 sm:hidden">
+        <button>
+          <ArrowCircleLeft className="size-9 text-white" onClick={handleBack} />
+        </button>
+
+        <button>
+          <ArrowCircleRight
+            className="size-9 text-white"
             onClick={handleNext}
           />
         </button>
@@ -160,7 +172,7 @@ export function EventsSlider({ data }: EventsSliderProps) {
         <h6 className="text-center text-4xl font-bold text-white">
           {currentEvent?.name}
         </h6>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col items-center gap-2 sm:flex-row">
           <div className="flex items-center gap-1 text-white">
             <MapPin /> {currentEvent?.address?.estado} -{" "}
             {currentEvent?.address?.uf}
