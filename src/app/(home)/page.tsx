@@ -6,7 +6,6 @@ import { useEffect } from "react";
 import { toast } from "react-toastify";
 import { Hero } from "./_components/hero";
 import { EventsSection } from "@/components/events/events-section";
-import { Footer } from "@/components/footer";
 import { useGetEvents } from "@/hooks/use-get-events";
 import { CategoriesSlider } from "./_components/categories-slider";
 import { EventsSlider } from "./_components/events-slider";
@@ -107,8 +106,6 @@ export default function Home() {
             isEventsLoading={lastEventsLoading}
           />
         </section>
-
-        <Footer />
       </div>
     </>
   );

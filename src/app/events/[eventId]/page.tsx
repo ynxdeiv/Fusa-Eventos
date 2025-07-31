@@ -1,7 +1,6 @@
 "use client";
 
 import { EventSearchBar } from "@/components/event-search-bar";
-import { Footer } from "@/components/footer";
 import {
   ArrowCircleLeft,
   CalendarBlank,
@@ -23,6 +22,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DescriptionDetailsPopup } from "./_components/description-details-popup";
 import { EventsSection } from "@/components/events/events-section";
+import { Spinner } from "@/components/ui/spinner";
 
 const MAX_EVENTS = 7;
 
@@ -32,7 +32,11 @@ export default function EventDetailsPage() {
 
   const [eventLocal, setEventLocal] = useState<AddressFromCep>();
 
-  const { data: eventData, isSuccess: isEventDataSuccess } = useGetEventById({
+  const {
+    data: eventData,
+    isSuccess: isEventDataSuccess,
+    isLoading: isEventDataLoading
+  } = useGetEventById({
     id: String(eventId)
   });
 
@@ -61,7 +65,19 @@ export default function EventDetailsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEventDataSuccess]);
 
-  if (!eventData) return;
+  if (isEventDataLoading)
+    return (
+      <div className="flex h-72 items-center justify-center text-white">
+        <Spinner />
+      </div>
+    );
+
+  if (!eventData)
+    return (
+      <div className="flex h-72 items-center justify-center text-white">
+        Não foi encontrado um evento com o id informado.
+      </div>
+    );
 
   const event = eventData.data?.[0];
   const moreEvents = events?.data
@@ -69,13 +85,13 @@ export default function EventDetailsPage() {
     .filter((item) => item.id !== event.id);
 
   return (
-    <main className="min-h-dvh w-full pt-8">
+    <main className="h-full w-full pt-8">
       <div className="mx-auto w-full max-w-[1208px] px-5 pb-9">
         <EventSearchBar />
       </div>
 
       <div
-        className="relative h-[503px] w-full rounded-[20px] bg-cover bg-center bg-no-repeat"
+        className="relative h-[503px] w-full rounded-[20px] bg-cover bg-fixed bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${event.image})` }}
       >
         <button
@@ -221,14 +237,10 @@ export default function EventDetailsPage() {
           events={moreEvents}
           emptyMessage=" Não há outros eventos relacionados"
           showEventTag
-          containerClassname="md:grid-cols-3 gap-x-10 gap-y-[50px]"
+          containerClassname="lg:grid-cols-3 md:grid-cols-3 gap-x-10 gap-y-[50px]"
           isEventsLoading={isMoreEventsLoading}
           errorMessage={isMoreEventsError}
         />
-      </div>
-
-      <div className="mx-auto w-full max-w-[1208px] px-5 pb-9">
-        <Footer />
       </div>
     </main>
   );
