@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEventData } from "@/hooks/use-get-event-info";
 import EventsEmpty from "@/components/events/events-not-found";
 import { useDeleteEvent } from "@/hooks/use-delete-event";
-
+import { EditEventDialog } from "@/app/dashboard/events/_components/info-event-dialog";
 export default function CreatedEvent() {
   const { data } = useEventData();
   const isMobile = useMediaQuery({ maxWidth: 768 });
@@ -54,23 +54,18 @@ export default function CreatedEvent() {
                 </div>
 
                 {isMobile ? (
-                  <div className="flex w-full flex-col px-[19px]">
+                  <div className="flex w-full flex-col gap-[8px] px-[19px]">
                     <div className="flex w-full flex-row items-center justify-between">
                       <p className="text-admin m-1 flex h-[20px] w-[93px] flex-shrink-0 items-center justify-center rounded-2xl bg-white text-[12px] uppercase">
                         {event.category}
                       </p>
                       <div className="flex flex-row gap-[12px]">
-                        <Pencil
-                          width={28}
-                          height={28}
-                          className="cursor-pointer text-white hover:text-gray-200"
-                        />
+                        <EditEventDialog event={event}>
+                          <Pencil width={28} height={28} />
+                        </EditEventDialog>
+
                         <button onClick={handleDelete}>
-                          <Trash
-                            width={28}
-                            height={28}
-                            className="cursor-pointer text-white hover:text-gray-200"
-                          />
+                          <Trash width={28} height={28} />
                         </button>
                       </div>
                     </div>
@@ -78,9 +73,6 @@ export default function CreatedEvent() {
                     <h1 className="text-[20px] font-bold text-white uppercase">
                       {event.name}
                     </h1>
-                    <p className="text-[12px] overflow-ellipsis text-white">
-                      {event.description}
-                    </p>
                   </div>
                 ) : (
                   <>
@@ -88,24 +80,14 @@ export default function CreatedEvent() {
                       <p className="text-admin h-[20px] w-[76px] rounded-2xl border-0 bg-white p-0.5 text-center text-[12px] uppercase">
                         {event.category}
                       </p>
-                      <h1 className="text-[20px] font-bold text-white uppercase">
+                      <h1 className="text-[16px] font-bold text-white uppercase">
                         {event.name}
                       </h1>
-                      <p className="text-justify text-[12px] text-white">
-                        {event.description}
-                      </p>
                     </div>
 
                     <div className="flex h-[65px] w-[166px] flex-col items-start justify-between bg-transparent">
                       <div className="flex items-center gap-2">
                         <Calendar />
-                        <p className="truncate text-[14px] leading-tight text-white">
-                          {event.cep}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <LocationPin />
                         <div className="flex flex-col leading-tight">
                           <p className="truncate text-[12px] text-white">
                             {new Date(event.date).toLocaleDateString("pt-BR", {
@@ -121,6 +103,13 @@ export default function CreatedEvent() {
                             })}
                           </p>
                         </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <LocationPin />
+                        <p className="truncate text-[14px] leading-tight text-white">
+                          {event.cep}
+                        </p>
                       </div>
                     </div>
 
@@ -148,9 +137,12 @@ export default function CreatedEvent() {
                     </div>
 
                     <div className="flex flex-col gap-[15px]">
-                      <button>
-                        <Pencil />
-                      </button>
+                      <EditEventDialog event={event}>
+                        <button>
+                          <Pencil />
+                        </button>
+                      </EditEventDialog>
+
                       <button onClick={handleDelete}>
                         <Trash />
                       </button>
