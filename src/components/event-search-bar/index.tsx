@@ -87,7 +87,7 @@ export function EventSearchBar() {
         />
         <Button
           type="submit"
-          className="bg-blue absolute right-0 rounded-[20px] border-0 px-5 py-[10px]"
+          className="bg-blue absolute right-0 h-full rounded-[20px] border-0 px-5 py-[10px]"
         >
           <MagnifyingGlass />
         </Button>
