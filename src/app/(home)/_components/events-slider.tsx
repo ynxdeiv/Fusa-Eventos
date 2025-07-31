@@ -116,7 +116,7 @@ export function EventsSlider({ data }: EventsSliderProps) {
 
   return (
     <div className="flex w-full flex-col">
-      <div className="xs:h-[340px] relative flex h-[200px] w-full items-center justify-between sm:h-[400px] md:h-[500px]">
+      <div className="xs:h-[450px] relative flex h-[300px] w-full items-center justify-between sm:h-[600px] md:h-[500px]">
         <button className="hidden sm:block">
           <ArrowCircleLeft
             className="size-16 text-white"
