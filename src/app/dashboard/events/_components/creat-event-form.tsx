@@ -21,6 +21,7 @@ import { EventDescriptionForm } from "./_form-sections/event-description-form";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "next/navigation";
 import { AxiosError } from "axios";
+import { getCepData } from "@/lib/routes";
 
 export function CreateEventForm() {
   const { push } = useRouter();
@@ -42,16 +43,35 @@ export function CreateEventForm() {
 
   const { handleSubmit } = form;
 
-  const handleOnCreateEvent = (data: CreateSchemaType) => {
+  const isValidCep = async (rawCep: string) => {
+    const cep = await getCepData(rawCep);
+
+    if (cep && cep.erro && cep.erro === "true") {
+      toast("CEP inválido", {
+        autoClose: 1500,
+        theme: "dark",
+        type: "error"
+      });
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleOnCreateEvent = async (data: CreateSchemaType) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { city, neighborhood, street, date, hour, ...rest } = data;
+    const { city, neighborhood, street, date, hour, cep, ...rest } = data;
 
     const eventDate = joinDateAndHour(date, hour).toISOString();
+    const isCepValid = await isValidCep(cep);
 
-    createEvent({
-      date: eventDate,
-      ...rest
-    });
+    if (isCepValid) {
+      createEvent({
+        date: eventDate,
+        cep,
+        ...rest
+      });
+    }
   };
 
   useEffect(() => {
