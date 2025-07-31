@@ -32,7 +32,7 @@ export function Header() {
               <Link href="/">Perto de você</Link>
             </li>
             <li>
-              <Link href="/">Sobre nós</Link>
+              <Link href="/about">Sobre nós</Link>
             </li>
           </ul>
         )}
