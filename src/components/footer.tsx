@@ -50,7 +50,7 @@ export function Footer() {
       </section>
 
       <div className="flex flex-col items-center justify-between gap-5 border-0 border-t-white/50 border-b-white/50 py-[30px] sm:flex-row sm:gap-0 sm:border-t sm:border-b">
-        <span className="font-zendots xs:text-[2rem] text-sm">Fusa</span>
+        <span className="font-zendots text-[2rem]">Fusa</span>
         <ul className="flex items-center gap-10 sm:gap-[10px]">
           <li>
             <Link href="/">
