@@ -9,7 +9,7 @@ export default function AdminDashboardPage() {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push("/dashboard/admin/registeruser");
+    router.push("/dashboard/admin/register-user");
   };
 
   return (
