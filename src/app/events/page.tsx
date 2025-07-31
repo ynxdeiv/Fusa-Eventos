@@ -3,7 +3,6 @@
 import { EventPagination } from "./_components/event-pagination";
 import { EventSearchBar } from "@/components/event-search-bar";
 import { EventCard } from "@/components/events/event-card";
-import { Footer } from "@/components/footer";
 import { Spinner } from "@/components/ui/spinner";
 import { useGetEvents } from "@/hooks/use-get-events";
 import { AxiosError } from "axios";
@@ -116,8 +115,6 @@ export default function EventsPage() {
             </div>
           )}
         </div>
-
-        <Footer />
       </div>
     </main>
   );

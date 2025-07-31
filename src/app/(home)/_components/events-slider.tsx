@@ -12,6 +12,8 @@ import { AddressFromCep, Event } from "@/types";
 import { getCepData } from "@/lib/routes";
 import { formatEventDate } from "@/lib/utils";
 import { isValid } from "date-fns";
+import { useRouter } from "next/navigation";
+import { ExternalLink } from "lucide-react";
 
 interface EventsSliderProps {
   data: Event[];
@@ -32,6 +34,7 @@ interface EventSlide extends Event {
 }
 
 export function EventsSlider({ data }: EventsSliderProps) {
+  const { push } = useRouter();
   const [positionIndexes, setPositionIndexes] = useState([0, 1, 2, 3, 4]);
   const [events, setEvents] = useState<EventSlide[]>([]);
   const [showSlide, setShowSlide] = useState(false);
@@ -99,6 +102,10 @@ export function EventsSlider({ data }: EventsSliderProps) {
     }
   }
 
+  function handleGoToEvent(eventId: string) {
+    push(`/events/${eventId}`);
+  }
+
   const currentEvent = events[positionIndexes[0]];
 
   useEffect(() => {
@@ -117,11 +124,8 @@ export function EventsSlider({ data }: EventsSliderProps) {
   return (
     <div className="flex w-full flex-col">
       <div className="xs:h-[450px] relative flex h-[300px] w-full items-center justify-between sm:h-[600px] md:h-[500px]">
-        <button className="hidden sm:block">
-          <ArrowCircleLeft
-            className="size-16 text-white"
-            onClick={handleBack}
-          />
+        <button className="hidden sm:block" onClick={handleBack}>
+          <ArrowCircleLeft className="size-16 text-white" />
         </button>
 
         {showSlide && (
@@ -147,29 +151,26 @@ export function EventsSlider({ data }: EventsSliderProps) {
           </motion.div>
         )}
 
-        <button className="hidden sm:block">
-          <ArrowCircleRight
-            className="size-16 text-white"
-            onClick={handleNext}
-          />
+        <button className="hidden sm:block" onClick={handleNext}>
+          <ArrowCircleRight className="size-16 text-white" />
         </button>
       </div>
 
-      <div className="mx-auto flex items-center gap-3 pb-12 sm:hidden">
+      <div
+        className="mx-auto flex items-center gap-3 pb-12 sm:hidden"
+        onClick={handleBack}
+      >
         <button>
-          <ArrowCircleLeft className="size-9 text-white" onClick={handleBack} />
+          <ArrowCircleLeft className="size-9 text-white" />
         </button>
 
-        <button>
-          <ArrowCircleRight
-            className="size-9 text-white"
-            onClick={handleNext}
-          />
+        <button onClick={handleNext}>
+          <ArrowCircleRight className="size-9 text-white" />
         </button>
       </div>
 
       <div className="mx-auto flex max-w-[618px] flex-col items-center gap-5">
-        <h6 className="text-center text-4xl font-bold text-white">
+        <h6 className="flex items-center gap-3 text-center text-4xl font-bold text-white">
           {currentEvent?.name}
         </h6>
         <div className="flex flex-col items-center gap-2 sm:flex-row">
@@ -183,6 +184,13 @@ export function EventsSlider({ data }: EventsSliderProps) {
               formatEventDate(currentEvent?.date)}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => handleGoToEvent(currentEvent.id)}
+          className="flex items-center gap-1 text-sm text-white"
+        >
+          Ver evento <ExternalLink size={14} />
+        </button>
       </div>
     </div>
   );
