@@ -1,7 +1,6 @@
 "use client";
 
 import { EventSearchBar } from "@/components/event-search-bar";
-import { Footer } from "@/components/footer";
 import {
   ArrowCircleLeft,
   CalendarBlank,
@@ -23,6 +22,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DescriptionDetailsPopup } from "./_components/description-details-popup";
 import { EventsSection } from "@/components/events/events-section";
+import { Spinner } from "@/components/ui/spinner";
 
 const MAX_EVENTS = 7;
 
@@ -32,7 +32,11 @@ export default function EventDetailsPage() {
 
   const [eventLocal, setEventLocal] = useState<AddressFromCep>();
 
-  const { data: eventData, isSuccess: isEventDataSuccess } = useGetEventById({
+  const {
+    data: eventData,
+    isSuccess: isEventDataSuccess,
+    isLoading: isEventDataLoading
+  } = useGetEventById({
     id: String(eventId)
   });
 
@@ -61,7 +65,19 @@ export default function EventDetailsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEventDataSuccess]);
 
-  if (!eventData) return;
+  if (isEventDataLoading)
+    return (
+      <div className="flex h-72 items-center justify-center text-white">
+        <Spinner />
+      </div>
+    );
+
+  if (!eventData)
+    return (
+      <div className="flex h-72 items-center justify-center text-white">
+        Não foi encontrado um evento com o id informado.
+      </div>
+    );
 
   const event = eventData.data?.[0];
   const moreEvents = events?.data
@@ -69,8 +85,8 @@ export default function EventDetailsPage() {
     .filter((item) => item.id !== event.id);
 
   return (
-    <main className="min-h-dvh w-full pt-8">
-      <div className="mx-auto w-full max-w-[1208px] pb-9">
+    <main className="h-full w-full pt-8">
+      <div className="mx-auto w-full max-w-[1208px] px-5 pb-9">
         <EventSearchBar />
       </div>
 
@@ -81,14 +97,14 @@ export default function EventDetailsPage() {
         <button
           onClick={() => back()}
           type="button"
-          className="absolute top-9 left-9 z-30 text-white"
+          className="absolute top-9 left-5 z-30 text-white sm:left-9"
         >
-          <ArrowCircleLeft className="size-16" />
+          <ArrowCircleLeft className="size-9 sm:size-16" />
         </button>
       </div>
 
-      <div className="relative z-10 -mt-24 flex w-full items-stretch justify-center">
-        <div className="rounded-custom bg-light-gray shadow-ticket flex h-full w-[520px] flex-col gap-5 p-[30px]">
+      <div className="relative z-10 -mt-24 flex w-full flex-col items-center justify-center px-5 sm:flex-row sm:items-stretch">
+        <div className="rounded-custom bg-light-gray shadow-ticket flex h-full w-full flex-col gap-5 p-[30px] sm:w-[520px]">
           <h3 className="text-2xl font-bold text-black uppercase">
             {event.name}
           </h3>
@@ -119,7 +135,7 @@ export default function EventDetailsPage() {
               );
             })}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1 text-black">
               <MapPin /> {eventLocal?.estado} - {eventLocal?.uf}
             </div>
@@ -129,12 +145,12 @@ export default function EventDetailsPage() {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute top-1/2 size-[50px] -translate-1/2 rounded-full bg-black" />
-          <div className="absolute top-1/2 h-[90%] -translate-1/2 border-[2px] border-dashed border-black" />
+        <div className="relative flex w-full items-center justify-center sm:block sm:w-auto">
+          <div className="absolute top-1/2 size-[50px] -translate-y-1/2 rounded-full bg-black sm:-translate-1/2" />
+          <div className="absolute top-1/2 min-w-full -translate-y-1/2 border-[2px] border-dashed border-black sm:h-[90%] sm:min-w-auto sm:-translate-1/2" />
         </div>
 
-        <div className="rounded-custom bg-light-gray shadow-ticket flex w-[272px] flex-col items-center justify-center gap-4 p-[30px]">
+        <div className="rounded-custom bg-light-gray shadow-ticket flex w-full flex-col items-center justify-center gap-4 p-[30px] sm:w-[272px]">
           <span className="flex items-center gap-1">
             <Ticket /> Ingressos{" "}
             {event.active ? "Disponíveis" : "Indisponíveis"}
@@ -169,9 +185,9 @@ export default function EventDetailsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-[480px_272px] place-content-center gap-10 pt-14">
+      <div className="flex flex-col-reverse place-content-center gap-10 px-5 pt-14 md:grid md:grid-cols-[480px_272px]">
         <div className="flex flex-col">
-          <span className="pb-10 text-[2rem] text-white">
+          <span className="pb-3 text-lg font-bold text-white sm:text-[2rem] sm:font-normal md:pb-10">
             Detalhes do evento
           </span>
           <p className="line-clamp-[8] max-h-[195px] text-justify text-white">
@@ -185,7 +201,9 @@ export default function EventDetailsPage() {
         </div>
 
         <div className="flex flex-col">
-          <span className="pb-10 text-[2rem] text-white">Organizador</span>
+          <span className="pb-3 text-lg font-bold text-white sm:text-[2rem] sm:font-normal md:pb-10">
+            Organizador
+          </span>
           <div className="rounded-custom flex flex-col gap-6 bg-white/80 p-5">
             <div className="flex items-center gap-[10px]">
               <div
@@ -212,19 +230,17 @@ export default function EventDetailsPage() {
         </div>
       </div>
 
-      <EventsSection
-        title="Você também pode gostar"
-        seeMoreHref="/events"
-        events={moreEvents}
-        emptyMessage=" Não há outros eventos relacionados"
-        showEventTag
-        containerClassname="grid-cols-3 gap-x-10 gap-y-[50px]"
-        isEventsLoading={isMoreEventsLoading}
-        errorMessage={isMoreEventsError}
-      />
-
-      <div className="mx-auto w-full max-w-[1208px] pb-9">
-        <Footer />
+      <div className="w-full px-5">
+        <EventsSection
+          title="Você também pode gostar"
+          seeMoreHref="/events"
+          events={moreEvents}
+          emptyMessage=" Não há outros eventos relacionados"
+          showEventTag
+          containerClassname="lg:grid-cols-3 md:grid-cols-3 gap-x-10 gap-y-[50px]"
+          isEventsLoading={isMoreEventsLoading}
+          errorMessage={isMoreEventsError}
+        />
       </div>
     </main>
   );

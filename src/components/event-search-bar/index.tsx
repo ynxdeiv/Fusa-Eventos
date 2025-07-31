@@ -76,7 +76,7 @@ export function EventSearchBar() {
 
   return (
     <section className="relative z-[5] mx-auto flex w-full max-w-[584px] flex-col items-center gap-[10px]">
-      <form onSubmit={handleOnSubmit} className="relative flex w-full">
+      <form onSubmit={handleOnSubmit} className="relative flex h-[48px] w-full">
         <Input
           type="search"
           name="eventName"
@@ -87,7 +87,7 @@ export function EventSearchBar() {
         />
         <Button
           type="submit"
-          className="bg-blue absolute right-0 rounded-[20px] border-0 px-5 py-[10px]"
+          className="bg-blue absolute right-0 h-full rounded-[20px] border-0 px-5 py-[10px]"
         >
           <MagnifyingGlass />
         </Button>
