@@ -48,8 +48,7 @@ export default function EventDetailsPage() {
   });
 
   async function handleGetCepData(rawCep: string) {
-    const response = await getCepData(rawCep);
-    const local = response?.data;
+    const local = await getCepData(rawCep);
 
     setEventLocal(local);
   }

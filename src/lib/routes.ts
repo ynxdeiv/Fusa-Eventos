@@ -45,7 +45,8 @@ export const createEventFn = async (body: CreateEventBody) => {
 
 export const getCepData = async (cep: string) => {
   if (cep.length === 8) {
-    return await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
+    const data = await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
+    return data.data;
   }
 };
 

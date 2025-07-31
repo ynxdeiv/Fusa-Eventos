@@ -15,13 +15,13 @@ export function EventLocationForm({ form }: CreateEventFormHandlerType) {
   } = form;
 
   async function handleGetCepData(rawCep: string) {
-    const response = await getCepData(rawCep);
-    const cep = response?.data;
+    const cep = await getCepData(rawCep);
 
     if (cep) {
       setValue("city", cep.localidade);
       setValue("neighborhood", cep.bairro);
       setValue("street", cep.logradouro);
+      setValue("complement", cep.complemento);
     }
   }
 

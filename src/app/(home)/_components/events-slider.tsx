@@ -66,8 +66,7 @@ export function EventsSlider({ data }: EventsSliderProps) {
   }
 
   async function handleGetCepData(rawCep: string) {
-    const response = await getCepData(rawCep);
-    const cep = response?.data;
+    const cep = await getCepData(rawCep);
 
     if (cep) {
       return cep;

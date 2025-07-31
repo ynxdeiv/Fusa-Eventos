@@ -13,8 +13,7 @@ export function EventCard({ event, showTags = false }: EventCardProps) {
   const [eventLocal, setEventLocal] = useState("");
 
   async function handleGetCepData(rawCep: string) {
-    const response = await getCepData(rawCep);
-    const local = response?.data;
+    const local = await getCepData(rawCep);
 
     setEventLocal(`${local.logradouro}, ${local.localidade} - ${local.uf}`);
   }
