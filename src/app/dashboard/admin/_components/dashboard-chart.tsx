@@ -4,6 +4,7 @@ import {
   ChartTooltip,
   ChartTooltipContent
 } from "@/components/ui/chart";
+import { useMediaQuery } from "react-responsive";
 import { Pie, PieChart } from "recharts";
 
 const chartData = [
@@ -28,10 +29,13 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function DashboardChart() {
+  const isMobile = useMediaQuery({ maxWidth: 450 });
+  const innerRadius = isMobile ? 30 : 60;
+
   return (
     <ChartContainer
       config={chartConfig}
-      className="mx-auto flex h-full w-[470px] flex-col items-center justify-center gap-3 rounded-xl bg-white/10 p-2"
+      className="mx-auto flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl bg-white/10 p-2"
     >
       <PieChart>
         <ChartTooltip
@@ -42,6 +46,7 @@ export function DashboardChart() {
           dataKey="value"
           labelLine={false}
           label={({ payload, ...props }) => {
+            if (isMobile) return;
             return (
               <text
                 cx={props.cx}
@@ -58,7 +63,7 @@ export function DashboardChart() {
             );
           }}
           nameKey="name"
-          innerRadius={60}
+          innerRadius={innerRadius}
         />
       </PieChart>
     </ChartContainer>
