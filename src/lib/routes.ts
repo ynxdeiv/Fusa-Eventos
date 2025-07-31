@@ -95,3 +95,11 @@ export async function getUser(id: string): Promise<User> {
 
   return response.data[0];
 }
+
+export async function getUsers() {
+  return await api.get<User[]>("/users");
+}
+
+export async function deleteUserByIdFn(userId: string) {
+  return await api.delete(`/users?id=${userId}`);
+}
