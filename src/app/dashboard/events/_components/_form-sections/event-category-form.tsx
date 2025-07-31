@@ -25,7 +25,7 @@ export function EventCategoryForm({ form, categories }: EventCategoryForm) {
   } = form;
 
   return (
-    <div className="xs:grid-cols-[140px_200px] grid grid-cols-1 gap-5 sm:gap-16">
+    <div className="xs:grid-cols-[140px_1fr] grid grid-cols-1 gap-5 sm:gap-16">
       <Controller
         control={control}
         name="category"

@@ -3,14 +3,16 @@ import {
   TooltipContent,
   TooltipTrigger
 } from "@/components/ui/tooltip";
-import { Info } from "lucide-react";
 
 export function AttractionTooltip() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button type="button">
-          <Info className="size-4 text-white/80" />
+        <button
+          type="button"
+          className="font-sora size-5 rounded-full bg-[#8F8F8F] text-base font-semibold text-black"
+        >
+          i
         </button>
       </TooltipTrigger>
       <TooltipContent>
