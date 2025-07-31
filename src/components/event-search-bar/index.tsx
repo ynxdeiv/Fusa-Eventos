@@ -92,7 +92,7 @@ export function EventSearchBar() {
           <MagnifyingGlass />
         </Button>
       </form>
-      <ul className="flex items-center gap-1 self-start pl-5">
+      <ul className="flex flex-wrap items-center gap-1 self-start pl-5">
         <li>
           <EventFilterPopup
             categories={categoriesSelected}
