@@ -32,7 +32,7 @@ export function EventCard({ event, showTags = false }: EventCardProps) {
         alt="alt temporario"
         width={376}
         height={204}
-        className={cn("h-[204px] rounded-[20px] object-cover", {
+        className={cn("h-[204px] w-full rounded-[20px] object-cover", {
           ["h-[169px]"]: !showTags
         })}
       />

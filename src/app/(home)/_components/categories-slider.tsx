@@ -37,9 +37,9 @@ export function CategoriesSlider() {
           return (
             <CarouselItem
               key={crypto.randomUUID()}
-              className="basis-[376px] pl-4"
+              className="basis-[300px] pl-4 sm:basis-[376px]"
             >
-              <div className="rounded-custom relative h-[193px] self-start">
+              <div className="rounded-custom relative h-[193px] w-full self-start">
                 <div className="relative z-[2] flex h-full flex-col justify-between p-[30px]">
                   <span className="text-[2rem] font-bold text-white">
                     {category.categorytext}

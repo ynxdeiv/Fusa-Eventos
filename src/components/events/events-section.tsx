@@ -30,7 +30,9 @@ export function EventsSection({
     <div className="flex w-full flex-col justify-center gap-10 pt-16">
       <div className="mx-auto flex w-full max-w-[1208px] flex-col gap-10 pb-9">
         <div className="flex items-center justify-between">
-          <span className="text-4xl font-bold text-white">{title}</span>
+          <span className="text-lg font-bold text-white sm:text-4xl">
+            {title}
+          </span>
 
           {seeMoreHref && (
             <Link href={seeMoreHref}>
@@ -44,7 +46,10 @@ export function EventsSection({
         {isEventsLoading && <Spinner />}
         {events && events.length > 0 ? (
           <section
-            className={cn("grid grid-cols-4 gap-10", containerClassname)}
+            className={cn(
+              "grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
+              containerClassname
+            )}
           >
             {events.map((event) => (
               <Link href={`/events/${event.id}`} key={event.id}>
