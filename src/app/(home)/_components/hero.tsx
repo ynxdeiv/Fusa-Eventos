@@ -7,11 +7,11 @@ export function Hero() {
 
   return (
     <section className="relative z-0 -mt-16 h-[628px] w-full rounded-[40px]">
-      <div className="relative z-10 flex h-full w-full max-w-[720px] flex-col justify-center gap-12 pl-[105px]">
-        <div className="font-inter text-[4rem] leading-tight font-semibold text-white">
+      <div className="relative z-10 flex h-full w-full max-w-[80%] flex-col justify-center gap-12 pl-5 md:max-w-[720px] md:pl-[105px]">
+        <div className="font-inter text-[2rem] leading-tight font-semibold text-white sm:text-[3rem] md:text-[4rem]">
           <PrismicRichText field={title} />
         </div>
-        <div className="font-inter text-[2rem] text-white">
+        <div className="font-inter text-lg text-white md:text-[2rem]">
           <PrismicRichText field={subtitle} />
         </div>
       </div>

@@ -33,7 +33,7 @@ export const createEventSchema = z
     city: z.string().min(1, "Cidade é obrigatória"),
     neighborhood: z.string().min(1, "Bairro é obrigatório"),
     street: z.string().min(1, "Rua é obrigatória"),
-    complement: z.string().min(1, "Complemento é obrigatório"),
+    complement: z.string().optional(),
     addressNumber: z
       .number({ error: "Número é obrigatório" })
       .int({ error: "Número deve ser inteiro" })
@@ -53,7 +53,6 @@ export const createEventSchema = z
       .positive("Quantidade deve ser positiva"),
     ticketPrice: z
       .number({ error: "Valor é obrgatório" })
-      .int({ error: "Valor deve ser um inteiro" })
       .positive("Valor deve ser positivo")
   })
   .refine((data) => !isDateInPast(data.date, data.hour), {

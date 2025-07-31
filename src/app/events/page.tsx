@@ -71,7 +71,7 @@ export default function EventsPage() {
 
   return (
     <main className="min-h-dvh w-full pt-8">
-      <div className="mx-auto w-full max-w-[1208px]">
+      <div className="mx-auto w-full max-w-[1208px] px-5">
         <div className="flex flex-col gap-20">
           <EventSearchBar />
 
@@ -83,7 +83,7 @@ export default function EventsPage() {
 
           {isSuccess && (
             <>
-              <section className="grid grid-cols-3 gap-x-10 gap-y-[50px]">
+              <section className="grid grid-cols-1 gap-x-10 gap-y-[50px] sm:grid-cols-2 lg:grid-cols-3">
                 {data?.data?.map((event) => {
                   return (
                     <Link href={`/events/${event.id}`} key={event.id}>

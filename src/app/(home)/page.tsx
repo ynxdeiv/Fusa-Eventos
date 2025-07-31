@@ -11,6 +11,7 @@ import { useGetEvents } from "@/hooks/use-get-events";
 import { CategoriesSlider } from "./_components/categories-slider";
 import { EventsSlider } from "./_components/events-slider";
 import { Spinner } from "@/components/ui/spinner";
+import { useGetDisabledEvents } from "@/hooks/use-get-disabled-events";
 
 const EVENTS_LIMIT = 8;
 
@@ -22,8 +23,8 @@ export default function Home() {
     data: lastEvents,
     isLoading: lastEventsLoading,
     isError: lastEventsError
-  } = useGetEvents({
-    params: { active: false, limit: EVENTS_LIMIT }
+  } = useGetDisabledEvents({
+    params: { limit: EVENTS_LIMIT }
   });
 
   const {
@@ -54,7 +55,9 @@ export default function Home() {
         <EventSearchBar />
         <Hero />
         <section className="flex w-full flex-col items-center py-[50px]">
-          <h4 className="text-4xl font-bold text-white">EM DESTAQUE</h4>
+          <h4 className="xs:text-4xl text-2xl font-bold text-white">
+            EM DESTAQUE
+          </h4>
 
           {nextEventsSuccess &&
             nextEvents?.data &&
@@ -77,7 +80,7 @@ export default function Home() {
 
         <div className="flex w-full flex-col justify-center gap-10 pt-16">
           <div className="mx-auto flex w-full max-w-[1208px] flex-col gap-10 pb-9">
-            <span className="text-4xl font-bold text-white">
+            <span className="text-lg font-bold text-white sm:text-4xl">
               Escolha por categoria
             </span>
 

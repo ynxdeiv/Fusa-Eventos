@@ -9,6 +9,9 @@ export interface User {
   image: string;
   email: string;
   role: UserRole;
+  createdAt: string;
+  eventsCreated: number;
+  age: number;
 }
 
 export interface CreateUserData {

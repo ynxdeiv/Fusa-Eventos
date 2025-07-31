@@ -3,8 +3,8 @@ import { FacebookLogo, InstagramLogo, LinkedinLogo } from "./icons";
 
 export function Footer() {
   return (
-    <footer className="flex flex-col gap-[76px] pt-[70px] pb-9 text-white">
-      <section className="flex gap-[120px]">
+    <footer className="flex flex-col gap-5 pt-[70px] pb-9 text-white sm:gap-[76px]">
+      <section className="flex flex-wrap gap-[120px]">
         <div className="flex gap-5">
           <span className="text-base font-semibold">Links Úteis</span>
           <ul className="flex flex-col gap-4 text-xs">
@@ -49,9 +49,9 @@ export function Footer() {
         </div>
       </section>
 
-      <div className="flex items-center justify-between border-t border-b border-t-white/50 border-b-white/50 py-[30px]">
-        <span className="font-zendots xs:text-[2rem] text-sm">Fusa</span>
-        <ul className="flex items-center gap-[10px]">
+      <div className="flex flex-col items-center justify-between gap-5 border-0 border-t-white/50 border-b-white/50 py-[30px] sm:flex-row sm:gap-0 sm:border-t sm:border-b">
+        <span className="font-zendots text-[2rem]">Fusa</span>
+        <ul className="flex items-center gap-10 sm:gap-[10px]">
           <li>
             <Link href="/">
               <InstagramLogo />
@@ -70,8 +70,8 @@ export function Footer() {
         </ul>
       </div>
 
-      <div className="flex items-center justify-between">
-        <ul className="flex items-center gap-3 text-xs">
+      <div className="flex flex-col items-center justify-between gap-y-5 sm:flex-row">
+        <ul className="flex items-center gap-3 text-center text-xs sm:text-left">
           <li>
             <Link href="/">Termos de Serviço</Link>
           </li>

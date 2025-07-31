@@ -13,7 +13,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="bg-admin flex h-dvh w-full flex-col items-center">
+    <main className="bg-admin flex min-h-dvh w-full flex-col items-center">
       <Header />
       {children}
     </main>
