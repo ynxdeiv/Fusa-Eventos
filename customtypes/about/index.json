@@ -12,7 +12,7 @@
           "label": "aboutTitle",
           "placeholder": "",
           "allowTargetBlank": true,
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+          "multi": "paragraph,strong,heading1"
         }
       },
       "aboutdescription": {
@@ -22,6 +22,39 @@
           "placeholder": "",
           "allowTargetBlank": true,
           "multi": "paragraph,strong,em"
+        }
+      },
+      "aboutfirstimage": {
+        "type": "Image",
+        "config": {
+          "label": "aboutFirstImage",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "aboutsecondimage": {
+        "type": "Image",
+        "config": {
+          "label": "aboutSecondImage",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "aboutseconddescription": {
+        "type": "StructuredText",
+        "config": {
+          "label": "aboutSecondDescription",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        }
+      },
+      "aboutthirdimage": {
+        "type": "Image",
+        "config": {
+          "label": "aboutThirdimage",
+          "constraint": {},
+          "thumbnails": []
         }
       }
     }
