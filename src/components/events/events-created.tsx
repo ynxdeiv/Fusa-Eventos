@@ -113,7 +113,7 @@ export default function CreatedEvent() {
                       </div>
                     </div>
 
-                    <div className="flex2-col flex h-full w-fit justify-center rounded bg-transparent px-2 py-1">
+                    <div className="flex h-full w-fit flex-col justify-center rounded bg-transparent px-2 py-1">
                       <Progress value={33} />
                       <p className="text-[14px] text-white">
                         <span className="font-bold text-white">65%</span>{" "}

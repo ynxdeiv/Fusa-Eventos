@@ -125,6 +125,17 @@ interface AboutDocumentData {
    * - **Documentation**: https://prismic.io/docs/fields/rich-text
    */
   aboutseconddescription: prismic.RichTextField;
+
+  /**
+   * aboutThirdimage field in *about*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: about.aboutthirdimage
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  aboutthirdimage: prismic.ImageField<never>;
 }
 
 /**

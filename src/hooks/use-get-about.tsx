@@ -19,6 +19,7 @@ export function useGetAbout() {
     secondDescription: data?.data?.aboutseconddescription,
     firstImage: data?.data?.aboutfirstimage,
     secondImage: data?.data?.aboutsecondimage,
+    thirdImage: data?.data?.aboutthirdimage,
     ...query
   };
 }
