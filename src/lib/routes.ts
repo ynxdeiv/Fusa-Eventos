@@ -5,7 +5,8 @@ import {
   CreateUserData,
   GetEventParams,
   EventResponse,
-  User
+  User,
+  PlatformStatisticsResponse
 } from "@/types";
 
 type LoginResponse = {
@@ -102,4 +103,8 @@ export async function getUsers() {
 
 export async function deleteUserByIdFn(userId: string) {
   return await api.delete(`/users?id=${userId}`);
+}
+
+export async function getPlatformStatistics(): Promise<PlatformStatisticsResponse> {
+  return await api.get("/events/stats");
 }
