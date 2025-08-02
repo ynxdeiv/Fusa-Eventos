@@ -62,3 +62,14 @@ export interface EventResponse {
     currentPage: number;
   };
 }
+
+export interface PlatformStatisticsType {
+  advertisersRegistered: number;
+  earningsReceived: number;
+  eventsCreated: number;
+  ticketsSold: number;
+}
+
+export interface PlatformStatisticsResponse {
+  data: PlatformStatisticsType;
+}
