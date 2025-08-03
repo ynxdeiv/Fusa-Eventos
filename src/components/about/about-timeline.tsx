@@ -244,7 +244,9 @@ export default function FusaTimeline() {
                 height: "25px"
               }}
             />
+            <TimelineConnector sx={{ bgcolor: "blue", minHeight: "60px" }} />
           </TimelineSeparator>
+
           <TimelineContent
             sx={{
               display: "flex",
