@@ -11,8 +11,7 @@ export function useGetDisabledEvents({ params }: UseGetEventProps) {
     queryKey: ["search-events-disabled", params?.page],
     queryFn: () =>
       getEventsFn({
-        ...params,
-        active: false
+        ...params
       }),
     refetchOnWindowFocus: false,
     retry: 2
