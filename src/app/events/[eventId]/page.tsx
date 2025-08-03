@@ -23,6 +23,7 @@ import { useEffect, useState } from "react";
 import { DescriptionDetailsPopup } from "./_components/description-details-popup";
 import { EventsSection } from "@/components/events/events-section";
 import { Spinner } from "@/components/ui/spinner";
+import { isBefore } from "date-fns";
 
 const MAX_EVENTS = 7;
 
@@ -83,6 +84,7 @@ export default function EventDetailsPage() {
   const moreEvents = events?.data
     .slice(0, 7)
     .filter((item) => item.id !== event.id);
+  const isEventActive = event.active && isBefore(new Date(), event.date);
 
   return (
     <main className="h-full w-full pt-8">
@@ -153,13 +155,13 @@ export default function EventDetailsPage() {
         <div className="rounded-custom bg-light-gray shadow-ticket flex w-full flex-col items-center justify-center gap-4 p-[30px] sm:w-[272px]">
           <span className="flex items-center gap-1">
             <Ticket /> Ingressos{" "}
-            {event.active ? "Disponíveis" : "Indisponíveis"}
+            {isEventActive ? "Disponíveis" : "Indisponíveis"}
           </span>
 
           <Button
-            disabled={!event.active}
+            disabled={!isEventActive}
             className={cn("", {
-              ["bg-[#555555] hover:bg-[#494949]"]: !event.active
+              ["border-0 bg-[#555555] hover:bg-[#494949]"]: !isEventActive
             })}
           >
             Comprar Ingressos
@@ -185,7 +187,7 @@ export default function EventDetailsPage() {
         </div>
       </div>
 
-      <div className="flex flex-col-reverse place-content-center gap-10 px-5 pt-14 md:grid md:grid-cols-[480px_272px]">
+      <div className="flex flex-col-reverse place-content-center gap-10 px-5 pt-14 md:grid md:grid-cols-[480px_282px]">
         <div className="flex flex-col">
           <span className="pb-3 text-lg font-bold text-white sm:text-[2rem] sm:font-normal md:pb-10">
             Detalhes do evento
@@ -217,7 +219,7 @@ export default function EventDetailsPage() {
               </span>
             </div>
 
-            <div className="flex flex-col">
+            <div className="flex flex-col break-words">
               <span className="text-xs text-black">Email</span>
               <Link
                 href={`mailto:${event.User.email}`}
