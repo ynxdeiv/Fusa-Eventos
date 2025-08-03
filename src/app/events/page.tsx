@@ -35,7 +35,13 @@ export default function EventsPage() {
       page: activePage,
       active: searchParams.get("active")
         ? searchParams.get("active") === "true"
-        : true
+        : true,
+      timeframe:
+        String(searchParams.get("timeframe")) === "past"
+          ? "past"
+          : String(searchParams.get("timeframe")) === "upcoming"
+            ? "upcoming"
+            : undefined
     }
   });
 

@@ -51,6 +51,7 @@ export type GetEventParams = Partial<{
   active: boolean;
   page: number;
   limit: number;
+  timeframe: "upcoming" | "past" | undefined;
 }>;
 
 export interface EventResponse {
