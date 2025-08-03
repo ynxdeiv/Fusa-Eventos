@@ -48,7 +48,8 @@ export default function EventDetailsPage() {
   } = useGetEvents({
     params: {
       limit: MAX_EVENTS,
-      page: 1
+      page: 1,
+      timeframe: "upcoming"
     }
   });
 

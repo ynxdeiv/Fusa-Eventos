@@ -23,7 +23,7 @@ export default function Home() {
     isLoading: lastEventsLoading,
     isError: lastEventsError
   } = useGetDisabledEvents({
-    params: { limit: EVENTS_LIMIT }
+    params: { limit: EVENTS_LIMIT, timeframe: "past" }
   });
 
   const {
@@ -32,7 +32,7 @@ export default function Home() {
     isError: nextEventsError,
     isSuccess: nextEventsSuccess
   } = useGetEvents({
-    params: { active: true, limit: EVENTS_LIMIT }
+    params: { active: true, limit: EVENTS_LIMIT, timeframe: "upcoming" }
   });
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function Home() {
         <section className="space-y-[50px] pb-16">
           <EventsSection
             title="O que vem por aí"
-            seeMoreHref="/events?active=true&page=1"
+            seeMoreHref="/events?timeframe=upcoming&page=1"
             emptyMessage="Não há eventos para acontecer."
             events={nextEvents?.data}
             errorMessage={nextEventsError}
@@ -99,7 +99,7 @@ export default function Home() {
 
           <EventsSection
             title="Últimos shows"
-            seeMoreHref="/events?active=false&page=1"
+            seeMoreHref="/events?timeframe=past&page=1"
             emptyMessage="Nenhum evento foi finalizado."
             events={lastEvents?.data}
             errorMessage={lastEventsError}
