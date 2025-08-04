@@ -13,9 +13,9 @@ import { PasswordInput } from "@/components/password-input";
 import { useResetPassword } from "@/hooks/use-reset-password";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
 import { NewPasswordFormType, newPasswordSchema } from "@/schemas/schemas";
+import { handleLogout } from "@/lib/utils";
 
 interface NewPasswordDialogContentProps {
   token: string;
@@ -24,8 +24,6 @@ interface NewPasswordDialogContentProps {
 export function NewPasswordDialogContent({
   token
 }: NewPasswordDialogContentProps) {
-  const { push } = useRouter();
-
   const {
     register,
     formState: { errors },
@@ -56,9 +54,8 @@ export function NewPasswordDialogContent({
         type: "success"
       });
 
-      push("/");
+      handleLogout();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuccess]);
 
   useEffect(() => {

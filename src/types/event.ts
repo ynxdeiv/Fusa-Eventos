@@ -63,6 +63,16 @@ export interface EventResponse {
     currentPage: number;
   };
 }
+export interface CreatorStats {
+  eventsCreated: number;
+  nextEvent: {
+    id: string;
+    name: string;
+    date: string;
+  };
+  ticketsSold: number;
+  earningsReceived: number;
+}
 
 export interface PlatformStatisticsType {
   advertisersRegistered: number;
