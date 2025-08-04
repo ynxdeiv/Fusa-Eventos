@@ -5,19 +5,13 @@ import { EventSearchBar } from "@/components/event-search-bar";
 import { EventCard } from "@/components/events/event-card";
 import { Spinner } from "@/components/ui/spinner";
 import { useGetEvents } from "@/hooks/use-get-events";
-import { AxiosError } from "axios";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { EventsNotFound } from "./_components/events-not-found";
 
 const EVENTS_PER_PAGE = 6;
-
-const errorType: Record<number, string> = {
-  400: "Erro ao buscar os eventos.",
-  401: "Sem permissão para realizar esse tipo de busca.",
-  404: "Não foram encontrado eventos com o filtro selecionado."
-};
 
 export default function EventsPage() {
   const { replace } = useRouter();
@@ -26,7 +20,7 @@ export default function EventsPage() {
     Number(searchParams.get("page")) || 1
   );
 
-  const { data, isLoading, isError, isSuccess, error } = useGetEvents({
+  const { data, isLoading, isError, isSuccess } = useGetEvents({
     params: {
       name: searchParams.get("name") ?? "",
       date: searchParams.get("date") ?? "",
@@ -99,8 +93,8 @@ export default function EventsPage() {
               </section>
 
               {data?.data.length === 0 && (
-                <div className="mx-auto h-full text-white">
-                  Não tem eventos nessa página.
+                <div className="mx-auto h-full">
+                  <EventsNotFound />
                 </div>
               )}
 
@@ -117,7 +111,7 @@ export default function EventsPage() {
 
           {isError && (
             <div className="mx-auto h-full text-white">
-              {errorType[(error as AxiosError).status as number]}
+              <EventsNotFound />
             </div>
           )}
         </div>
