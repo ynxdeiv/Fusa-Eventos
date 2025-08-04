@@ -48,7 +48,6 @@ export function DateInput({ date, setDate }: DateInputProps) {
             onSelect={handleSetDate}
             locale={ptBR}
             classNames={{
-              today: "text-white",
               selected: "bg-white text-black border-0 rounded-md",
               chevron: "fill-white"
             }}
