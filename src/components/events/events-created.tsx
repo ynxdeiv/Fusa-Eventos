@@ -7,10 +7,16 @@ import { useEventData } from "@/hooks/use-get-event-info";
 import EventsEmpty from "@/components/events/events-not-found";
 import { useDeleteEvent } from "@/hooks/use-delete-event";
 import { EditEventDialog } from "@/app/dashboard/events/_components/info-event-dialog";
+import { useAddressesFromCeps } from "@/hooks/use-address";
+
 export default function CreatedEvent() {
   const { data } = useEventData();
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const deleteEvent = useDeleteEvent();
+
+  const ceps = data?.map((event) => event.cep) || [];
+
+  const { data: addresses } = useAddressesFromCeps(ceps);
 
   if (!data || data.length === 0) {
     return (
@@ -24,12 +30,14 @@ export default function CreatedEvent() {
     <div className="flex justify-center">
       <div className="bg-primary mt-[20px] flex h-[685px] flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:h-[890px] md:w-[1367px]">
         <div className="flex flex-col gap-8">
-          {data?.map((event) => {
+          {data?.map((event, index) => {
             const handleDelete = () => {
               if (confirm("Tem certeza que deseja deletar este evento?")) {
                 deleteEvent.mutate(event.id);
               }
             };
+
+            const address = addresses?.[index];
 
             return (
               <div
@@ -85,7 +93,7 @@ export default function CreatedEvent() {
                       </h1>
                     </div>
 
-                    <div className="flex h-[65px] w-[166px] flex-col items-start justify-between bg-transparent">
+                    <div className="flex h-[65px] w-[166px] flex-col items-start justify-between gap-2 bg-transparent">
                       <div className="flex items-center gap-2">
                         <Calendar />
                         <div className="flex flex-col leading-tight">
@@ -107,8 +115,8 @@ export default function CreatedEvent() {
 
                       <div className="flex items-center gap-2">
                         <LocationPin />
-                        <p className="truncate text-[14px] leading-tight text-white">
-                          {event.cep}
+                        <p className="text-[14px] leading-tight text-white">
+                          {address?.logradouro}
                         </p>
                       </div>
                     </div>
