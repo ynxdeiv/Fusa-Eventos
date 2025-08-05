@@ -17,6 +17,7 @@
   --color-gray: #a3a3a3;
   --color-light-gray: #dde3ed;
   --color-bar: #0008ff;
+  --color-success: #20a551;
   --color-royal-blue: #6366f1;
   --radius-custom: 20px;
   --breakpoint-xs: 425px;
@@ -177,4 +178,8 @@
 
 button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
 }

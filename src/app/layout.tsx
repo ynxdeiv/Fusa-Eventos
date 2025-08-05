@@ -5,6 +5,7 @@ import "react-day-picker/style.css";
 import { ReactQueryProvider } from "@/providers/react-query-provider";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "@/contexts/auth-context";
+import { CheckoutContextProvider } from "@/contexts/checkout-context";
 
 const zendots = Zen_Dots({
   variable: "--font-zendots",
@@ -39,8 +40,10 @@ export default function RootLayout({
       >
         <ReactQueryProvider>
           <AuthProvider>
-            {children}
-            <ToastContainer />
+            <CheckoutContextProvider>
+              {children}
+              <ToastContainer />
+            </CheckoutContextProvider>
           </AuthProvider>
         </ReactQueryProvider>
       </body>

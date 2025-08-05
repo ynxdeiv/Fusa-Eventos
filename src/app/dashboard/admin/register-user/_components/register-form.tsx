@@ -46,6 +46,7 @@ export function RegisterUserForm() {
     if (isSuccess) {
       push("/dashboard/admin");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuccess]);
 
   return (
@@ -60,7 +61,7 @@ export function RegisterUserForm() {
           errorMessage={errors.name?.message}
           id="name"
           {...register("name")}
-          placeholder="Insira seu nome completo"
+          placeholder="Insira o nome completo"
         />
 
         <TextField
@@ -86,7 +87,7 @@ export function RegisterUserForm() {
               errorMessage={errors.age?.message}
               id="age"
               type="number"
-              placeholder="Insira sua idade"
+              placeholder="Insira a idade do anunciante"
               {...rest}
               value={String(value)}
               onChange={(e) => onChange(Number(e.target.value))}
@@ -95,13 +96,13 @@ export function RegisterUserForm() {
         />
 
         <TextField
-          label="Seu Email"
+          label="Email"
           error={!!errors.email}
           errorMessage={errors.email?.message}
           id="email"
           {...register("email")}
           type="email"
-          placeholder="Insira seu email aqui"
+          placeholder="Insira o email do anunciante"
         />
       </div>
 
