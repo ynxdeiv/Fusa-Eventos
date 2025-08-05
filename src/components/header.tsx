@@ -1,12 +1,13 @@
 "use client";
 
 import { LoginDialog } from "./login/login-dialog";
-import { Cart, UserCircle } from "./icons";
+import { UserCircle } from "./icons";
 import Link from "next/link";
 import { useAuth } from "@/hooks/use-auth";
 import { AdminHeader } from "./admin-header";
 import { EventOwnerHeader } from "./event-owner-header";
 import { Button } from "./ui/button";
+import { UserCart } from "./user-cart";
 
 export function Header() {
   const { isAuthenticated, user } = useAuth();
@@ -61,9 +62,7 @@ function NotLoggedIn() {
           <UserCircle />
         </Button>
       </LoginDialog>
-      <Link href="/cart" className="flex items-center">
-        <Cart />
-      </Link>
+      <UserCart />
     </div>
   );
 }
