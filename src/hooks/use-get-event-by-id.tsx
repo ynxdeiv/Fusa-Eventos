@@ -7,10 +7,11 @@ interface UseGetEventByIdProps {
 
 export function useGetEventById({ id }: UseGetEventByIdProps) {
   const query = useQuery({
-    queryKey: ["get-event-by-id"],
+    queryKey: ["get-event-by-id", id],
     queryFn: () => getEventsFn({ id }),
     refetchOnWindowFocus: false,
-    retry: 2
+    retry: 2,
+    enabled: !!id
   });
 
   return { ...query, data: query.data?.data };

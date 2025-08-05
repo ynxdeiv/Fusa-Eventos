@@ -7,7 +7,8 @@ import {
   EventResponse,
   User,
   PlatformStatisticsResponse,
-  CreatorStats
+  CreatorStats,
+  PurchaseRequest
 } from "@/types";
 
 type LoginResponse = {
@@ -114,3 +115,7 @@ export const getCreatorStatsFn = async (): Promise<CreatorStats> => {
   const response = await api.get<CreatorStats>("/events/creator-stats");
   return response.data;
 };
+
+export async function orderTickets(data: PurchaseRequest) {
+  return await api.post("/order", data);
+}

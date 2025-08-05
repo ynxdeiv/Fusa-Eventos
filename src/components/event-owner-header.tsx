@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   BurguerButton,
   CalendarCheck,
-  Cart,
   LogoutIcon,
   PlusCircle,
   UserCircle
@@ -13,6 +12,7 @@ import { CreateEventDialog } from "@/app/dashboard/events/_components/create-eve
 import { useState } from "react";
 import { X } from "lucide-react";
 import { handleLogout } from "@/lib/utils";
+import { UserCart } from "./user-cart";
 
 export function EventOwnerHeader() {
   return (
@@ -52,9 +52,7 @@ function EventOwnerHeaderMobile() {
 
   return (
     <div className="flex items-center gap-4 sm:hidden">
-      <Link href="/cart" className="flex items-center">
-        <Cart />
-      </Link>
+      <UserCart />
 
       <button
         type="button"

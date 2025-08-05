@@ -1,0 +1,67 @@
+import { isValidJSON } from "@/lib/utils";
+import { TicketType } from "@/types";
+import { useEffect, useState } from "react";
+
+interface CartType {
+  eventId: string;
+  tickets: TicketType[];
+}
+
+export function useCart() {
+  const [cart, setCart] = useState<CartType[]>([]);
+
+  function getCart(): CartType[] {
+    const cartString = sessionStorage.getItem("cart");
+    if (cartString && isValidJSON(cartString)) {
+      try {
+        const parsed = JSON.parse(cartString);
+        if (Array.isArray(parsed)) {
+          return parsed;
+        }
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  }
+
+  function setAndPersistCart(updatedCart: CartType[]) {
+    sessionStorage.setItem("cart", JSON.stringify(updatedCart));
+    setCart(updatedCart);
+  }
+
+  function addItemToCart(item: CartType) {
+    const currentCart = getCart();
+    const exists = currentCart.some(
+      (cartItem) => cartItem.eventId === item.eventId
+    );
+
+    if (!exists) {
+      const updatedCart = [...currentCart, item];
+      setAndPersistCart(updatedCart);
+    }
+  }
+
+  function removeItemFromCart(eventId: string) {
+    const currentCart = getCart();
+    const updatedCart = currentCart.filter((item) => item.eventId !== eventId);
+    setAndPersistCart(updatedCart);
+  }
+
+  function clearCart() {
+    sessionStorage.removeItem("cart");
+    setCart([]);
+  }
+
+  useEffect(() => {
+    const storedCart = getCart();
+    setCart(storedCart);
+  }, []);
+
+  return {
+    cart,
+    addItemToCart,
+    removeItemFromCart,
+    clearCart
+  };
+}
