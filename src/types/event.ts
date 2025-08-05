@@ -4,6 +4,14 @@ export interface AttractionsType {
   name: string;
 }
 
+export interface TicketType {
+  id: string;
+  name: TicketTypeEnum;
+  price: number;
+  quantity: number;
+  sold: number;
+}
+
 export interface CreateEventBody {
   name: string;
   date: string;
@@ -13,9 +21,7 @@ export interface CreateEventBody {
   addressNumber: number;
   category: string;
   attractions: AttractionsType[];
-  ticketType: string;
-  ticketNumber: number;
-  ticketPrice: number;
+  ticketTypes: TicketType[];
 }
 
 export interface Event {
@@ -29,9 +35,7 @@ export interface Event {
   complement?: string;
   category: string;
   attractions: AttractionsType[];
-  ticketType: string;
-  ticketNumber: number;
-  ticketPrice: number;
+  ticketTypes: TicketType[];
   userId: string;
   User: {
     name: string;

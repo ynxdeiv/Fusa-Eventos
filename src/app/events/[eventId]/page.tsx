@@ -29,8 +29,7 @@ const MAX_EVENTS = 7;
 
 export default function EventDetailsPage() {
   const { eventId } = useParams();
-  const { back } = useRouter();
-
+  const { back, push } = useRouter();
   const [eventLocal, setEventLocal] = useState<AddressFromCep>();
 
   const {
@@ -57,6 +56,10 @@ export default function EventDetailsPage() {
     const local = await getCepData(rawCep);
 
     setEventLocal(local);
+  }
+
+  function handleBuyTicket() {
+    push(`/events/${event.id}/buy`);
   }
 
   useEffect(() => {
@@ -86,6 +89,9 @@ export default function EventDetailsPage() {
     .slice(0, 7)
     .filter((item) => item.id !== event.id);
   const isEventActive = event.active && isBefore(new Date(), event.date);
+  const isTicketsSold = event.ticketTypes.every(
+    (ticket) => ticket.quantity === ticket.sold
+  );
 
   return (
     <main className="h-full w-full pt-8">
@@ -156,14 +162,20 @@ export default function EventDetailsPage() {
         <div className="rounded-custom bg-light-gray shadow-ticket flex w-full flex-col items-center justify-center gap-4 p-[30px] sm:w-[272px]">
           <span className="flex items-center gap-1">
             <Ticket /> Ingressos{" "}
-            {isEventActive ? "Disponíveis" : "Indisponíveis"}
+            {isTicketsSold
+              ? "Esgotados"
+              : isEventActive
+                ? "Disponíveis"
+                : "Indisponíveis"}
           </span>
 
           <Button
-            disabled={!isEventActive}
+            disabled={!isEventActive || isTicketsSold}
             className={cn("", {
-              ["border-0 bg-[#555555] hover:bg-[#494949]"]: !isEventActive
+              ["border-0 bg-[#555555] hover:bg-[#494949]"]:
+                !isEventActive || isTicketsSold
             })}
+            onClick={handleBuyTicket}
           >
             Comprar Ingressos
           </Button>
