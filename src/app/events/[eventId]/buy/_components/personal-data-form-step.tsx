@@ -8,6 +8,8 @@ import { Controller, UseFormReturn } from "react-hook-form";
 import { TicketSummary } from "./ticket-summary";
 import { EventResponse } from "@/types";
 import { Spinner } from "@/components/ui/spinner";
+import { useCart } from "@/hooks/use-cart";
+import { useCheckout } from "@/hooks/use-checkout";
 
 interface PersonalDataFormProps {
   handleOnSuccess: (data: PersonalDataSchemaType) => void;
@@ -29,8 +31,18 @@ export function PersonalDataFormStep({
     formState: { errors, isValid: isFormValid }
   } = form;
 
+  const { addItemToCart, cart } = useCart();
+  const { checkout } = useCheckout();
+
   function handleOnSubmit(data: PersonalDataSchemaType) {
     handleOnSuccess(data);
+  }
+
+  function handleAddToCart(id: string) {
+    addItemToCart({
+      eventId: id,
+      tickets: checkout.tickets
+    });
   }
 
   if (!eventResponse) return;
@@ -114,7 +126,16 @@ export function PersonalDataFormStep({
         <div className="absolute -bottom-3 left-0 flex w-full items-center justify-center gap-[7px]">
           <Button
             type="button"
-            className="bg-secondary flex w-[140px] items-center gap-1 border-0 text-xl font-semibold"
+            disabled={!!cart?.find((item) => item.eventId === event.id)}
+            className={cn(
+              "bg-secondary flex w-[140px] items-center gap-1 border-0 text-xl font-semibold",
+              {
+                ["bg-[#555555] hover:bg-[#555555]"]: cart?.find(
+                  (item) => item.eventId === event.id
+                )
+              }
+            )}
+            onClick={() => handleAddToCart(event.id)}
           >
             <PlusCircle className="min-h-6 min-w-6" />
             Carrinho
