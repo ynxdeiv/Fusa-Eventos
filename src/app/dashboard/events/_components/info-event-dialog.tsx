@@ -172,21 +172,21 @@ export function EditEventDialog({ event, children }: EditEventDialogProps) {
             {event.ticketTypes.map((ticket) => (
               <div
                 key={ticket.id}
-                className="flex flex-row items-center justify-between gap-2 p-4 md:flex-row md:justify-around md:gap-4"
+                className="flex flex-row items-center justify-around gap-2 p-4"
               >
-                <div className="text-center text-sm">
+                <div className="min-w-[80px] flex-1 text-center text-sm">
                   <p className="font-bold">Tipo</p>
                   <span className="capitalize">{ticket.name}</span>
                 </div>
-                <div className="text-center text-sm">
+                <div className="min-w-[80px] flex-1 text-center text-sm">
                   <p className="font-bold">Quantidade</p>
-                  <span>{ticket.quantity} Ingressos</span>
+                  <span>{ticket.quantity}</span>
                 </div>
-                <div className="text-center text-sm">
+                <div className="min-w-[80px] flex-1 text-center text-sm">
                   <p className="font-bold">Valor</p>
                   <span>R$ {ticket.price}</span>
                 </div>
-                <div className="text-center text-sm">
+                <div className="min-w-[80px] flex-1 text-center text-sm">
                   <p className="font-bold">Vendidos</p>
                   <span>{ticket.sold}</span>
                 </div>
