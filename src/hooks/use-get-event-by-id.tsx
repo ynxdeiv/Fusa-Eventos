@@ -10,7 +10,8 @@ export function useGetEventById({ id }: UseGetEventByIdProps) {
     queryKey: ["get-event-by-id"],
     queryFn: () => getEventsFn({ id }),
     refetchOnWindowFocus: false,
-    retry: 2
+    retry: 2,
+    enabled: !!id
   });
 
   return { ...query, data: query.data?.data };
