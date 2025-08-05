@@ -122,3 +122,29 @@ export function formatCurrency(value: number) {
     currency: "BRL"
   });
 }
+
+export function isValidJSON(str: string): boolean {
+  try {
+    const parsed = JSON.parse(str);
+    return typeof parsed === "object" && parsed !== null;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (e) {
+    return false;
+  }
+}
+
+export function formatDateWithPeriod(date: Date): string {
+  const dayMonthYear = format(date, "d, MMMM, yyyy", { locale: ptBR });
+
+  const hours = date.getHours();
+  const time = format(date, "HH:mm");
+
+  let period = "da Manhã";
+  if (hours >= 12 && hours < 18) {
+    period = "da Tarde";
+  } else if (hours >= 18 || hours < 5) {
+    period = "da Noite";
+  }
+
+  return `${dayMonthYear} - ${time} ${period}`;
+}
