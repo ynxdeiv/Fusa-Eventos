@@ -1,0 +1,138 @@
+import { TextField } from "@/components/form/text-field";
+import { PlusCircle } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { cn, formatCPF } from "@/lib/utils";
+import { PersonalDataSchemaType } from "@/schemas/schemas";
+import { Controller, UseFormReturn } from "react-hook-form";
+import { TicketSummary } from "./ticket-summary";
+import { EventResponse } from "@/types";
+import { Spinner } from "@/components/ui/spinner";
+
+interface PersonalDataFormProps {
+  handleOnSuccess: (data: PersonalDataSchemaType) => void;
+  event: EventResponse | undefined;
+  form: UseFormReturn<PersonalDataSchemaType>;
+  onOrderLoading: boolean;
+}
+
+export function PersonalDataFormStep({
+  handleOnSuccess,
+  event: eventResponse,
+  form,
+  onOrderLoading = false
+}: PersonalDataFormProps) {
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors, isValid: isFormValid }
+  } = form;
+
+  function handleOnSubmit(data: PersonalDataSchemaType) {
+    handleOnSuccess(data);
+  }
+
+  if (!eventResponse) return;
+
+  const event = eventResponse.data[0];
+
+  if (!event) return;
+
+  return (
+    <form
+      className="flex h-full gap-[50px]"
+      onSubmit={handleSubmit(handleOnSubmit)}
+    >
+      <div className="flex h-full w-[318px] flex-col gap-5">
+        <h5 className="text-2xl font-semibold text-white">Suas informações</h5>
+        <TextField
+          label="Nome Completo"
+          placeholder="Insira seu nome completo"
+          error={!!errors.buyerName}
+          errorMessage={errors.buyerName?.message}
+          id="buyerName"
+          {...register("buyerName")}
+        />
+
+        <Controller
+          control={control}
+          name="buyerCpf"
+          render={({ field: { value, onChange, ...rest } }) => {
+            return (
+              <TextField
+                label="CPF"
+                placeholder="Insira seu CPF"
+                error={!!errors.buyerCpf}
+                errorMessage={errors.buyerCpf?.message}
+                id="cpf"
+                value={formatCPF(value ?? "")}
+                maxLength={14}
+                onChange={(e) => {
+                  const cpfOnlyNumbers = e.target.value.replace(/\D/g, "");
+                  onChange(cpfOnlyNumbers);
+                }}
+                {...rest}
+              />
+            );
+          }}
+        />
+
+        <TextField
+          label="Seu Email"
+          placeholder="Insira seu email aqui"
+          error={!!errors.buyerEmail}
+          errorMessage={errors.buyerEmail?.message}
+          id="email"
+          type="email"
+          {...register("buyerEmail")}
+        />
+
+        <Controller
+          control={control}
+          name="buyerAge"
+          render={({ field: { value, onChange, ...rest } }) => (
+            <TextField
+              label="Idade"
+              error={!!errors.buyerAge}
+              errorMessage={errors.buyerAge?.message}
+              id="age"
+              type="number"
+              placeholder="Sua idade"
+              {...rest}
+              value={String(value)}
+              onChange={(e) => onChange(Number(e.target.value))}
+            />
+          )}
+        />
+      </div>
+
+      <Separator orientation="vertical" className="min-h-[411px] bg-white" />
+
+      <div className="relative">
+        <TicketSummary event={event} />
+        <div className="absolute -bottom-3 left-0 flex w-full items-center justify-center gap-[7px]">
+          <Button
+            type="button"
+            className="bg-secondary flex w-[140px] items-center gap-1 border-0 text-xl font-semibold"
+          >
+            <PlusCircle className="min-h-6 min-w-6" />
+            Carrinho
+          </Button>
+          <Button
+            type="submit"
+            disabled={onOrderLoading}
+            className={cn(
+              "bg-secondary w-[189px] border-0 text-xl font-semibold",
+              {
+                ["bg-[#555555] hover:bg-[#555555]"]: !isFormValid
+              }
+            )}
+          >
+            {onOrderLoading ? <Spinner /> : "Finalizar compra"}
+          </Button>
+        </div>
+      </div>
+    </form>
+  );
+}

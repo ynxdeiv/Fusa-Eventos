@@ -1,3 +1,4 @@
+import { formatCPF } from "@/lib/utils";
 import { cpf } from "cpf-cnpj-validator";
 import z from "zod";
 
@@ -37,8 +38,26 @@ export const newPasswordSchema = z
     path: ["confirmPassword"]
   });
 
-export type NewPasswordFormType = z.infer<typeof newPasswordSchema>;
+export const personalDataSchema = z
+  .object({
+    buyerName: z.string().min(1, "O nome é obrigatório"),
+    buyerCpf: z
+      .string({ error: "CPF obrigatório" })
+      .min(11, "CPF deve ter 11 dígitos")
+      .max(11, "CPF deve ter 11 dígitos"),
+    buyerEmail: z.email("Por favor, insira um e-mail válido"),
+    buyerAge: z
+      .number({ error: "Idade inválida" })
+      .int({ error: "Idade precisa ser um inteiro" })
+      .min(1, "A idade é obrigatória")
+  })
+  .refine((value) => cpf.isValid(formatCPF(value.buyerCpf)), {
+    message: "CPF inválido",
+    path: ["buyerCpf"]
+  });
 
+export type PersonalDataSchemaType = z.infer<typeof personalDataSchema>;
+export type NewPasswordFormType = z.infer<typeof newPasswordSchema>;
 export type ResetFormType = z.infer<typeof resetSchema>;
 export type LoginFormType = z.infer<typeof loginSchema>;
 export type RegisterUserFormType = z.infer<typeof registerSchema>;
