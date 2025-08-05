@@ -17,6 +17,14 @@ export interface CreateEventBody {
   ticketNumber: number;
   ticketPrice: number;
 }
+export interface TicketType {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+  sold: number;
+  createdAt: string;
+}
 
 export interface Event {
   id: string;
@@ -29,7 +37,7 @@ export interface Event {
   complement?: string;
   category: string;
   attractions: AttractionsType[];
-  ticketType: string;
+  ticketTypes: TicketType[];
   ticketNumber: number;
   ticketPrice: number;
   userId: string;
