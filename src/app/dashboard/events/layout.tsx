@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Header } from "@/components/header";
+
 export const metadata: Metadata = {
   title: "Fusa | Meus Eventos",
   description: "Fusa - Visualize e gerencie seus eventos"

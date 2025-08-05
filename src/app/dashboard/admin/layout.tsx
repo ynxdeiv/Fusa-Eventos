@@ -1,6 +1,6 @@
 import { Header } from "@/components/header";
 import { Metadata } from "next";
-
+import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "Fusa | Dashboard - Admin",
   description:
@@ -16,6 +16,7 @@ export default function AdminLayout({
     <main className="bg-admin flex min-h-dvh w-full flex-col items-center">
       <Header />
       {children}
+      <Footer />
     </main>
   );
 }
