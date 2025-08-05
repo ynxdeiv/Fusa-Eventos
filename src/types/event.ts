@@ -19,11 +19,10 @@ export interface CreateEventBody {
 }
 export interface TicketType {
   id: string;
-  name: string;
+  name: TicketTypeEnum;
   price: number;
   quantity: number;
   sold: number;
-  createdAt: string;
 }
 
 export interface Event {

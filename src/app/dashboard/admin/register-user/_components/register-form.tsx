@@ -46,6 +46,7 @@ export function RegisterUserForm() {
     if (isSuccess) {
       push("/dashboard/admin");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuccess]);
 
   return (
