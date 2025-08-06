@@ -27,7 +27,7 @@ interface CheckoutContextType {
   currentStep: CheckoutStepsEnum;
   handleSetBuyer: (user: Partial<BuyerType>) => void;
   handleUpdateTicket: (ticketId: string, quantity: number) => void;
-  handleAddEvent: (event: CheckoutEventsType) => void;
+  handleAddEvent: (event: CheckoutEventsType, multipleEvents: boolean) => void;
   handleChangeCurrentStep: (step: CheckoutStepsEnum) => void;
 }
 
@@ -75,13 +75,17 @@ export function CheckoutContextProvider({
     setCurrentStep(step);
   }
 
-  function handleAddEvent(event: CheckoutEventsType) {
-    setEvents((prev) => {
-      if (prev.some((item) => item.eventId === event.eventId)) {
-        return prev;
-      }
-      return [...prev, event];
-    });
+  function handleAddEvent(event: CheckoutEventsType, multipleEvents = true) {
+    if (multipleEvents) {
+      setEvents((prev) => {
+        if (prev.some((item) => item.eventId === event.eventId)) {
+          return prev;
+        }
+        return [...prev, event];
+      });
+    } else {
+      setEvents([event]);
+    }
   }
 
   function handleUpdateTicket(ticketId: string, quantity: number) {
