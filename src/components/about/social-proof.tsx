@@ -52,7 +52,7 @@ export function SocialProof() {
           </div>
         </div>
         <div
-          className={`absolute right-6 flex flex-col justify-center rounded-xl text-white ${isMobile ? "top-0 h-[89px] w-[114px]" : "top-0 h-[300px] w-[416px] gap-[40px] text-[24px]"}`}
+          className={`absolute top-75 right-0 flex flex-col justify-center rounded-xl text-white ${isMobile ? "top-0 h-[89px] w-[114px]" : "top-0 h-[300px] w-[416px] gap-[40px] text-[24px]"}`}
         >
           <div
             className={`font-zendots flex flex-col ${isMobile ? "text-end text-[10px]" : "h-[129px] w-[376px] items-end justify-end text-[30px]"}`}
