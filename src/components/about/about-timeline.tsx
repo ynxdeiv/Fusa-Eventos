@@ -7,8 +7,9 @@ import TimelineConnector from "@mui/lab/TimelineConnector";
 import TimelineContent from "@mui/lab/TimelineContent";
 import TimelineOppositeContent from "@mui/lab/TimelineOppositeContent";
 import { Box } from "@mui/material";
-
+import { useMediaQuery } from "react-responsive";
 export default function FusaTimeline() {
+  const isMobile = useMediaQuery({ maxWidth: 768 });
   const dateBoxStyles = {
     width: "200px",
     height: "35px",
@@ -263,7 +264,9 @@ export default function FusaTimeline() {
           </TimelineContent>
         </TimelineItem>
       </Timeline>
-      <h2 className="font-zendots m-0 flex h-screen w-screen items-center justify-center p-0 text-[518px] font-bold">
+      <h2
+        className={`font-zendots m-0 flex h-fit w-fit items-center justify-center p-0 font-bold ${isMobile ? "h-[92px] w-[394px] text-[113px]" : "text-[518px]"}`}
+      >
         FUSA
       </h2>
     </div>

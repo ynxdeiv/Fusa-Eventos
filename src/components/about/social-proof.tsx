@@ -52,10 +52,10 @@ export function SocialProof() {
           </div>
         </div>
         <div
-          className={`absolute top-75 right-0 flex flex-col justify-center rounded-xl text-white ${isMobile ? "top-0 h-[89px] w-[114px]" : "top-0 h-[300px] w-[416px] gap-[40px] text-[24px]"}`}
+          className={`absolute right-0 flex flex-col justify-center rounded-xl text-white ${isMobile ? "top-24 h-[89px] w-[114px]" : "top-75 h-[300px] w-[416px] gap-[40px] text-[24px]"}`}
         >
           <div
-            className={`font-zendots flex flex-col ${isMobile ? "text-end text-[10px]" : "h-[129px] w-[376px] items-end justify-end text-[30px]"}`}
+            className={`font-zendots flex flex-col ${isMobile ? "h-fit w-[115px] text-start text-[10px]" : "h-[129px] w-[376px] items-end justify-end text-[30px]"}`}
           >
             <div className="flex flex-row items-center gap-2">
               <span className="text-bar">200</span>
@@ -64,7 +64,7 @@ export function SocialProof() {
             <div>listados</div>
           </div>
           <div
-            className={`${isMobile ? "w-[114px] text-center text-[8px]" : "h-[90px] w-[376px] text-end text-[20px]"}`}
+            className={`flex text-start ${isMobile ? "w-[114px] text-center text-[8px]" : "h-[90px] w-[376px] text-end text-[20px]"}`}
           >
             <p>
               De shows intimistas a grandes festivais — e crescendo toda semana.
