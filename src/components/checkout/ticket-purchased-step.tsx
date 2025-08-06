@@ -21,8 +21,8 @@ export function TicketPurchasedStep({
   if (!event && !isCartCheckout) return;
 
   return (
-    <div className="flex h-full w-full gap-[50px]">
-      <div className="flex h-full w-[309px] flex-col gap-5">
+    <div className="flex h-full w-full flex-col gap-[50px] md:flex-row">
+      <div className="flex h-full w-full flex-col gap-5 md:w-[309px]">
         <h5 className="text-[2rem] font-semibold text-white">
           Compra realizada com sucesso
         </h5>
@@ -49,7 +49,10 @@ export function TicketPurchasedStep({
         </p>
       </div>
 
-      <Separator orientation="vertical" className="min-h-[411px] bg-white" />
+      <Separator
+        orientation="vertical"
+        className="hidden min-h-[411px] bg-white md:block"
+      />
 
       <div className="relative">
         <TicketSummary event={event} isCartCheckout={isCartCheckout} />

@@ -42,7 +42,7 @@ export function TicketSelectStep({
   if (checkoutEvents.length !== 1) return;
 
   return (
-    <form className="flex h-full w-full gap-10">
+    <form className="flex h-full w-full flex-col gap-10 md:flex-row">
       <div className="flex h-full flex-col gap-[30px]">
         <h6 className="text-2xl font-semibold text-white">Data do evento</h6>
         <div className="bg-secondary flex flex-col items-center justify-center self-start rounded-[10px] p-[10px]">

@@ -150,8 +150,8 @@ export function TicketPurchaseFlow() {
   if (isLoading) return <Spinner />;
 
   return (
-    <section className="bg-primary rounded-custom flex flex-col gap-5 p-5 pb-10">
-      <header className="flex items-center">
+    <section className="bg-primary rounded-custom flex w-full flex-col gap-5 p-5 pb-10 md:w-auto">
+      <header className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-0">
         {step < 3 && (
           <button type="button" onClick={handleBack}>
             <ArrowCircleLeft className="size-10 text-white" />

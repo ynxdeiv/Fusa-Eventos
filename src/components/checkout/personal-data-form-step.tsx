@@ -65,10 +65,10 @@ export function PersonalDataFormStep({
 
   return (
     <form
-      className="flex h-full gap-[50px]"
+      className="flex h-full flex-col gap-[50px] md:flex-row"
       onSubmit={handleSubmit(handleOnSubmit)}
     >
-      <div className="flex h-full w-[318px] flex-col gap-5">
+      <div className="flex h-full w-full flex-col gap-5 md:w-[318px]">
         <h5 className="text-2xl font-semibold text-white">Suas informações</h5>
         <TextField
           label="Nome Completo"
@@ -137,7 +137,10 @@ export function PersonalDataFormStep({
         )}
       </div>
 
-      <Separator orientation="vertical" className="min-h-[411px] bg-white" />
+      <Separator
+        orientation="vertical"
+        className="hidden min-h-[411px] bg-white md:block"
+      />
 
       <div className="relative">
         <TicketSummary event={event} isCartCheckout={isCartCheckout} />

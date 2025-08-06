@@ -26,7 +26,7 @@ export function TicketSummary({ event, isCartCheckout }: TicketSummaryProps) {
   };
 
   return (
-    <div className="relative flex h-full w-[376px] flex-col">
+    <div className="relative flex h-full w-full flex-col md:w-[376px]">
       <div
         className="rounded-t-custom relative flex h-full min-h-[164px] w-full items-center justify-center bg-[#D9D9D9] bg-cover bg-center bg-no-repeat pb-2"
         style={{
@@ -34,7 +34,9 @@ export function TicketSummary({ event, isCartCheckout }: TicketSummaryProps) {
         }}
       >
         {isCartCheckout && (
-          <span className="font-zendots text-primary text-8xl">Fusa</span>
+          <span className="font-zendots text-primary xs:text-8xl text-6xl">
+            Fusa
+          </span>
         )}
         <div className="bg-primary absolute -bottom-5 -left-5 z-[1] size-10 rounded-full" />
         <div className="bg-primary absolute -right-5 -bottom-5 z-[1] size-10 rounded-full" />
