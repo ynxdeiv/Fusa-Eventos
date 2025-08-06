@@ -28,6 +28,10 @@ export function UserCart() {
     0
   );
 
+  function handleBuyTickets() {
+    window.location.href = "/checkout";
+  }
+
   return (
     <Dialog>
       <DialogTrigger type="button">
@@ -85,7 +89,10 @@ export function UserCart() {
                 Seus ingressos serão enviados por e-mail após a confirmação do
                 pagamento.
               </p>
-              <Button className="bg-secondary absolute -bottom-8 left-1/2 flex w-[160px] -translate-x-1/2 items-center gap-1 border-0 text-xl font-semibold disabled:bg-[#555555]">
+              <Button
+                onClick={handleBuyTickets}
+                className="bg-secondary absolute -bottom-8 left-1/2 flex w-[160px] -translate-x-1/2 items-center gap-1 border-0 text-xl font-semibold disabled:bg-[#555555]"
+              >
                 Pagamento <CaretRight className="min-h-6 min-w-6" />
               </Button>
             </div>

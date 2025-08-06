@@ -1,10 +1,11 @@
+import { CheckoutTicketsType } from "@/contexts/checkout-context";
 import { isValidJSON } from "@/lib/utils";
-import { TicketType } from "@/types";
 import { useEffect, useState } from "react";
 
 interface CartType {
   eventId: string;
-  tickets: TicketType[];
+  eventName: string;
+  tickets: CheckoutTicketsType[];
 }
 
 export function useCart() {

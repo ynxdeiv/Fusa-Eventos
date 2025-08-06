@@ -16,13 +16,15 @@ interface PersonalDataFormProps {
   event: EventResponse | undefined;
   form: UseFormReturn<PersonalDataSchemaType>;
   onOrderLoading: boolean;
+  isCartCheckout?: boolean;
 }
 
 export function PersonalDataFormStep({
   handleOnSuccess,
   event: eventResponse,
   form,
-  onOrderLoading = false
+  onOrderLoading = false,
+  isCartCheckout = false
 }: PersonalDataFormProps) {
   const {
     register,
@@ -32,24 +34,27 @@ export function PersonalDataFormStep({
   } = form;
 
   const { addItemToCart, cart } = useCart();
-  const { checkout } = useCheckout();
+  const { events: checkoutEvents } = useCheckout();
 
   function handleOnSubmit(data: PersonalDataSchemaType) {
     handleOnSuccess(data);
   }
 
-  function handleAddToCart(id: string) {
-    addItemToCart({
-      eventId: id,
-      tickets: checkout.tickets
-    });
+  function handleAddToCart(eventId: string, eventName: string) {
+    if (checkoutEvents.length === 1) {
+      addItemToCart({
+        eventId,
+        eventName,
+        tickets: checkoutEvents[0].tickets
+      });
+    }
   }
 
-  if (!eventResponse) return;
+  if (!eventResponse && !isCartCheckout) return;
 
-  const event = eventResponse.data[0];
+  const event = eventResponse?.data[0];
 
-  if (!event) return;
+  if (!event && !isCartCheckout) return;
 
   return (
     <form
@@ -122,24 +127,26 @@ export function PersonalDataFormStep({
       <Separator orientation="vertical" className="min-h-[411px] bg-white" />
 
       <div className="relative">
-        <TicketSummary event={event} />
+        <TicketSummary event={event} isCartCheckout={isCartCheckout} />
         <div className="absolute -bottom-3 left-0 flex w-full items-center justify-center gap-[7px]">
-          <Button
-            type="button"
-            disabled={!!cart?.find((item) => item.eventId === event.id)}
-            className={cn(
-              "bg-secondary flex w-[140px] items-center gap-1 border-0 text-xl font-semibold",
-              {
-                ["bg-[#555555] hover:bg-[#555555]"]: cart?.find(
-                  (item) => item.eventId === event.id
-                )
-              }
-            )}
-            onClick={() => handleAddToCart(event.id)}
-          >
-            <PlusCircle className="min-h-6 min-w-6" />
-            Carrinho
-          </Button>
+          {checkoutEvents.length === 1 && event && (
+            <Button
+              type="button"
+              disabled={!!cart?.find((item) => item.eventId === event.id)}
+              className={cn(
+                "bg-secondary flex w-[140px] items-center gap-1 border-0 text-xl font-semibold",
+                {
+                  ["bg-[#555555] hover:bg-[#555555]"]: cart?.find(
+                    (item) => item.eventId === event.id
+                  )
+                }
+              )}
+              onClick={() => handleAddToCart(event.id, event.name)}
+            >
+              <PlusCircle className="min-h-6 min-w-6" />
+              Carrinho
+            </Button>
+          )}
           <Button
             type="submit"
             disabled={onOrderLoading}

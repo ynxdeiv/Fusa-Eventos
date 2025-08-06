@@ -1,4 +1,4 @@
-import { TicketPurchaseFlow } from "./_components/ticket-purchase-flow";
+import { TicketPurchaseFlow } from "@/app/events/[eventId]/checkout/_components/ticket-purchase-flow";
 
 export default function BuyTicketPage() {
   return (
