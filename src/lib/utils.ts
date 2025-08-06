@@ -3,7 +3,7 @@ import { format, isAfter, parse } from "date-fns";
 import { twMerge } from "tailwind-merge";
 import Cookies from "js-cookie";
 import { ptBR } from "date-fns/locale";
-import { TicketTypeEnum } from "@/types";
+import { TicketError, TicketTypeEnum } from "@/types";
 
 export const ticketTypes = Object.values(TicketTypeEnum).map((value) => ({
   value,
@@ -147,4 +147,24 @@ export function formatDateWithPeriod(date: Date): string {
   }
 
   return `${dayMonthYear} - ${time} ${period}`;
+}
+
+export function formatTicketErrors(
+  errors: TicketError[],
+  isCartCheckout = false
+) {
+  const SOLD_OUT_MESSAGE = isCartCheckout
+    ? "Remova-o do carrinho e tente novamente."
+    : "Por favor, recarregue a página e tente novamente.";
+
+  return errors.map((err) => {
+    switch (err.errorType) {
+      case "SOLD_OUT":
+        return `Ops! Parece que o ingresso do Tipo "${err.ticketTypeName ?? "Desconhecido"}" do evento "${err.eventName}" esgotou. ${SOLD_OUT_MESSAGE}`;
+      case "NOT_FOUND":
+        return "O tipo de ingresso solicitado não foi encontrado ou não está mais disponível.";
+      default:
+        return "Ocorreu um problema com um dos ingressos selecionados.";
+    }
+  });
 }

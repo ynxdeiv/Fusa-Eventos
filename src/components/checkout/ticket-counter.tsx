@@ -42,10 +42,10 @@ export function TicketCounter({
     : "(Esgotado)";
 
   return (
-    <div className="flex w-full items-center gap-1">
+    <div className="flex w-full items-center justify-between gap-1 md:justify-start">
       <div
         className={cn(
-          "bg-secondary flex w-[272px] items-center justify-between rounded-[10px] p-[10px] text-base font-semibold text-white",
+          "bg-secondary flex w-full max-w-full items-center justify-between gap-4 rounded-[10px] p-[10px] text-base font-semibold text-white md:w-[272px] md:gap-0",
           {
             ["bg-[#555555]"]: !isTicketAvailable
           }

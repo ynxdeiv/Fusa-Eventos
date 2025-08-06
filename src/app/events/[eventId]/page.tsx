@@ -59,7 +59,7 @@ export default function EventDetailsPage() {
   }
 
   function handleBuyTicket() {
-    push(`/events/${event.id}/buy`);
+    push(`/events/${event.id}/checkout`);
   }
 
   useEffect(() => {

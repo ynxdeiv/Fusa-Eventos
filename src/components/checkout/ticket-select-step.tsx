@@ -5,7 +5,7 @@ import { useCheckout } from "@/hooks/use-checkout";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { TicketCounter } from "./ticket-counter";
-import { EventResponse, TicketTypeEnum } from "@/types";
+import { EventResponse } from "@/types";
 
 interface TicketSelectStepProps {
   handleOnSelected: () => void;
@@ -16,13 +16,13 @@ export function TicketSelectStep({
   handleOnSelected,
   event: eventResponse
 }: TicketSelectStepProps) {
-  const { checkout, updateTicketQuantity } = useCheckout();
+  const { events: checkoutEvents, handleUpdateTicket } = useCheckout();
 
   function handleOnTicketQuantityChange(
-    ticketType: TicketTypeEnum,
+    ticketId: string,
     ticketQuantity: number
   ) {
-    updateTicketQuantity(ticketType, ticketQuantity);
+    handleUpdateTicket(ticketId, ticketQuantity);
   }
 
   if (!eventResponse) return;
@@ -35,12 +35,14 @@ export function TicketSelectStep({
   const dayMonth = format(event.date, "d MMM", { locale: ptBR });
   const time = format(event.date, "HH:mm");
 
-  const isTicketSelected = checkout.tickets.every(
-    (ticket) => ticket.quantity === 0
+  const isTicketSelected = checkoutEvents.every((event) =>
+    event.tickets.every((ticket) => ticket.quantity <= 0)
   );
 
+  if (checkoutEvents.length !== 1) return;
+
   return (
-    <form className="flex h-full w-full gap-10">
+    <form className="flex h-full w-full flex-col gap-10 md:flex-row">
       <div className="flex h-full flex-col gap-[30px]">
         <h6 className="text-2xl font-semibold text-white">Data do evento</h6>
         <div className="bg-secondary flex flex-col items-center justify-center self-start rounded-[10px] p-[10px]">
@@ -55,9 +57,9 @@ export function TicketSelectStep({
           Escolha o tipo de ingresso
         </h6>
         <div className="flex w-full flex-col gap-[10px]">
-          {checkout &&
-            checkout.tickets &&
-            checkout.tickets?.map((ticket, i) => {
+          {checkoutEvents &&
+            checkoutEvents[0] &&
+            checkoutEvents[0].tickets?.map((ticket, i) => {
               return (
                 <TicketCounter
                   key={i + ticket.name}
@@ -67,7 +69,7 @@ export function TicketSelectStep({
                   sold={ticket.sold}
                   currentQuantity={ticket.quantity}
                   onQuantityChange={(value) =>
-                    handleOnTicketQuantityChange(ticket.name, value)
+                    handleOnTicketQuantityChange(ticket.id, value)
                   }
                 />
               );

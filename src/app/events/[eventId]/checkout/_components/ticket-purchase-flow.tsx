@@ -1,32 +1,41 @@
 "use client";
 
 import { ArrowCircleLeft } from "@/components/icons";
-import { ProgressStepper } from "./progress-steper";
-import { PersonalDataFormStep } from "./personal-data-form-step";
-import { TicketPurchasedStep } from "./ticket-purchased-step";
-import { useEffect, useState } from "react";
+
+import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { TicketSelectStep } from "./ticket-select-step";
+
 import { useGetEventById } from "@/hooks/use-get-event-by-id";
-import { useCheckout } from "@/hooks/use-checkout";
 import { useForm } from "react-hook-form";
 import { personalDataSchema, PersonalDataSchemaType } from "@/schemas/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useOrder } from "@/hooks/use-order";
-import { CheckoutStepsEnum, PurchaseRequest } from "@/types";
 import { Spinner } from "@/components/ui/spinner";
+import { CheckoutEventsType } from "@/contexts/checkout-context";
+import { useCheckout } from "@/hooks/use-checkout";
+import { CheckoutStepsEnum, PurchaseRequest } from "@/types";
+import { TicketSelectStep } from "@/components/checkout/ticket-select-step";
+import { PersonalDataFormStep } from "@/components/checkout/personal-data-form-step";
+import { TicketPurchasedStep } from "@/components/checkout/ticket-purchased-step";
+import { ProgressStepper } from "@/components/checkout/progress-steper";
+import { AxiosError } from "axios";
 
 export function TicketPurchaseFlow() {
   const { back } = useRouter();
-  const [step, setStep] = useState(1);
-  const { checkout } = useCheckout();
   const { eventId } = useParams();
-  const { handleChangeCheckout } = useCheckout();
+  const {
+    handleAddEvent,
+    events: checkoutEvents,
+    currentStep: step,
+    handleChangeCurrentStep
+  } = useCheckout();
 
   const {
     mutate,
     isSuccess: onOrderSuccess,
-    isPending: onOrderLoading
+    isPending: onOrderLoading,
+    isError: isOrderError,
+    error: orderError
   } = useOrder();
 
   const form = useForm<PersonalDataSchemaType>({
@@ -47,42 +56,46 @@ export function TicketPurchaseFlow() {
       buyerCPF: data.buyerCpf,
       buyerEmail: data.buyerEmail,
       buyerName: data.buyerName,
-      items: checkout.tickets
-        .filter((ticket) => ticket.quantity > 0)
-        .map((ticket) => {
-          return {
-            quantity: ticket.quantity,
-            ticketTypeId: ticket.id
-          };
-        })
+      items: checkoutEvents
+        .flatMap((checkout) =>
+          checkout.tickets.map((ticket) => {
+            return {
+              quantity: ticket.quantity,
+              ticketTypeId: ticket.id
+            };
+          })
+        )
+        .filter((item) => item.quantity !== 0)
     };
 
     mutate(orderBody);
   }
 
-  function handleOnSelectdTickets() {
-    setStep(2);
+  function handleOnSelectTickets() {
+    handleChangeCurrentStep(CheckoutStepsEnum.CHECKOUT_DATA);
   }
 
   function handleGetStepComponent() {
     switch (step) {
-      case 1:
+      case CheckoutStepsEnum.TICKET_SELECT:
         return (
           <TicketSelectStep
-            handleOnSelected={handleOnSelectdTickets}
+            handleOnSelected={handleOnSelectTickets}
             event={eventResponse}
           />
         );
-      case 2:
+      case CheckoutStepsEnum.CHECKOUT_DATA:
         return (
           <PersonalDataFormStep
             form={form}
             handleOnSuccess={handleOnBuy}
             event={eventResponse}
             onOrderLoading={onOrderLoading}
+            orderError={orderError as AxiosError}
+            isOrderError={isOrderError}
           />
         );
-      case 3:
+      case CheckoutStepsEnum.TICKET_PURCHASED:
         return <TicketPurchasedStep event={eventResponse} />;
       default:
         return (
@@ -94,26 +107,27 @@ export function TicketPurchaseFlow() {
   }
 
   function handleBack() {
-    if (step === 1) {
+    if (step === CheckoutStepsEnum.TICKET_SELECT) {
       back();
-    } else if (step === 2) {
-      setStep(1);
+    } else if (step === CheckoutStepsEnum.CHECKOUT_DATA) {
+      handleChangeCurrentStep(CheckoutStepsEnum.TICKET_SELECT);
     }
   }
 
   useEffect(() => {
     if (onOrderSuccess) {
-      setStep(3);
+      handleChangeCurrentStep(CheckoutStepsEnum.TICKET_PURCHASED);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onOrderSuccess]);
 
   useEffect(() => {
     if (isEventSuccess && eventResponse) {
       const event = eventResponse.data[0];
 
-      const prevCheckout = {
+      const prevCheckout: CheckoutEventsType = {
         eventId: event.id,
-        currentStep: CheckoutStepsEnum.TICKET_SELECT,
+        eventName: event.name,
         tickets: event.ticketTypes.map((ticket) => {
           return {
             ...ticket,
@@ -123,23 +137,28 @@ export function TicketPurchaseFlow() {
         })
       };
 
-      handleChangeCheckout(prevCheckout);
+      handleAddEvent(prevCheckout);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEventSuccess]);
 
+  useEffect(() => {
+    handleChangeCurrentStep(CheckoutStepsEnum.TICKET_SELECT);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   if (isLoading) return <Spinner />;
 
   return (
-    <section className="bg-primary rounded-custom flex flex-col gap-5 p-5 pb-10">
-      <header className="flex items-center">
+    <section className="bg-primary rounded-custom flex w-full flex-col gap-5 p-5 pb-10 md:w-auto">
+      <header className="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-0">
         {step < 3 && (
           <button type="button" onClick={handleBack}>
             <ArrowCircleLeft className="size-10 text-white" />
           </button>
         )}
 
-        <ProgressStepper activeStep={step} />
+        <ProgressStepper />
       </header>
 
       <div className="flex h-full w-full items-center justify-center gap-10 p-5">

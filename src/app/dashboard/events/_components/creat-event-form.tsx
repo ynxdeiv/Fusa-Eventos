@@ -22,6 +22,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "next/navigation";
 import { AxiosError } from "axios";
 import { getCepData } from "@/lib/routes";
+import { TicketTypeEnum } from "@/types";
 
 export function CreateEventForm() {
   const { push } = useRouter();
@@ -37,7 +38,24 @@ export function CreateEventForm() {
   const form = useForm<CreateSchemaType>({
     resolver: zodResolver(createEventSchema),
     defaultValues: {
-      date: new Date()
+      date: new Date(),
+      ticketTypes: [
+        {
+          name: TicketTypeEnum.INTEIRA,
+          price: 0,
+          quantity: 0
+        },
+        {
+          name: TicketTypeEnum.MEIA,
+          price: 0,
+          quantity: 0
+        },
+        {
+          name: TicketTypeEnum.CASADINHA,
+          price: 0,
+          quantity: 0
+        }
+      ]
     }
   });
 
@@ -59,8 +77,19 @@ export function CreateEventForm() {
   };
 
   const handleOnCreateEvent = async (data: CreateSchemaType) => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { city, neighborhood, street, date, hour, cep, ...rest } = data;
+    const {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      city,
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      neighborhood,
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      street,
+      date,
+      hour,
+      cep,
+      ticketTypes,
+      ...rest
+    } = data;
 
     const eventDate = joinDateAndHour(date, hour).toISOString();
     const isCepValid = await isValidCep(cep);
@@ -69,6 +98,7 @@ export function CreateEventForm() {
       createEvent({
         date: eventDate,
         cep,
+        ticketTypes: ticketTypes.filter((ticket) => ticket.quantity !== 0),
         ...rest
       });
     }
