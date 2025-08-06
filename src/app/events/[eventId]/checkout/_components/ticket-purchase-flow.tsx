@@ -13,12 +13,13 @@ import { useOrder } from "@/hooks/use-order";
 import { Spinner } from "@/components/ui/spinner";
 import { CheckoutEventsType } from "@/contexts/checkout-context";
 import { useCheckout } from "@/hooks/use-checkout";
-import { CheckoutStepsEnum, PurchaseRequest } from "@/types";
+import { CheckoutStepsEnum, EventResponse, PurchaseRequest } from "@/types";
 import { TicketSelectStep } from "@/components/checkout/ticket-select-step";
 import { PersonalDataFormStep } from "@/components/checkout/personal-data-form-step";
 import { TicketPurchasedStep } from "@/components/checkout/ticket-purchased-step";
 import { ProgressStepper } from "@/components/checkout/progress-steper";
 import { AxiosError } from "axios";
+import { queryClient } from "@/providers/react-query-provider";
 
 export function TicketPurchaseFlow() {
   const { back } = useRouter();
@@ -75,13 +76,13 @@ export function TicketPurchaseFlow() {
     handleChangeCurrentStep(CheckoutStepsEnum.CHECKOUT_DATA);
   }
 
-  function handleGetStepComponent() {
+  function handleGetStepComponent(event: EventResponse) {
     switch (step) {
       case CheckoutStepsEnum.TICKET_SELECT:
         return (
           <TicketSelectStep
             handleOnSelected={handleOnSelectTickets}
-            event={eventResponse}
+            event={event}
           />
         );
       case CheckoutStepsEnum.CHECKOUT_DATA:
@@ -89,14 +90,14 @@ export function TicketPurchaseFlow() {
           <PersonalDataFormStep
             form={form}
             handleOnSuccess={handleOnBuy}
-            event={eventResponse}
+            event={event}
             onOrderLoading={onOrderLoading}
             orderError={orderError as AxiosError}
             isOrderError={isOrderError}
           />
         );
       case CheckoutStepsEnum.TICKET_PURCHASED:
-        return <TicketPurchasedStep event={eventResponse} />;
+        return <TicketPurchasedStep event={event} />;
       default:
         return (
           <div className="bg-destructive rounded-custom flex items-center justify-center p-4 font-semibold text-white">
@@ -137,13 +138,16 @@ export function TicketPurchaseFlow() {
         })
       };
 
-      handleAddEvent(prevCheckout);
+      handleAddEvent(prevCheckout, false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isEventSuccess]);
+  }, [isEventSuccess, eventResponse]);
 
   useEffect(() => {
     handleChangeCurrentStep(CheckoutStepsEnum.TICKET_SELECT);
+    queryClient.invalidateQueries({
+      queryKey: [eventId]
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -162,7 +166,7 @@ export function TicketPurchaseFlow() {
       </header>
 
       <div className="flex h-full w-full items-center justify-center gap-10 p-5">
-        {handleGetStepComponent()}
+        {eventResponse && handleGetStepComponent(eventResponse)}
       </div>
     </section>
   );
