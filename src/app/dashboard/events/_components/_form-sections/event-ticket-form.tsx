@@ -1,12 +1,9 @@
 import { ErrorMessage } from "@/components/error-message";
-import { SelectField } from "@/components/form/select-field";
 import { TextField } from "@/components/form/text-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { SelectItem } from "@/components/ui/select";
-import { ticketTypes } from "@/lib/utils";
-import { CreateEventFormHandlerType } from "@/types";
-import { Controller } from "react-hook-form";
+import { CreateEventFormHandlerType, TicketTypeEnum } from "@/types";
+import { Controller, useFieldArray } from "react-hook-form";
 
 export function EventTicketForm({ form }: CreateEventFormHandlerType) {
   const {
@@ -14,93 +11,119 @@ export function EventTicketForm({ form }: CreateEventFormHandlerType) {
     formState: { errors }
   } = form;
 
+  const { fields } = useFieldArray({
+    control: control,
+    name: "ticketTypes"
+  });
+
   return (
     <div className="flex flex-col gap-[30px]">
       <span className="xs:text-[2.5rem] text-[1.75rem] text-white">
         Ingressos
       </span>
-      <div className="xs:grid-cols-[repeat(2,140px)] grid grid-cols-1 gap-9 sm:grid-cols-[repeat(3,140px)] md:gap-16">
-        <Controller
-          control={control}
-          name="ticketType"
-          render={({ field: { value, onChange } }) => {
-            return (
-              <SelectField
-                error={!!errors.ticketType}
-                errorMessage={errors.ticketType?.message}
-                id="ticketType"
-                label="Tipo"
-                placeholder="Tipo"
-                onValueChange={onChange}
-                selectValue={value}
-              >
-                {ticketTypes.map((ticketType) => {
+      <div className="flex w-full flex-col gap-12">
+        {fields.map((field, index) => {
+          const typeFormatted = {
+            [TicketTypeEnum.CASADINHA]: "Casadinha",
+            [TicketTypeEnum.INTEIRA]: "Inteira",
+            [TicketTypeEnum.MEIA]: "Meia"
+          };
+          return (
+            <div
+              key={field.id}
+              className="xs:grid-cols-[repeat(2,140px)] grid grid-cols-1 gap-2 sm:grid-cols-[repeat(3,140px)] md:gap-16"
+            >
+              <Controller
+                control={control}
+                name={`ticketTypes.${index}.name`}
+                render={({ field: { value } }) => {
                   return (
-                    <SelectItem
-                      className="capitalize"
-                      key={ticketType.value}
-                      value={ticketType.value}
-                    >
-                      {ticketType.label}
-                    </SelectItem>
+                    <TextField
+                      disabled
+                      error={!!errors.ticketTypes?.[index]?.name}
+                      errorMessage={errors.ticketTypes?.[index]?.name?.message}
+                      id="tipo"
+                      label="Tipo"
+                      value={typeFormatted[value]}
+                    />
                   );
-                })}
-              </SelectField>
-            );
-          }}
-        />
-
-        <Controller
-          control={control}
-          name="ticketNumber"
-          render={({ field: { value, onChange, ...rest } }) => {
-            return (
-              <TextField
-                type="number"
-                label="Quantidade"
-                placeholder="Ex.: 100"
-                id="ticketNumber"
-                {...rest}
-                value={String(value)}
-                onChange={(e) => onChange(Number(e.target.value))}
-                error={!!errors.ticketNumber}
-                errorMessage={errors.ticketNumber?.message}
+                }}
               />
-            );
-          }}
-        />
 
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="ticketPrice">Valor</Label>
-          <div className="relative w-full">
-            <span className="absolute top-1/2 left-[10px] mt-[1px] -translate-y-1/2 text-white/55">
-              R$
-            </span>
+              <Controller
+                control={control}
+                name={`ticketTypes.${index}.quantity`}
+                render={({ field: { value, onChange, ...rest } }) => {
+                  return (
+                    <TextField
+                      type="number"
+                      label="Quantidade"
+                      placeholder="Ex.: 100"
+                      id="ticketNumber"
+                      {...rest}
+                      value={String(value)}
+                      onChange={(e) => onChange(Number(e.target.value))}
+                      error={!!errors.ticketTypes?.[index]?.quantity}
+                      errorMessage={
+                        errors.ticketTypes?.[index]?.quantity?.message
+                      }
+                    />
+                  );
+                }}
+              />
 
-            <Controller
-              control={control}
-              name="ticketPrice"
-              render={({ field: { value, onChange, ...rest } }) => {
-                return (
-                  <Input
-                    type="number"
-                    id="ticketPrice"
-                    className="pl-9"
-                    {...rest}
-                    value={String(value)}
-                    onChange={(e) => onChange(Number(e.target.value))}
-                    aria-invalid={!!errors.ticketPrice}
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="ticketPrice">Valor</Label>
+                <div className="relative w-full">
+                  <span className="absolute top-1/2 left-[10px] mt-[1px] -translate-y-1/2 text-white/55">
+                    R$
+                  </span>
+
+                  <Controller
+                    control={control}
+                    name={`ticketTypes.${index}.price`}
+                    render={({ field: { value, onChange, ...rest } }) => {
+                      return (
+                        <Input
+                          type="number"
+                          id="ticketPrice"
+                          className="pl-9"
+                          {...rest}
+                          value={String(value)}
+                          onChange={(e) => onChange(Number(e.target.value))}
+                          aria-invalid={!!errors.ticketTypes?.[index]?.price}
+                        />
+                      );
+                    }}
                   />
-                );
-              }}
-            />
-          </div>
-          <ErrorMessage
-            isError={!!errors.ticketPrice}
-            message={errors.ticketPrice?.message}
-          />
-        </div>
+                </div>
+                <ErrorMessage
+                  isError={!!errors.ticketTypes?.[index]?.price}
+                  message={errors.ticketTypes?.[index]?.price?.message}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
+      <ErrorMessage
+        isError={!!errors.ticketTypes}
+        message={errors.ticketTypes?.root?.message}
+      />
     </div>
   );
 }
+
+// interface AddTicketProps {
+//   children: React.ReactNode;
+//   handleOnAddTicket: (ticket: TicketTypeEnum) => void;
+// }
+
+// function AddTicket({ children, handleOnAddTicket }: AddTicketProps) {
+//   return (
+//     <Popover>
+//       <PopoverTrigger asChild>{children}</PopoverTrigger>
+//       <PopoverContent>Place content for the popover here.</PopoverContent>
+//     </Popover>
+//   );
+// }

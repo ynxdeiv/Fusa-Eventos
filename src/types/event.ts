@@ -13,9 +13,7 @@ export interface CreateEventBody {
   addressNumber: number;
   category: string;
   attractions: AttractionsType[];
-  ticketType: string;
-  ticketNumber: number;
-  ticketPrice: number;
+  ticketTypes: Partial<TicketType>[];
 }
 export interface TicketType {
   id: string;
@@ -37,8 +35,6 @@ export interface Event {
   category: string;
   attractions: AttractionsType[];
   ticketTypes: TicketType[];
-  ticketNumber: number;
-  ticketPrice: number;
   userId: string;
   User: {
     name: string;
@@ -46,6 +42,7 @@ export interface Event {
     image: string;
   };
   active: boolean;
+  revenue: number;
 }
 
 export type GetEventParams = Partial<{
@@ -90,4 +87,20 @@ export interface PlatformStatisticsType {
 
 export interface PlatformStatisticsResponse {
   data: PlatformStatisticsType;
+}
+
+export interface TicketError {
+  ticketTypeId: string;
+  ticketTypeName?: string;
+  eventName?: string;
+  requestedQuantity: number;
+  availableTickets: number;
+  totalTickets: number;
+  errorType: "SOLD_OUT" | "NOT_FOUND" | string;
+}
+
+export interface OrderErrorResponse {
+  statusCode: number;
+  message: string;
+  errors: TicketError[];
 }
