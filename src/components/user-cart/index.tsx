@@ -13,9 +13,11 @@ import { EmptyCart } from "./empty-cart";
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { DeleteCartItemDialog } from "./delete-item-cart-dialog";
+import { useEffect, useState } from "react";
 
 export function UserCart() {
-  const { cart, clearCart, removeItemFromCart } = useCart();
+  const [open, setOpen] = useState(false);
+  const { cart, clearCart, removeItemFromCart, updateCart } = useCart();
 
   const total = cart.reduce(
     (prev, curr) =>
@@ -32,8 +34,15 @@ export function UserCart() {
     window.location.href = "/checkout";
   }
 
+  useEffect(() => {
+    if (open) {
+      updateCart();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger type="button">
         <Cart />
       </DialogTrigger>

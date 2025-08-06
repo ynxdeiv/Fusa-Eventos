@@ -13,6 +13,7 @@ import { PersonalDataFormStep } from "@/components/checkout/personal-data-form-s
 import { TicketPurchasedStep } from "@/components/checkout/ticket-purchased-step";
 import { ProgressStepper } from "@/components/checkout/progress-steper";
 import { useCart } from "@/hooks/use-cart";
+import { EmptyCart } from "@/components/user-cart/empty-cart";
 
 export function CheckoutFlow() {
   const {
@@ -105,6 +106,10 @@ export function CheckoutFlow() {
     handleChangeCurrentStep(CheckoutStepsEnum.CHECKOUT_DATA);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  if (cart && cart.length === 0) {
+    return <EmptyCart />;
+  }
 
   return (
     <section className="bg-primary rounded-custom flex flex-col gap-5 p-5 pb-10">

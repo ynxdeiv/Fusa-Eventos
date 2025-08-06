@@ -28,7 +28,7 @@ export function TicketSummary({ event, isCartCheckout }: TicketSummaryProps) {
   return (
     <div className="relative flex h-full w-[376px] flex-col">
       <div
-        className="rounded-t-custom relative flex min-h-[164px] w-full items-center justify-center bg-[#D9D9D9] bg-cover bg-center bg-no-repeat pb-2"
+        className="rounded-t-custom relative flex h-full min-h-[164px] w-full items-center justify-center bg-[#D9D9D9] bg-cover bg-center bg-no-repeat pb-2"
         style={{
           backgroundImage: `url('${event?.image}')`
         }}

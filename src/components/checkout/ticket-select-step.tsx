@@ -36,7 +36,7 @@ export function TicketSelectStep({
   const time = format(event.date, "HH:mm");
 
   const isTicketSelected = checkoutEvents.every((event) =>
-    event.tickets.every((ticket) => ticket.sold === ticket.total)
+    event.tickets.every((ticket) => ticket.quantity <= 0)
   );
 
   if (checkoutEvents.length !== 1) return;
