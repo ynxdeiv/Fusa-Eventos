@@ -1,5 +1,6 @@
 import { CheckoutTicketsType } from "@/contexts/checkout-context";
 import { isValidJSON } from "@/lib/utils";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 interface CartType {
@@ -10,6 +11,7 @@ interface CartType {
 
 export function useCart() {
   const [cart, setCart] = useState<CartType[]>([]);
+  const pathname = usePathname();
 
   function getCart(): CartType[] {
     const cartString = sessionStorage.getItem("cart");
@@ -47,11 +49,19 @@ export function useCart() {
     const currentCart = getCart();
     const updatedCart = currentCart.filter((item) => item.eventId !== eventId);
     setAndPersistCart(updatedCart);
+
+    if (pathname.startsWith("/checkout")) {
+      window.location.reload();
+    }
   }
 
   function clearCart() {
     sessionStorage.removeItem("cart");
     setCart([]);
+
+    if (pathname.startsWith("/checkout")) {
+      window.location.reload();
+    }
   }
 
   useEffect(() => {
