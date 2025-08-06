@@ -91,3 +91,19 @@ export interface PlatformStatisticsType {
 export interface PlatformStatisticsResponse {
   data: PlatformStatisticsType;
 }
+
+export interface TicketError {
+  ticketTypeId: string;
+  ticketTypeName?: string;
+  eventName?: string;
+  requestedQuantity: number;
+  availableTickets: number;
+  totalTickets: number;
+  errorType: "SOLD_OUT" | "NOT_FOUND" | string;
+}
+
+export interface OrderErrorResponse {
+  statusCode: number;
+  message: string;
+  errors: TicketError[];
+}
