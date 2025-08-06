@@ -154,7 +154,12 @@ export default function CreatedEvent() {
                         Ingressos Restantes
                       </p>
                     </div>
-
+                    <div className="flex h-full w-fit flex-col justify-center rounded bg-transparent px-2 py-1">
+                      <span className="font-bold text-white">
+                        R$ {event.revenue}
+                      </span>
+                      <p className="text-[14px] text-white">Lucro total</p>
+                    </div>
                     <div className="flex flex-col gap-[15px]">
                       <EditEventDialog event={event}>
                         <button>

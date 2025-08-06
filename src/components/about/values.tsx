@@ -4,7 +4,7 @@ import { useMediaQuery } from "react-responsive";
 export function ValuesAbout() {
   const isMobile = useMediaQuery({ maxWidth: 768 });
   return (
-    <div className="mt-[19px] flex flex-col justify-center gap-[20px] px-6">
+    <div className="mt-[19px] flex flex-col justify-center gap-[20px]">
       <div className="mb-8 text-center text-3xl font-bold text-white sm:text-4xl md:text-5xl">
         Nossa batida é feita de propósito
       </div>
