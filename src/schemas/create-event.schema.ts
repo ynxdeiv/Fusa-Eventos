@@ -12,6 +12,24 @@ const attractionsSchema = z.object({
   name: z.string()
 });
 
+const ticketsSchema = z.object({
+  name: z.enum(TicketTypeEnum, { error: "Tipo de ticket inválido" }),
+  price: z
+    .number({ error: "Valor inválido" })
+    .refine((val) => val === 0 || val > 0, {
+      message: "Valor deve ser positivo"
+    }),
+
+  quantity: z
+    .number({ error: "Valor inválido" })
+    .refine((val) => val === 0 || Number.isInteger(val), {
+      message: "Quantidade deve ser um número inteiro"
+    })
+    .refine((val) => val === 0 || val > 0, {
+      message: "Quantidade deve ser positiva"
+    })
+});
+
 export const createEventSchema = z
   .object({
     name: z.string().min(1, "Nome do evento é obrigatório"),
@@ -46,14 +64,13 @@ export const createEventSchema = z
         error: "Pelo menos uma atração é obrigatória"
       })
       .nonempty("Pelo menos uma atração é obrigatória"),
-    ticketType: z.enum(TicketTypeEnum, { error: "Tipo de ticket inválido" }),
-    ticketNumber: z
-      .number({ error: "Quantidade é obrgatória" })
-      .int({ error: "Quantidade deve ser um inteiro" })
-      .positive("Quantidade deve ser positiva"),
-    ticketPrice: z
-      .number({ error: "Valor é obrgatório" })
-      .positive("Valor deve ser positivo")
+    ticketTypes: z
+      .array(ticketsSchema, {
+        error: "Pelo menos um tipo de ticket é obrigatório"
+      })
+      .refine((data) => !data.every((item) => item.quantity === 0), {
+        error: "Pelo menos um ticket é obrigatório"
+      })
   })
   .refine((data) => !isDateInPast(data.date, data.hour), {
     message: "A data ou o horário não pode estar no passado",
