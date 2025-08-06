@@ -46,6 +46,7 @@ export interface Event {
     image: string;
   };
   active: boolean;
+  revenue: number;
 }
 
 export type GetEventParams = Partial<{
