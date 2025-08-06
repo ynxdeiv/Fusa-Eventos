@@ -15,7 +15,6 @@ export default function CreatedEvent() {
   const deleteEvent = useDeleteEvent();
 
   const ceps = data?.map((event) => event.cep) || [];
-
   const { data: addresses } = useAddressesFromCeps(ceps);
 
   if (!data || data.length === 0) {
@@ -39,10 +38,26 @@ export default function CreatedEvent() {
 
             const address = addresses?.[index];
 
+            const totalTickets = event.ticketTypes.reduce(
+              (acc, ticket) => acc + ticket.quantity,
+              0
+            );
+            const ticketsSold = event.ticketTypes.reduce(
+              (acc, ticket) => acc + ticket.sold,
+              0
+            );
+            const ticketsRemaining = totalTickets - ticketsSold;
+            const progressValue =
+              totalTickets > 0 ? (ticketsSold / totalTickets) * 100 : 0;
+
             return (
               <div
                 key={event.id}
-                className={`bg-admin flex flex-col items-center justify-center gap-4 rounded border-none p-4 ${isMobile ? "h-[295px] w-[306px]" : "h-[165px] flex-row items-center justify-center"}`}
+                className={`bg-admin flex flex-col items-center justify-center gap-4 rounded border-none p-4 ${
+                  isMobile
+                    ? "h-[295px] w-[306px]"
+                    : "h-[165px] flex-row items-center justify-center"
+                }`}
               >
                 <div
                   className={`relative overflow-hidden rounded-[8px] ${
@@ -122,25 +137,21 @@ export default function CreatedEvent() {
                     </div>
 
                     <div className="flex h-full w-fit flex-col justify-center rounded bg-transparent px-2 py-1">
-                      <Progress value={33} />
+                      <Progress value={progressValue} />
                       <p className="text-[14px] text-white">
-                        <span className="font-bold text-white">65%</span>{" "}
+                        <span className="font-bold text-white">
+                          {Math.round(progressValue)}%
+                        </span>{" "}
                         Ingressos vendidos
                       </p>
                     </div>
 
                     <div className="flex h-full w-fit flex-col justify-center rounded bg-transparent px-2 py-1">
                       <span className="font-bold text-white">
-                        {event.ticketNumber}
+                        {ticketsRemaining}
                       </span>
                       <p className="text-[14px] text-white">
                         Ingressos Restantes
-                      </p>
-                    </div>
-
-                    <div className="flex h-full w-fit flex-col items-center justify-center rounded bg-transparent px-2 py-1">
-                      <p className="text-[14px] font-bold text-white">
-                        R$ {event.ticketPrice}
                       </p>
                     </div>
 
