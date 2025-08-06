@@ -18,7 +18,7 @@ import { TicketSelectStep } from "@/components/checkout/ticket-select-step";
 import { PersonalDataFormStep } from "@/components/checkout/personal-data-form-step";
 import { TicketPurchasedStep } from "@/components/checkout/ticket-purchased-step";
 import { ProgressStepper } from "@/components/checkout/progress-steper";
-import { queryClient } from "@/providers/react-query-provider";
+import { AxiosError } from "axios";
 
 export function TicketPurchaseFlow() {
   const { back } = useRouter();
@@ -33,7 +33,9 @@ export function TicketPurchaseFlow() {
   const {
     mutate,
     isSuccess: onOrderSuccess,
-    isPending: onOrderLoading
+    isPending: onOrderLoading,
+    isError: isOrderError,
+    error: orderError
   } = useOrder();
 
   const form = useForm<PersonalDataSchemaType>({
@@ -89,6 +91,8 @@ export function TicketPurchaseFlow() {
             handleOnSuccess={handleOnBuy}
             event={eventResponse}
             onOrderLoading={onOrderLoading}
+            orderError={orderError as AxiosError}
+            isOrderError={isOrderError}
           />
         );
       case CheckoutStepsEnum.TICKET_PURCHASED:
@@ -140,9 +144,6 @@ export function TicketPurchaseFlow() {
 
   useEffect(() => {
     handleChangeCurrentStep(CheckoutStepsEnum.TICKET_SELECT);
-    queryClient.invalidateQueries({
-      queryKey: [eventId]
-    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

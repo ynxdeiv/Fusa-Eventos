@@ -14,6 +14,7 @@ import { TicketPurchasedStep } from "@/components/checkout/ticket-purchased-step
 import { ProgressStepper } from "@/components/checkout/progress-steper";
 import { useCart } from "@/hooks/use-cart";
 import { EmptyCart } from "@/components/user-cart/empty-cart";
+import { AxiosError } from "axios";
 
 export function CheckoutFlow() {
   const {
@@ -28,7 +29,9 @@ export function CheckoutFlow() {
   const {
     mutate,
     isSuccess: onOrderSuccess,
-    isPending: onOrderLoading
+    isPending: onOrderLoading,
+    isError: isOrderError,
+    error: orderError
   } = useOrder();
 
   const form = useForm<PersonalDataSchemaType>({
@@ -53,7 +56,6 @@ export function CheckoutFlow() {
         .filter((item) => item.quantity !== 0)
     };
 
-    clearCart();
     mutate(orderBody);
   }
 
@@ -66,6 +68,8 @@ export function CheckoutFlow() {
             event={undefined}
             handleOnSuccess={handleOnBuy}
             onOrderLoading={onOrderLoading}
+            orderError={orderError as AxiosError}
+            isOrderError={isOrderError}
             isCartCheckout
           />
         );
@@ -83,6 +87,7 @@ export function CheckoutFlow() {
   useEffect(() => {
     if (onOrderSuccess) {
       handleChangeCurrentStep(CheckoutStepsEnum.TICKET_PURCHASED);
+      clearCart();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onOrderSuccess]);

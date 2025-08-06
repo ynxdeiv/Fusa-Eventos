@@ -2,14 +2,15 @@ import { TextField } from "@/components/form/text-field";
 import { PlusCircle } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { cn, formatCPF } from "@/lib/utils";
+import { cn, formatCPF, formatTicketErrors } from "@/lib/utils";
 import { PersonalDataSchemaType } from "@/schemas/schemas";
 import { Controller, UseFormReturn } from "react-hook-form";
 import { TicketSummary } from "./ticket-summary";
-import { EventResponse } from "@/types";
+import { EventResponse, OrderErrorResponse } from "@/types";
 import { Spinner } from "@/components/ui/spinner";
 import { useCart } from "@/hooks/use-cart";
 import { useCheckout } from "@/hooks/use-checkout";
+import { AxiosError } from "axios";
 
 interface PersonalDataFormProps {
   handleOnSuccess: (data: PersonalDataSchemaType) => void;
@@ -17,6 +18,8 @@ interface PersonalDataFormProps {
   form: UseFormReturn<PersonalDataSchemaType>;
   onOrderLoading: boolean;
   isCartCheckout?: boolean;
+  isOrderError?: boolean;
+  orderError?: AxiosError;
 }
 
 export function PersonalDataFormStep({
@@ -24,7 +27,9 @@ export function PersonalDataFormStep({
   event: eventResponse,
   form,
   onOrderLoading = false,
-  isCartCheckout = false
+  isCartCheckout = false,
+  isOrderError = false,
+  orderError
 }: PersonalDataFormProps) {
   const {
     register,
@@ -55,6 +60,8 @@ export function PersonalDataFormStep({
   const event = eventResponse?.data[0];
 
   if (!event && !isCartCheckout) return;
+
+  const errorData = orderError?.response?.data as OrderErrorResponse;
 
   return (
     <form
@@ -122,6 +129,12 @@ export function PersonalDataFormStep({
             />
           )}
         />
+
+        {isOrderError && errorData && (
+          <div className="rounded-[12px] bg-[#E44040] p-3 text-center">
+            {formatTicketErrors(errorData.errors, isCartCheckout)}
+          </div>
+        )}
       </div>
 
       <Separator orientation="vertical" className="min-h-[411px] bg-white" />
