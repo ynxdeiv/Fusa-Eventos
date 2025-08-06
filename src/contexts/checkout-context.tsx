@@ -29,7 +29,6 @@ interface CheckoutContextType {
   handleUpdateTicket: (ticketId: string, quantity: number) => void;
   handleAddEvent: (event: CheckoutEventsType) => void;
   handleChangeCurrentStep: (step: CheckoutStepsEnum) => void;
-  resetCheckout: () => void;
 }
 
 const initialValues: CheckoutContextType = {
@@ -45,8 +44,7 @@ const initialValues: CheckoutContextType = {
   handleSetBuyer: () => {},
   handleUpdateTicket: () => {},
   handleAddEvent: () => {},
-  handleChangeCurrentStep: () => {},
-  resetCheckout: () => {}
+  handleChangeCurrentStep: () => {}
 };
 
 export const CheckoutContext =
@@ -65,13 +63,6 @@ export function CheckoutContextProvider({
   const [currentStep, setCurrentStep] = useState<CheckoutStepsEnum>(
     CheckoutStepsEnum.TICKET_SELECT
   );
-
-  function resetCheckout() {
-    setEvents([]);
-    setBuyer(initialValues.buyer);
-    setTotal(0);
-    setCurrentStep(CheckoutStepsEnum.TICKET_SELECT);
-  }
 
   function handleSetBuyer(user: Partial<BuyerType>) {
     setBuyer((prev) => ({
@@ -142,8 +133,7 @@ export function CheckoutContextProvider({
         handleSetBuyer,
         handleUpdateTicket,
         handleAddEvent,
-        handleChangeCurrentStep,
-        resetCheckout
+        handleChangeCurrentStep
       }}
     >
       {children}
