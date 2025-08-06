@@ -57,11 +57,6 @@ export function useCart() {
 
   function clearCart() {
     sessionStorage.removeItem("cart");
-    setCart([]);
-
-    if (pathname.startsWith("/checkout")) {
-      window.location.reload();
-    }
   }
 
   function updateCart() {
