@@ -64,6 +64,11 @@ export function useCart() {
     }
   }
 
+  function updateCart() {
+    const currentCart = getCart();
+    setAndPersistCart(currentCart);
+  }
+
   useEffect(() => {
     const storedCart = getCart();
     setCart(storedCart);
@@ -73,6 +78,8 @@ export function useCart() {
     cart,
     addItemToCart,
     removeItemFromCart,
-    clearCart
+    clearCart,
+    getCart,
+    updateCart
   };
 }
