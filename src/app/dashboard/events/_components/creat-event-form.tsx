@@ -24,7 +24,11 @@ import { AxiosError } from "axios";
 import { getCepData } from "@/lib/routes";
 import { TicketTypeEnum } from "@/types";
 
-export function CreateEventForm() {
+interface CreateEventFormType {
+  handleCloseDialog: () => void;
+}
+
+export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
   const { push } = useRouter();
   const { categories, isError: isCategoriesError } = useCategories();
   const {
@@ -121,6 +125,7 @@ export function CreateEventForm() {
         autoClose: 1500
       });
       push("/dashboard/events");
+      handleCloseDialog();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isCreatEventSuccess]);
