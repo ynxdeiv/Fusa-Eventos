@@ -2,6 +2,7 @@ import { handleLogout } from "@/lib/utils";
 import { BurguerButton, LogoutIcon } from "./icons";
 import { UserIcon } from "./icons";
 import Link from "next/link";
+import { UserCart } from "./user-cart";
 
 export function AdminHeader() {
   return (
@@ -15,6 +16,7 @@ export function AdminHeader() {
             <UserIcon />
           </button>
         </Link>
+        <UserCart />
         <button className="text-white" onClick={handleLogout}>
           <LogoutIcon className="h-10 w-5" />
         </button>

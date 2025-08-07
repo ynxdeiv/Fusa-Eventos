@@ -19,14 +19,14 @@ interface EventsSliderProps {
   data: Event[];
 }
 
-const positions = ["center", "left1", "left", "right", "right1"];
+const positions = ["center", "right1", "right", "left", "left1"];
 
 const imageVariants = {
   center: { x: "0%", scale: 1, zIndex: 5 },
-  left1: { x: "-25%", scale: 0.7, zIndex: 3 },
-  left: { x: "-40%", scale: 0.5, zIndex: 2 },
-  right: { x: "40%", scale: 0.5, zIndex: 1 },
-  right1: { x: "25%", scale: 0.7, zIndex: 3 }
+  left1: { x: "25%", scale: 0.7, zIndex: 3 },
+  left: { x: "40%", scale: 0.5, zIndex: 2 },
+  right: { x: "-40%", scale: 0.5, zIndex: 1 },
+  right1: { x: "-25%", scale: 0.7, zIndex: 3 }
 };
 
 interface EventSlide extends Event {
@@ -35,24 +35,24 @@ interface EventSlide extends Event {
 
 export function EventsSlider({ data }: EventsSliderProps) {
   const { push } = useRouter();
-  const [positionIndexes, setPositionIndexes] = useState([0, 1, 2, 3, 4]);
+  const [positionIndexes, setPositionIndexes] = useState<number[]>([]);
   const [events, setEvents] = useState<EventSlide[]>([]);
   const [showSlide, setShowSlide] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  function handleNext() {
+  function handleBack() {
     setPositionIndexes((prevIndexes) => {
       const updatedIndexes = prevIndexes.map(
-        (prevIndex) => (prevIndex + 1) % 5
+        (prevIndex) => (prevIndex + 1) % events.length
       );
       return updatedIndexes;
     });
   }
 
-  function handleBack() {
+  function handleNext() {
     setPositionIndexes((prevIndexes) => {
       const updatedIndexes = prevIndexes.map(
-        (prevIndex) => (prevIndex + 4) % 5
+        (prevIndex) => (prevIndex + 4) % events.length
       );
 
       return updatedIndexes;
@@ -88,15 +88,12 @@ export function EventsSlider({ data }: EventsSliderProps) {
         }) ?? []
       );
 
-      let filledSlides = [...slides];
-      while (filledSlides.length < 5) {
-        const missing = 5 - filledSlides.length;
-        filledSlides = filledSlides.concat(filledSlides.slice(0, missing));
-      }
+      const positions = Array.from({ length: slides.length }).map((_, i) => i);
 
-      setEvents(filledSlides);
+      setEvents(slides);
       setShowSlide(true);
       setIsLoading(false);
+      setPositionIndexes(positions);
     } else {
       setIsLoading(false);
     }
@@ -135,19 +132,22 @@ export function EventsSlider({ data }: EventsSliderProps) {
             dragConstraints={{ left: 0, right: 0 }}
             onDragEnd={handleDragEnd}
           >
-            {events.map((event, index) => (
-              <motion.img
-                key={index}
-                src={event.image}
-                alt={event.name}
-                className="rounded-custom absolute max-h-[440px] w-[80%] sm:w-[60%]"
-                initial="left"
-                animate={positions[positionIndexes[index]]}
-                variants={imageVariants}
-                transition={{ duration: 0.5 }}
-                draggable={false}
-              />
-            ))}
+            {positionIndexes.map((eventIndex, i) => {
+              const event = events[eventIndex];
+              return (
+                <motion.img
+                  key={event.id}
+                  src={event.image}
+                  alt={event.name}
+                  className="rounded-custom absolute max-h-[440px] w-[80%] sm:w-[60%]"
+                  initial="left"
+                  animate={positions[i]}
+                  variants={imageVariants}
+                  transition={{ duration: 0.5 }}
+                  draggable={false}
+                />
+              );
+            })}
           </motion.div>
         )}
 
