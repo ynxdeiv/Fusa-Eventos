@@ -33,8 +33,8 @@ export default function HeroAbout() {
               className="h-auto w-full rounded-lg object-cover md:h-[501px] lg:w-[688px]"
             />
           )}
-          <div className="xs:-bottom-[20%] absolute -bottom-[40%] left-0 flex max-w-[40%] flex-col gap-5 sm:bottom-0">
-            <div className="text-justify text-xs text-white sm:text-base">
+          <div className="xs:-bottom-[20%] absolute -bottom-[20%] left-0 flex max-w-[40%] flex-col gap-5 sm:bottom-0">
+            <div className="text-justify text-[10px] text-white sm:text-base">
               <PrismicRichText field={secondDescription} />
             </div>
             <Link href="/events">
