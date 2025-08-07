@@ -53,7 +53,10 @@ export default function Home() {
       <div className="mx-auto w-full max-w-[1208px]">
         <EventSearchBar />
         <Hero />
-        <section className="flex w-full flex-col items-center py-[50px]">
+        <section
+          id="novidades"
+          className="flex w-full flex-col items-center py-[50px]"
+        >
           <h4 className="xs:text-4xl text-2xl font-bold text-white">
             EM DESTAQUE
           </h4>
@@ -77,7 +80,10 @@ export default function Home() {
           )}
         </section>
 
-        <div className="flex w-full flex-col justify-center gap-10 pt-16">
+        <section
+          id="categorias"
+          className="flex w-full flex-col justify-center gap-10 pt-16"
+        >
           <div className="mx-auto flex w-full max-w-[1208px] flex-col gap-10 pb-9">
             <span className="text-lg font-bold text-white sm:text-4xl">
               Escolha por categoria
@@ -85,7 +91,7 @@ export default function Home() {
 
             <CategoriesSlider />
           </div>
-        </div>
+        </section>
 
         <section className="space-y-[50px] pb-16">
           <EventsSection

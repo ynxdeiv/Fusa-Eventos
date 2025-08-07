@@ -183,3 +183,7 @@ button {
 button:disabled {
   cursor: default;
 }
+
+html {
+  scroll-behavior: smooth;
+}

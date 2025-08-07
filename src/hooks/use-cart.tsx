@@ -55,8 +55,16 @@ export function useCart() {
     }
   }
 
-  function clearCart() {
+  function clearCart(updateValue = false) {
     sessionStorage.removeItem("cart");
+
+    if (updateValue) {
+      if (pathname.startsWith("/checkout")) {
+        window.location.reload();
+      }
+
+      setAndPersistCart([]);
+    }
   }
 
   function updateCart() {
