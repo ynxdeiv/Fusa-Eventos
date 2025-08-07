@@ -187,15 +187,21 @@ export default function EventDetailsPage() {
           </div>
 
           <ul className="flex items-center gap-3">
-            <li>
-              <InstagramLogo className="size-6" />
-            </li>
-            <li>
-              <FacebookLogo className="size-6" />
-            </li>
-            <li>
-              <LinkedinLogo className="size-6" />
-            </li>
+            <Link href="/">
+              <li>
+                <InstagramLogo className="size-6" />
+              </li>
+            </Link>
+            <Link href="/">
+              <li>
+                <FacebookLogo className="size-6" />
+              </li>
+            </Link>
+            <Link href="/">
+              <li>
+                <LinkedinLogo className="size-6" />
+              </li>
+            </Link>
           </ul>
         </div>
       </div>
