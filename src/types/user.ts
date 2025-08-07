@@ -25,3 +25,10 @@ export interface UserData extends CreateUserData {
   id: string;
   role: UserRole;
 }
+
+export interface UpdateUser {
+  id: string;
+  name: string;
+  image: string;
+  age: number;
+}

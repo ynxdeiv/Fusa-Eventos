@@ -8,7 +8,8 @@ import {
   User,
   PlatformStatisticsResponse,
   CreatorStats,
-  PurchaseRequest
+  PurchaseRequest,
+  UpdateUser
 } from "@/types";
 
 type LoginResponse = {
@@ -118,4 +119,10 @@ export const getCreatorStatsFn = async (): Promise<CreatorStats> => {
 
 export async function orderTickets(data: PurchaseRequest) {
   return await api.post("/order", data);
+}
+export async function updatedUser(data: UpdateUser) {
+  const { id, ...rest } = data;
+  return await api.patch("/users", rest, {
+    params: { id }
+  });
 }

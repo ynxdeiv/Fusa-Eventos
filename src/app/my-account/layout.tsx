@@ -14,7 +14,7 @@ export default function MyAccountPage({
     <>
       <main className="bg-primary flex h-dvh w-full flex-col items-center">
         <Header />
-        {children}
+        <div className="bg-admin h-dvh w-full">{children}</div>
       </main>
     </>
   );

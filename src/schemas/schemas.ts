@@ -56,8 +56,15 @@ export const personalDataSchema = z
     path: ["buyerCpf"]
   });
 
+export const updateSchema = z.object({
+  name: z.string().min(1, "O nome é obrigatório"),
+  age: z.number().int().min(1, "A idade é obrigatória"),
+  url: z.url("Adicione uma url válida")
+});
+
 export type PersonalDataSchemaType = z.infer<typeof personalDataSchema>;
 export type NewPasswordFormType = z.infer<typeof newPasswordSchema>;
 export type ResetFormType = z.infer<typeof resetSchema>;
 export type LoginFormType = z.infer<typeof loginSchema>;
 export type RegisterUserFormType = z.infer<typeof registerSchema>;
+export type UpdateUserFormType = z.infer<typeof updateSchema>;
