@@ -14,7 +14,7 @@ export default function AboutLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="bg-gradient-dark-blue min-h-dvh w-full px-6">
+    <main className="bg-gradient-dark-blue min-h-dvh w-full">
       <Header />
       {children}
       <Footer />
