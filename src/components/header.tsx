@@ -8,6 +8,7 @@ import { AdminHeader } from "./admin-header";
 import { EventOwnerHeader } from "./event-owner-header";
 import { Button } from "./ui/button";
 import { UserCart } from "./user-cart";
+import { MobileMenu } from "./mobile-menu";
 
 export function Header() {
   const { isAuthenticated, user } = useAuth();
@@ -22,15 +23,12 @@ export function Header() {
         </Link>
 
         {!isAuthenticated && (
-          <ul className="hidden items-center gap-[60px] text-white md:flex">
+          <ul className="hidden items-center gap-[60px] text-white sm:flex">
             <li>
               <Link href="/">Categorias</Link>
             </li>
             <li>
               <Link href="/">Novidades</Link>
-            </li>
-            <li>
-              <Link href="/">Perto de você</Link>
             </li>
             <li>
               <Link href="/about">Sobre nós</Link>
@@ -43,16 +41,47 @@ export function Header() {
             {user.role === "ADMIN" ? <AdminHeader /> : <EventOwnerHeader />}
           </div>
         ) : (
-          <NotLoggedIn />
+          <>
+            <NotLoggedIn />
+            <MobileMenu>
+              <HeaderMobile />
+            </MobileMenu>
+          </>
         )}
       </header>
     </div>
   );
 }
 
+function HeaderMobile() {
+  return (
+    <div className="flex flex-col gap-6 pt-[70px]">
+      <LoginDialog>
+        <Button
+          variant="outline"
+          className="mt-5 flex h-9 items-center gap-[6px] self-end rounded-2xl border border-white px-2 py-3"
+        >
+          Entrar
+        </Button>
+      </LoginDialog>
+      <ul className="flex flex-col items-end gap-6 text-white">
+        <li className="rounded-2xl border border-white px-2 py-[6px]">
+          <Link href="/">Categorias</Link>
+        </li>
+        <li className="rounded-2xl border border-white px-2 py-[6px]">
+          <Link href="/">Novidades</Link>
+        </li>
+        <li className="rounded-2xl border border-white px-2 py-[6px]">
+          <Link href="/about">Sobre nós</Link>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 function NotLoggedIn() {
   return (
-    <div className="flex items-center justify-end gap-4 md:gap-3">
+    <div className="hidden items-center justify-end gap-4 sm:flex md:gap-3">
       <LoginDialog>
         <Button
           variant="outline"
