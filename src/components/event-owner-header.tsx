@@ -5,6 +5,7 @@ import { Button } from "./ui/button";
 import { CreateEventDialog } from "@/app/dashboard/events/_components/create-event-dialog";
 import { handleLogout } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
+import { UserCart } from "./user-cart";
 
 export function EventOwnerHeader() {
   return (
@@ -29,6 +30,7 @@ export function EventOwnerHeader() {
             <UserIcon />
           </button>
         </Link>
+        <UserCart />
 
         <button className="text-white" onClick={handleLogout}>
           <LogoutIcon className="h-10 w-5" />
