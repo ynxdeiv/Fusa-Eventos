@@ -78,7 +78,7 @@ export function UserCart() {
               })}
               <DeleteCartItemDialog
                 description="Todos os itens do carrinho serão apagados."
-                handleOnDelete={clearCart}
+                handleOnDelete={() => clearCart(true)}
               >
                 <button
                   type="button"
