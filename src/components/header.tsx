@@ -25,10 +25,10 @@ export function Header() {
         {!isAuthenticated && (
           <ul className="hidden items-center gap-[60px] text-white sm:flex">
             <li>
-              <Link href="/">Categorias</Link>
+              <Link href="/#categorias">Categorias</Link>
             </li>
             <li>
-              <Link href="/">Novidades</Link>
+              <Link href="/#novidades">Novidades</Link>
             </li>
             <li>
               <Link href="/about">Sobre nós</Link>
@@ -66,10 +66,10 @@ function HeaderMobile() {
       </LoginDialog>
       <ul className="flex flex-col items-end gap-6 text-white">
         <li className="rounded-2xl border border-white px-2 py-[6px]">
-          <Link href="/">Categorias</Link>
+          <Link href="/#categorias">Categorias</Link>
         </li>
         <li className="rounded-2xl border border-white px-2 py-[6px]">
-          <Link href="/">Novidades</Link>
+          <Link href="/#novidades">Novidades</Link>
         </li>
         <li className="rounded-2xl border border-white px-2 py-[6px]">
           <Link href="/about">Sobre nós</Link>
