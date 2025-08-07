@@ -121,7 +121,7 @@ export function EventsSlider({ data }: EventsSliderProps) {
   return (
     <div className="flex w-full flex-col">
       <div className="xs:h-[450px] relative flex h-[300px] w-full items-center justify-between sm:h-[600px] md:h-[500px]">
-        <button className="hidden sm:block" onClick={handleBack}>
+        <button type="button" className="hidden sm:block" onClick={handleBack}>
           <ArrowCircleLeft className="size-16 text-white" />
         </button>
 
@@ -151,20 +151,17 @@ export function EventsSlider({ data }: EventsSliderProps) {
           </motion.div>
         )}
 
-        <button className="hidden sm:block" onClick={handleNext}>
+        <button type="button" className="hidden sm:block" onClick={handleNext}>
           <ArrowCircleRight className="size-16 text-white" />
         </button>
       </div>
 
-      <div
-        className="mx-auto flex items-center gap-3 pb-12 sm:hidden"
-        onClick={handleBack}
-      >
-        <button>
+      <div className="mx-auto flex items-center gap-3 pb-12 sm:hidden">
+        <button type="button" onClick={handleBack}>
           <ArrowCircleLeft className="size-9 text-white" />
         </button>
 
-        <button onClick={handleNext}>
+        <button type="button" onClick={handleNext}>
           <ArrowCircleRight className="size-9 text-white" />
         </button>
       </div>
