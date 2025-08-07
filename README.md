@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fusa - Plataforma de Eventos
 
-## Getting Started
+Olá! Seja bem-vindo ao projeto Fusa, uma plataforma de eventos feita para conectar pessoas e oportunidades. Com ela, é possível criar, gerenciar e participar de diversos eventos de forma simples e intuitiva.
 
-First, run the development server:
+## 🚀 Tecnologias Utilizadas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Para construir este projeto, utilizamos algumas ferramentas bem legais:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **Next.js:** Um framework de React para criar aplicações web modernas.
+* **Tailwind CSS:** Para deixar o design do site lindo e responsivo, usamos esta ferramenta que facilita a estilização.
+* **TypeScript:** Uma versão do JavaScript que nos ajuda a evitar erros e a manter o código mais organizado.
+* **Prismic:** Um sistema de gerenciamento de conteúdo (CMS) que nos permite adicionar e editar o conteúdo dos eventos de forma fácil.
+* **TanStack Query:** Para fazer a comunicação com a API de forma eficiente, buscando, atualizando e armazenando os dados.
+* **Axios:** Uma biblioteca para fazer as requisições para a API.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Funcionalidades Principais
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Este site tem algumas partes especiais:
 
-## Learn More
+* **Diferentes Tipos de Usuários:** Existem dois tipos de perfis, cada um com suas próprias permissões:
+    * **Dono de Evento:** Pode criar, editar e gerenciar os seus próprios eventos.
+    * **Administrador:** Tem acesso a todas as funcionalidades e pode gerenciar todos os eventos da plataforma.
+* **Sistema de Login:** Para que cada usuário possa acessar sua área restrita de forma segura.
 
-To learn more about Next.js, take a look at the following resources:
+## ⚙️ Como Começar o Projeto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Se você quiser rodar este projeto no seu computador, é bem simples:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  Primeiro, você precisa instalar todas as "peças" do projeto. Use este comando:
+    ```bash
+    npm install
+    ```
+2.  Depois, para ligar o projeto e vê-lo funcionando, digite:
+    ```bash
+    npm run dev
+    ```
+3.  Pronto! Agora você pode abrir o seu navegador e visitar a URL que aparecer no seu terminal.
 
-## Deploy on Vercel
+## 📦 Ferramentas de Desenvolvimento
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Para garantir que nosso código seja sempre de alta qualidade e que todos trabalhem da mesma forma, usamos:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **Prettier:** Ele ajuda a formatar o código, deixando tudo organizado e com a mesma carinha.
+* **Husky:** Uma ferramenta que ajuda a garantir que os "commits" (as salvadas no código) sigam algumas regrinhas antes de serem enviados.
+
+## 🔑 Acessando a Plataforma
+
+Para testar as funcionalidades de administrador, você pode usar as seguintes informações de login:
+
+* **Email:** `admin@infojr.com`
+* **Senha:** `adminpassword`
