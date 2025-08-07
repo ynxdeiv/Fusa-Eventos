@@ -1,85 +1,41 @@
 "use client";
 import { useGetAbout } from "@/hooks/use-get-about";
-import { Separator } from "@radix-ui/react-separator";
-import Image from "next/image";
-import { useMediaQuery } from "react-responsive";
 
 export function SocialProof() {
-  const isMobile = useMediaQuery({ maxWidth: 768 });
   const { thirdImage } = useGetAbout();
   const imageUrl = thirdImage?.url;
 
   return (
-    <div className="mt-[19px] flex flex-col justify-center gap-[20px] px-6">
-      <div
-        className={`mb-8 text-center font-bold text-white ${isMobile ? "text-[20px]" : "text-[48px]"}`}
-      >
+    <div className="xs:px-6 mx-auto flex max-w-[1208px] flex-col justify-center gap-5 px-0 pt-20">
+      <div className="mb-8 text-center text-xl font-bold text-white md:text-[40px]">
         Já conectamos milhares de pessoas ao que mais amam
       </div>
 
       <div
-        className={`relative mx-auto ${isMobile ? "h-[190px] w-[358px]" : "h-[600px] w-[1208px]"}`}
+        className="xs:max-h-[600px] xs:h-full xs:w-full mx-auto flex h-[190px] w-full flex-col justify-between bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('${imageUrl}')`
+        }}
       >
-        {imageUrl && (
-          <Image
-            src={imageUrl}
-            alt={thirdImage?.alt || "Imagem da página sobre"}
-            fill
-            className="rounded-lg object-cover"
-          />
-        )}
+        <div className="flex max-w-[30%] flex-col items-end gap-3 md:gap-10">
+          <p className="font-zendots xs:max-w-[300px] text-end text-[clamp(8px,2vw,16px)] text-white sm:text-[clamp(14px,2vw,36px)]">
+            <span className="text-bar">+10 mil</span> ingressos vendidos
+          </p>
+          <p className="text-right text-[clamp(8px,1vw,12px)] text-white sm:text-[clamp(8px,1vw,24px)]">
+            Mais de 10 mil pessoas já garantiram sua entrada para eventos
+            incríveis pela Fusa
+          </p>
+        </div>
 
-        <div
-          className={`absolute left-0 flex flex-col justify-center rounded-xl text-white ${isMobile ? "top-0 h-[89px] w-[114px]" : "top-0 h-[300px] w-[416px] gap-[40px] text-[24px]"}`}
-        >
-          <div
-            className={`font-zendots flex flex-col ${isMobile ? "text-end text-[10px]" : "h-[129px] w-[376px] items-end justify-end text-[30px]"}`}
-          >
-            <span className="text-bar">
-              +10 mil
-              <br />
-            </span>
-            ingressos <br />
-            vendidos
-          </div>
-          <div
-            className={`${isMobile ? "w-[114px] text-center text-[8px]" : "h-[90px] w-[376px] text-end text-[20px]"}`}
-          >
-            <p>
-              Mais de 10 mil pessoas já garantiram sua entrada para eventos
-              incríveis pela Fusa
-            </p>
-          </div>
+        <div className="xs:pt-7 xs:-mt-0 -mt-5 flex max-w-[30%] flex-col gap-3 self-end pt-0 md:gap-10">
+          <p className="font-zendots text-[clamp(8px,2vw,16px)] text-white sm:text-[clamp(14px,2vw,36px)]">
+            <span className="text-bar">200</span> eventos listados
+          </p>
+
+          <p className="text-[clamp(8px,1.5vw,24px)] break-words text-white">
+            De shows intimistas a grandes festivais — e crescendo toda semana.
+          </p>
         </div>
-        <div
-          className={`absolute right-6 flex flex-col justify-center rounded-xl text-white ${isMobile ? "top-0 h-[89px] w-[114px]" : "top-0 h-[300px] w-[416px] gap-[40px] text-[24px]"}`}
-        >
-          <div
-            className={`font-zendots flex flex-col ${isMobile ? "text-end text-[10px]" : "h-[129px] w-[376px] items-end justify-end text-[30px]"}`}
-          >
-            <div className="flex flex-row items-center gap-2">
-              <span className="text-bar">200</span>
-              <span>eventos</span>
-            </div>
-            <div>listados</div>
-          </div>
-          <div
-            className={`${isMobile ? "w-[114px] text-center text-[8px]" : "h-[90px] w-[376px] text-end text-[20px]"}`}
-          >
-            <p>
-              De shows intimistas a grandes festivais — e crescendo toda semana.
-            </p>
-          </div>
-        </div>
-      </div>
-      <Separator className="bg-bar my-8 h-[1px] w-full" />
-      <div className="text-center text-[24px] text-white">
-        <h3
-          className={`mb-8 text-center font-bold text-white ${isMobile ? "text-xl" : "text-[48px]"}`}
-        >
-          Algumas memórias têm <span className="text-bar">trilha sonora</span>
-          <br />A gente só ajuda a <span className="text-bar">dar play.</span>
-        </h3>
       </div>
     </div>
   );
