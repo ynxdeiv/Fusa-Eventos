@@ -40,7 +40,12 @@ export default function EditProfileForm() {
 
   useEffect(() => {
     if (isSuccess) {
-      toast.success("Perfil atualizado com sucesso!");
+      toast.success("Perfil atualizado com sucesso!", {
+        style: {
+          background: "#000",
+          color: "#fff"
+        }
+      });
       push("/my-account");
     }
   }, [isSuccess, push]);
