@@ -19,7 +19,7 @@ export function DescriptionDetailsPopup({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-1/2">
+      <DialogContent>
         <DialogTitle className="text-2xl">Descrição do evento</DialogTitle>
         <DialogDescription className="pb-10 text-justify text-base">
           {description}
