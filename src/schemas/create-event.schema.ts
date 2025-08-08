@@ -13,6 +13,7 @@ const attractionsSchema = z.object({
 });
 
 const ticketsSchema = z.object({
+  id: z.string().optional(),
   name: z.enum(TicketTypeEnum, { error: "Tipo de ticket inválido" }),
   price: z
     .number({ error: "Valor inválido" })

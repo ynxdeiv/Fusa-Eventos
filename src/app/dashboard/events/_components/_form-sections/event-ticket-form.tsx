@@ -5,7 +5,14 @@ import { Label } from "@/components/ui/label";
 import { CreateEventFormHandlerType, TicketTypeEnum } from "@/types";
 import { Controller, useFieldArray } from "react-hook-form";
 
-export function EventTicketForm({ form }: CreateEventFormHandlerType) {
+interface EventTicketFormProps extends CreateEventFormHandlerType {
+  isEditing?: boolean;
+}
+
+export function EventTicketForm({
+  form,
+  isEditing = false
+}: EventTicketFormProps) {
   const {
     control,
     formState: { errors }
@@ -62,11 +69,14 @@ export function EventTicketForm({ form }: CreateEventFormHandlerType) {
                       id="ticketNumber"
                       {...rest}
                       value={String(value)}
-                      onChange={(e) => onChange(Number(e.target.value))}
+                      onChange={(e) =>
+                        !isEditing && onChange(Number(e.target.value))
+                      }
                       error={!!errors.ticketTypes?.[index]?.quantity}
                       errorMessage={
                         errors.ticketTypes?.[index]?.quantity?.message
                       }
+                      disabled={isEditing}
                     />
                   );
                 }}
@@ -113,17 +123,3 @@ export function EventTicketForm({ form }: CreateEventFormHandlerType) {
     </div>
   );
 }
-
-// interface AddTicketProps {
-//   children: React.ReactNode;
-//   handleOnAddTicket: (ticket: TicketTypeEnum) => void;
-// }
-
-// function AddTicket({ children, handleOnAddTicket }: AddTicketProps) {
-//   return (
-//     <Popover>
-//       <PopoverTrigger asChild>{children}</PopoverTrigger>
-//       <PopoverContent>Place content for the popover here.</PopoverContent>
-//     </Popover>
-//   );
-// }
