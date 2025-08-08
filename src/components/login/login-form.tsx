@@ -37,7 +37,7 @@ export function LoginForm({ handleOpenPasswordResetDialog }: LoginFormProps) {
     const errorType: Record<number, string> = {
       401: "Credenciais inválidas",
       500: "Erro interno do servidor",
-      404: "Usuario não encontrado com o e-mail informado"
+      404: "Credenciais inválidas"
     };
 
     if (isError) {
