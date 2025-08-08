@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEventData } from "@/hooks/use-get-event-info";
 import EventsEmpty from "@/components/events/events-not-found";
 import { useDeleteEvent } from "@/hooks/use-delete-event";
-import { EditEventDialog } from "@/app/dashboard/events/_components/info-event-dialog";
+import { InfoEventDialog } from "@/app/dashboard/events/_components/info-event-dialog";
 import { useAddressesFromCeps } from "@/hooks/use-address";
 
 export default function CreatedEvent() {
@@ -83,9 +83,9 @@ export default function CreatedEvent() {
                         {event.category}
                       </p>
                       <div className="flex flex-row gap-[12px]">
-                        <EditEventDialog event={event}>
+                        <InfoEventDialog event={event}>
                           <Pencil width={28} height={28} />
-                        </EditEventDialog>
+                        </InfoEventDialog>
 
                         <button onClick={handleDelete}>
                           <Trash width={28} height={28} />
@@ -161,11 +161,11 @@ export default function CreatedEvent() {
                       <p className="text-[14px] text-white">Lucro total</p>
                     </div>
                     <div className="flex flex-col gap-[15px]">
-                      <EditEventDialog event={event}>
+                      <InfoEventDialog event={event}>
                         <button>
                           <Pencil />
                         </button>
-                      </EditEventDialog>
+                      </InfoEventDialog>
 
                       <button onClick={handleDelete}>
                         <Trash />

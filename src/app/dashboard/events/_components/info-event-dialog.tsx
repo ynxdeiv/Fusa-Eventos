@@ -14,13 +14,14 @@ import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "react-responsive";
 import { Event } from "@/types/event";
 import { useAddressesFromCeps } from "@/hooks/use-address";
+import { EditEventDialog } from "./edit-event-dialog";
 
-interface EditEventDialogProps {
+interface InfoEventDialogProps {
   event: Event;
   children: React.ReactNode;
 }
 
-export function EditEventDialog({ event, children }: EditEventDialogProps) {
+export function InfoEventDialog({ event, children }: InfoEventDialogProps) {
   const { data } = useEventData();
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
 
@@ -196,9 +197,11 @@ export function EditEventDialog({ event, children }: EditEventDialogProps) {
         </div>
 
         <DialogFooter className="px-4">
-          <Button variant="outline" className="w-full md:w-auto">
-            Editar
-          </Button>
+          <EditEventDialog defaultValue={event} address={address}>
+            <Button variant="outline" className="w-full md:w-auto">
+              Editar
+            </Button>
+          </EditEventDialog>
         </DialogFooter>
       </DialogContent>
     </Dialog>

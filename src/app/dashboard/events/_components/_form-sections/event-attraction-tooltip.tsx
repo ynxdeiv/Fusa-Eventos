@@ -4,7 +4,11 @@ import {
   TooltipTrigger
 } from "@/components/ui/tooltip";
 
-export function AttractionTooltip() {
+interface EventTooltipProps {
+  message: string;
+}
+
+export function EventTooltip({ message }: EventTooltipProps) {
   return (
     <Tooltip>
       <TooltipTrigger className="bg-[#0080FF]" asChild>
@@ -16,9 +20,7 @@ export function AttractionTooltip() {
         </button>
       </TooltipTrigger>
       <TooltipContent className="rounded-[10px]">
-        <p>
-          Digite o nome da atração e clique no botão ou ENTER para adicionar.
-        </p>
+        <p>{message}</p>
       </TooltipContent>
     </Tooltip>
   );

@@ -19,17 +19,31 @@ import { EventCategoryForm } from "./_form-sections/event-category-form";
 import { EventTicketForm } from "./_form-sections/event-ticket-form";
 import { EventDescriptionForm } from "./_form-sections/event-description-form";
 import { Spinner } from "@/components/ui/spinner";
-import { useRouter } from "next/navigation";
 import { AxiosError } from "axios";
 import { getCepData } from "@/lib/routes";
-import { TicketTypeEnum } from "@/types";
+import { AddressFromCep, Event, TicketTypeEnum } from "@/types";
+import { format, parseISO } from "date-fns";
+import { useUpdateEvent } from "@/hooks/use-update-event";
 
 interface CreateEventFormType {
   handleCloseDialog: () => void;
+  defaultValue?: Partial<Event>;
+  address?: AddressFromCep;
 }
 
-export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
-  const { push } = useRouter();
+export function CreateEventForm({
+  defaultValue,
+  address
+}: CreateEventFormType) {
+  const defaultTicketTypes =
+    defaultValue?.ticketTypes &&
+    defaultValue.ticketTypes.map((ticket) => {
+      return {
+        ...ticket,
+        price: Number(ticket.price) ?? 0
+      };
+    });
+
   const { categories, isError: isCategoriesError } = useCategories();
   const {
     mutate: createEvent,
@@ -39,11 +53,24 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
     isSuccess: isCreatEventSuccess
   } = useCreateEvent();
 
+  const {
+    mutate: updateEvent,
+    error: updateEventError,
+    isError: isUpdateEventError,
+    isPending: isUpdateEventLoading,
+    isSuccess: isUpdateEventSuccess
+  } = useUpdateEvent();
+
   const form = useForm<CreateSchemaType>({
     resolver: zodResolver(createEventSchema),
     defaultValues: {
-      date: new Date(),
-      ticketTypes: [
+      ...defaultValue,
+      hour: defaultValue?.date ? format(defaultValue.date, "HH:mm") : undefined,
+      date: defaultValue?.date ? parseISO(defaultValue.date) : new Date(),
+      city: address?.localidade,
+      neighborhood: address?.bairro,
+      street: address?.logradouro,
+      ticketTypes: defaultTicketTypes || [
         {
           name: TicketTypeEnum.INTEIRA,
           price: 0,
@@ -64,6 +91,7 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
   });
 
   const { handleSubmit } = form;
+  const isEditing = Boolean(defaultValue?.id);
 
   const isValidCep = async (rawCep: string) => {
     const cep = await getCepData(rawCep);
@@ -98,13 +126,19 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
     const eventDate = joinDateAndHour(date, hour).toISOString();
     const isCepValid = await isValidCep(cep);
 
-    if (isCepValid) {
-      createEvent({
-        date: eventDate,
-        cep,
-        ticketTypes: ticketTypes.filter((ticket) => ticket.quantity !== 0),
-        ...rest
-      });
+    if (!isCepValid) return;
+
+    const payload = {
+      date: eventDate,
+      cep,
+      ticketTypes: ticketTypes.filter((t) => t.quantity !== 0),
+      ...rest
+    };
+
+    if (isEditing && defaultValue && defaultValue.id) {
+      updateEvent({ id: defaultValue.id, body: payload });
+    } else {
+      createEvent(payload);
     }
   };
 
@@ -119,16 +153,18 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
   }, [isCategoriesError]);
 
   useEffect(() => {
-    if (isCreatEventSuccess) {
-      toast("Evento criado com sucesso!", {
-        type: "success",
-        autoClose: 1500
-      });
-      push("/dashboard/events");
-      handleCloseDialog();
+    if (isCreatEventSuccess || isUpdateEventSuccess) {
+      toast(
+        isEditing
+          ? "Evento atualizado com sucesso!"
+          : "Evento criado com sucesso!",
+        { type: "success", autoClose: 1500 }
+      );
+
+      window.location.href = "/dashboard/events";
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isCreatEventSuccess]);
+  }, [isCreatEventSuccess, isUpdateEventSuccess]);
 
   useEffect(() => {
     const errorType: Record<number, string> = {
@@ -139,11 +175,19 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
       500: "Erro interno do servidor"
     };
 
-    if (createEventError) {
-      toast(errorType[(createEventError as AxiosError).status as number], {
-        type: "error",
-        theme: "dark"
-      });
+    const error =
+      (isCreatEventError && createEventError) ||
+      (isUpdateEventError && updateEventError);
+
+    if (error) {
+      toast(
+        errorType[(error as AxiosError).status as number] ||
+          "Erro desconhecido",
+        {
+          type: "error",
+          theme: "dark"
+        }
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isCreatEventError]);
@@ -166,7 +210,7 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
 
       <Separator className="my-[30px]" />
 
-      <EventTicketForm form={form} />
+      <EventTicketForm form={form} isEditing={isEditing} />
 
       <DialogFooter className="flex flex-wrap items-center gap-4 pt-12">
         <DialogClose asChild>
@@ -183,10 +227,12 @@ export function CreateEventForm({ handleCloseDialog }: CreateEventFormType) {
         <Button
           type="submit"
           className="flex w-full items-center gap-3 font-semibold sm:w-auto"
-          disabled={isCreatEventLoading}
+          disabled={isCreatEventLoading || isUpdateEventLoading}
         >
-          Publicar Evento
-          {isCreatEventLoading && <Spinner className="text-white" />}
+          {isEditing ? "Salvar alterações" : "Publicar Evento"}
+          {(isCreatEventLoading || isUpdateEventLoading) && (
+            <Spinner className="text-white" />
+          )}
         </Button>
       </DialogFooter>
     </form>

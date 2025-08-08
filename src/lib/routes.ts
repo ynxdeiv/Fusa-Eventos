@@ -47,6 +47,12 @@ export const createEventFn = async (body: CreateEventBody) => {
   return await api.post("/events", body);
 };
 
+export async function updateEvent(id: string, data: CreateEventBody) {
+  return await api.patch("/events", data, {
+    params: { id }
+  });
+}
+
 export const getCepData = async (cep: string) => {
   if (cep.length === 8) {
     const data = await axios.get(`https://viacep.com.br/ws/${cep}/json/`);
