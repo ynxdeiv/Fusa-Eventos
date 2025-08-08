@@ -4,11 +4,11 @@ interface ValueCardProps {
 }
 export function ValueCard({ title, description }: ValueCardProps) {
   return (
-    <div className="rounded-custom flex h-[100px] w-[100px] flex-col items-start gap-3 bg-gradient-to-b from-[#0000FF] to-[#000099] p-2 text-start sm:h-auto sm:w-[376px] sm:gap-12 sm:p-8">
-      <h2 className="font-zendots text-[11px] font-bold break-words text-white sm:max-w-[253px] sm:text-xl sm:text-[2.5rem]">
+    <div className="rounded-custom flex w-[376px] flex-col justify-between gap-12 bg-gradient-to-b from-[#0000FF] to-[#000099] p-8 text-start">
+      <h2 className="font-zendots xs:text-[2.5rem] max-w-[253px] text-xl font-bold text-white">
         {title}
       </h2>
-      <p className="h-[40px] w-[80px] overflow-hidden text-[8px] break-words text-white sm:h-auto sm:w-auto sm:max-w-[253px] sm:text-2xl">
+      <p className="xs:text-2xl max-w-[253px] text-sm text-white">
         {description}
       </p>
     </div>
