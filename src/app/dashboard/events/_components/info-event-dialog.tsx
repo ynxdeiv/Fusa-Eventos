@@ -41,13 +41,7 @@ export function InfoEventDialog({ event, children }: InfoEventDialogProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent
-        className={`fixed gap-[30px] overflow-y-auto border-transparent ${
-          isMobile
-            ? "h-screen w-screen rounded-none p-4"
-            : "top-1/2 left-1/2 max-h-[90vh] max-w-[872px] -translate-x-1/2 -translate-y-1/2 rounded-[20px] p-6"
-        }`}
-      >
+      <DialogContent className="xs:top-20 xs:max-h-[80dvh] xs:max-w-[872px] xs:-translate-y-0 xs:rounded-[20px] max-h-dvh gap-[30px] overflow-y-auto rounded-[0px]">
         <DialogHeader>
           <DialogTitle
             className={`font-bold text-white ${
@@ -74,7 +68,7 @@ export function InfoEventDialog({ event, children }: InfoEventDialogProps) {
           </div>
 
           <h1
-            className={`w-full text-center font-bold break-words text-white ${
+            className={`w-full pt-4 text-center font-bold break-words text-white ${
               isMobile ? "px-4 text-xl" : "text-[40px]"
             }`}
           >
@@ -173,7 +167,7 @@ export function InfoEventDialog({ event, children }: InfoEventDialogProps) {
             {event.ticketTypes.map((ticket) => (
               <div
                 key={ticket.id}
-                className="flex flex-row items-center justify-around gap-2 p-4"
+                className="flex flex-row flex-wrap items-center justify-around gap-2 p-4"
               >
                 <div className="min-w-[80px] flex-1 text-center text-sm">
                   <p className="font-bold">Tipo</p>
