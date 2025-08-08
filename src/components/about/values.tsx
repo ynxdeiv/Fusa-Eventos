@@ -23,7 +23,7 @@ export function ValuesAbout() {
         Nossa batida é feita de propósito
       </span>
 
-      <div className="flex flex-wrap justify-center gap-10 text-white sm:gap-8">
+      <div className="flex flex-row justify-center gap-[12px] text-white sm:gap-8">
         {values.map((value, index) => (
           <ValueCard
             key={index}
