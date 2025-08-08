@@ -8,6 +8,7 @@ import EventsEmpty from "@/components/events/events-not-found";
 import { useDeleteEvent } from "@/hooks/use-delete-event";
 import { InfoEventDialog } from "@/app/dashboard/events/_components/info-event-dialog";
 import { useAddressesFromCeps } from "@/hooks/use-address";
+import { DeleteEventConfirmDialog } from "./delete-event-confirm-dialog";
 
 export default function CreatedEvent() {
   const { data } = useEventData();
@@ -30,10 +31,8 @@ export default function CreatedEvent() {
       <div className="bg-primary mt-[20px] flex w-full max-w-full flex-col gap-[20px] overflow-y-auto rounded-xl p-6 md:w-auto md:max-w-[1367px]">
         <div className="flex flex-col gap-8">
           {data?.map((event, index) => {
-            const handleDelete = () => {
-              if (confirm("Tem certeza que deseja deletar este evento?")) {
-                deleteEvent.mutate(event.id);
-              }
+            const handleDeleteEvent = () => {
+              deleteEvent.mutate(event.id);
             };
 
             const address = addresses?.[index];
@@ -90,9 +89,14 @@ export default function CreatedEvent() {
                       </button>
                     </InfoEventDialog>
 
-                    <button onClick={handleDelete}>
-                      <Trash className="size-8" />
-                    </button>
+                    <DeleteEventConfirmDialog
+                      handleOnDelete={handleDeleteEvent}
+                      description={`Tem certeza que deseja deletar o evento: ${event.name}?`}
+                    >
+                      <button type="button">
+                        <Trash className="size-8" />
+                      </button>
+                    </DeleteEventConfirmDialog>
                   </div>
                 </div>
 
@@ -157,9 +161,14 @@ export default function CreatedEvent() {
                     </button>
                   </InfoEventDialog>
 
-                  <button onClick={handleDelete}>
-                    <Trash />
-                  </button>
+                  <DeleteEventConfirmDialog
+                    handleOnDelete={handleDeleteEvent}
+                    description={`Tem certeza que deseja deletar o evento: ${event.name}?`}
+                  >
+                    <button type="button">
+                      <Trash />
+                    </button>
+                  </DeleteEventConfirmDialog>
                 </div>
               </div>
             );
