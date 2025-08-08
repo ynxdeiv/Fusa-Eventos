@@ -10,7 +10,7 @@ import { SelectItem } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import SelectAttractions from "../select-attractions";
 import { ErrorMessage } from "@/components/error-message";
-import { AttractionTooltip } from "./event-attraction-tooltip";
+import { EventTooltip } from "./event-attraction-tooltip";
 
 interface EventCategoryForm extends CreateEventFormHandlerType {
   categories:
@@ -57,7 +57,8 @@ export function EventCategoryForm({ form, categories }: EventCategoryForm) {
 
       <div className="flex flex-col gap-1">
         <Label htmlFor="select-tags" className="flex items-center gap-1">
-          Atrações <AttractionTooltip />
+          Atrações{" "}
+          <EventTooltip message="Digite o nome da atração e clique no botão ou ENTER para adicionar." />
         </Label>
         <Controller
           control={control}
