@@ -17,7 +17,6 @@ export function cn(...inputs: ClassValue[]) {
 export function handleLogout() {
   Cookies.remove("access_token");
   window.location.href = "/";
-  window.location.reload();
 }
 
 export function formatDate(dateInput: Date | string): string {
